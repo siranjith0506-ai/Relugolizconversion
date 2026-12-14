@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RELUGOLIZ | Employee Conversion Portal</title>
+<style>
+:root{--navy:#262326;--teal:#ed1c2b;--mint:#fff0f1;--bg:#f7f7f8;--ink:#292629;--muted:#777178;--line:#e9e6e8;--white:#fff;--gold:#d99a28;--red:#ed1c2b;--green:#078a4c;--shadow:0 8px 28px rgba(38,35,38,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+button,input,select,textarea{font:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:linear-gradient(180deg,#262326 0%,#302b2f 100%);color:#fff;padding:25px 17px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:0 4px 24px;border-bottom:1px solid #ffffff20}
+.brand strong{font-size:16px;letter-spacing:.3px}
+.brand small{display:block;color:#b9c9d9;font-size:11px;margin-top:2px}
+.nav button{width:100%;border:0;background:transparent;color:#c7d4e1;text-align:left;padding:12px 13px;border-radius:9px;margin:2px 0;cursor:pointer;display:flex;gap:12px;align-items:center}
+.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}
+.nav .ico{width:18px;text-align:center;font-size:16px}
+.sidefoot{margin-top:auto;background:#ffffff12;padding:13px;border-radius:10px;color:#d4dfeb;font-size:11px}
+.sidefoot b{display:block;color:#fff;font-size:12px;margin-bottom:4px}
+.main{flex:1;min-width:0}
+.topbar{height:72px;background:#fff;border-bottom:3px solid #ed1c2b;display:flex;align-items:center;justify-content:space-between;padding:0 34px}
+.crumb{font-size:12px;color:var(--muted)}
+.crumb b{color:var(--ink)}
+.user{display:flex;align-items:center;gap:10px}
+.avatar{height:35px;width:35px;border-radius:50%;background:#e8eef5;color:var(--navy);display:grid;place-items:center;font-weight:700}
+.user small{display:block;color:var(--muted);font-size:11px}
+.content{max-width:1400px;margin:auto;padding:30px 34px 45px}
+.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:23px}
+.eyebrow{color:#078a4c;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.heading h1{font-size:26px;margin:5px 0 4px;color:var(--navy)}
+.heading p{margin:0;color:var(--muted)}
+.btn{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--teal);color:white}
+.primary:hover{background:#c91523}
+.secondary{background:#edf2f7;color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow)}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{width:34px;height:34px;border-radius:10px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:17px}
+.stat strong{display:block;font-size:27px;color:var(--navy);margin:10px 0 3px}
+.stat small{color:var(--muted);font-size:11px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.panel h2{font-size:15px;color:var(--navy);margin:0}
+.sub{color:var(--muted);font-size:11px;margin-top:3px}
+.progresswrap{background:#f0e9eb;height:10px;border-radius:20px;overflow:hidden;margin:14px 0 8px}
+.progress{height:100%;width:0%;background:linear-gradient(90deg,#ed1c2b,#078a4c);border-radius:20px;transition:width .25s}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#8290a0;background:#f8fafc;padding:12px 18px;white-space:nowrap}
+td{padding:14px 18px;border-top:1px solid var(--line);font-size:12px;white-space:nowrap}
+td b{color:var(--navy)}
+.tag{display:inline-block;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:700}
+.approved{background:#e7f5ed;color:#087b43}
+.pending{background:#fff4df;color:#a36b12}
+.rejected{background:#fceaea;color:#b64c4c}
+.muted{color:var(--muted)}
+.section{display:none}
+.section.show{display:block}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.modalback{display:none;position:fixed;inset:0;background:#10243c88;z-index:5;align-items:center;justify-content:center;padding:18px}
+.modalback.open{display:flex}
+.modal{background:#fff;border-radius:15px;width:min(520px,100%);padding:24px;box-shadow:0 20px 70px #0003}
+.modal h2{margin:0 0 5px;color:var(--navy);font-size:19px}
+.modal p{margin:0 0 18px;color:var(--muted);font-size:12px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:#526174}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:12px 17px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:9}
+.toast.show{display:block}
+.lb-list{display:flex;flex-direction:column;gap:8px}
+.lb-list-row{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;background:#faf8f9}
+.lb-list-row .rank-no{font-weight:900;color:#ed1c2b}
+.lb-list-row b{font-size:12px}
+.lb-list-row strong{font-size:14px;color:#262326}
+.rewardbox{background:linear-gradient(135deg,#fdf8ed,#fff);border:1px solid #f1e4c8;border-radius:11px;padding:17px;display:flex;align-items:center;gap:14px;margin-top:14px}
+.gift{height:48px;width:48px;flex:none;border-radius:13px;background:#fff0cf;display:grid;place-items:center;font-size:25px}
+.rewardbox strong{font-size:23px;color:#9a6a16}
+.rewardbox p{margin:2px 0 0;color:#806d4e;font-size:11px}
+#loginScreen{position:fixed;inset:0;background:#f7f7f8;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+.login-card{background:#fff;padding:32px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.08);width:min(400px,100%)}
+.login-card h2{margin:0 0 4px;color:#262326;font-size:20px}
+.login-card p{margin:0 0 20px;color:#777178;font-size:12px}
+.login-card input{width:100%;padding:11px;margin-bottom:10px;border:1px solid #e9e6e8;border-radius:8px}
+.login-card button{width:100%;padding:12px;background:#ed1c2b;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+.login-err{color:#b64c4c;font-size:12px;margin:10px 0 0;display:none}
+@media(max-width:950px){.sidebar{width:205px}.cards{grid-template-columns:repeat(2,1fr)}.content{padding:24px 20px}.topbar{padding:0 20px}}
+@media(max-width:650px){.sidebar{width:62px;padding:18px 8px}.brand div:last-child,.nav button span:not(.ico),.sidefoot{display:none}.nav button{justify-content:center;padding:13px 5px}.content{padding:20px 13px}.heading{flex-direction:column}.heading h1{font-size:22px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <h2>RELUGOLIZ</h2>
+    <p>Employee Conversion Portal</p>
+    <input id="loginEmail" type="email" placeholder="Email" autocomplete="username">
+    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+    <button onclick="login()">Sign in</button>
+    <p id="loginError" class="login-err"></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app" style="display:none">
+  <aside class="sidebar">
+    <div class="brand">
+      <div>
+        <strong>RELUGOLIZ</strong>
+        <small>Employee Conversion Portal</small>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="dashboard"><span class="ico">▦</span><span>My Dashboard</span></button>
+      <button data-page="doctors"><span class="ico">＋</span><span>Submit / My Conversions</span></button>
+      <button data-page="rankings"><span class="ico">🏆</span><span>All-India Leaderboard</span></button>
+      <button data-page="rewards"><span class="ico">🎁</span><span>My Rewards</span></button>
+      <button data-page="approvals" id="navApprovals" style="display:none"><span class="ico">✓</span><span>Manager Approvals</span></button>
+    </nav>
+    <div class="sidefoot">
+      <b>My campaign rule</b>
+      Every 5 approved first-time doctor conversions unlocks 1 employee gift.
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">Relugoliz / <b id="crumb">Dashboard</b></div>
+      <div class="user">
+        <div class="avatar" id="avatar">S</div>
+        <div>
+          <b id="userName">—</b>
+          <small id="userRole">—</small>
+        </div>
+        <button class="btn secondary" onclick="logout()" style="padding:8px 12px">Logout</button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="section show">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">EMPLOYEE OVERVIEW</div>
+            <h1>My Conversion Dashboard</h1>
+            <p>Track your verified doctor conversions, monthly target and gift progress.</p>
+          </div>
+          <button class="btn primary" onclick="openModal()">＋ Submit New Conversion</button>
+        </div>
+        <div class="cards">
+          <div class="stat">
+            <div class="stat-top">Doctors converted <span class="stat-icon">♙</span></div>
+            <strong id="statApproved">0</strong>
+            <small>Approved first-time conversions</small>
+          </div>
+          <div class="stat">
+            <div class="stat-top">Pending approval <span class="stat-icon">⏳</span></div>
+            <strong id="statPending">0</strong>
+            <small>Awaiting manager review</small>
+          </div>
+          <div class="stat">
+            <div class="stat-top">Gifts unlocked <span class="stat-icon">🎁</span></div>
+            <strong id="statGifts">0</strong>
+            <small>1 gift per 5 approved</small>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Monthly target progress</h2>
+              <div class="sub">Approved conversions toward 15/month</div>
+            </div>
+            <b id="progressLabel">0%</b>
+          </div>
+          <div class="progresswrap"><div class="progress" id="progressBar"></div></div>
+        </div>
+      </section>
+
+      <!-- DOCTORS / SUBMIT -->
+      <section id="doctors" class="section">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">SUBMISSIONS</div>
+            <h1>My Conversions</h1>
+            <p>All doctor conversion submissions you have made.</p>
+          </div>
+          <button class="btn primary" onclick="openModal()">＋ Submit New Conversion</button>
+        </div>
+        <div class="panel" style="padding:0;overflow:hidden">
+          <div class="panel-head" style="padding:19px 20px 0"><h2>Submission history</h2></div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr><th>Doctor</th><th>Hospital</th><th>City</th><th>Status</th><th>Submitted</th></tr>
+              </thead>
+              <tbody id="myConversionsBody">
+                <tr><td colspan="5" class="empty">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RANKINGS -->
+      <section id="rankings" class="section">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">ALL-INDIA</div>
+            <h1>Leaderboard</h1>
+            <p>Aggregate approved conversion counts — doctor details stay private.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Top performers</h2></div>
+          <div class="lb-list" id="leaderboardList">
+            <div class="empty">Loading…</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REWARDS -->
+      <section id="rewards" class="section">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">REWARDS</div>
+            <h1>My Rewards</h1>
+            <p>Every 5 approved conversions unlocks 1 gift.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Gift progress</h2>
+          <div class="rewardbox">
+            <div class="gift">🎁</div>
+            <div>
+              <strong id="rewardCount">0 gifts</strong>
+              <p id="rewardHint">Approve 5 more conversions to unlock the next gift.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MANAGER APPROVALS -->
+      <section id="approvals" class="section">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">MANAGER</div>
+            <h1>Pending Approvals</h1>
+            <p>Review and approve employee doctor conversions.</p>
+          </div>
+        </div>
+        <div class="panel" style="padding:0;overflow:hidden">
+          <div class="panel-head" style="padding:19px 20px 0"><h2>Pending submissions</h2></div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr><th>Doctor</th><th>Hospital</th><th>City</th><th>Submitted</th><th>Action</th></tr>
+              </thead>
+              <tbody id="pendingBody">
+                <tr><td colspan="5" class="empty">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- SUBMIT MODAL -->
+<div class="modalback" id="modalBack">
+  <div class="modal">
+    <h2>Submit New Conversion</h2>
+    <p>Enter the doctor details. Your submission will be reviewed by a manager.</p>
+    <div class="formgrid">
+      <div class="field full">
+        <label>Doctor name</label>
+        <input id="doctorName" placeholder="Dr. Full Name">
+      </div>
+      <div class="field">
+        <label>Hospital</label>
+        <input id="hospital" placeholder="Hospital name">
+      </div>
+      <div class="field">
+        <label>City</label>
+        <input id="city" placeholder="City">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn primary" onclick="submitConversion()">Submit</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+// ⚠️ REPLACE THESE TWO VALUES WITH YOUR SUPABASE PROJECT CREDENTIALS
+const SUPABASE_URL = 'https://zenvnpdjbstlmwvaclfd.supabase.co'
+const SUPABASE_ANON_KEY = 'sb_publishable_9LiCkOdgUPi7eyFz3u0y1Q_AddAiPui'
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+window.supabase = supabase
+
+let currentUser = null
+let currentProfile = null
+
+function toast(msg) {
+  const t = document.getElementById('toast')
+  t.textContent = msg
+  t.classList.add('show')
+  setTimeout(() => t.classList.remove('show'), 2600)
+}
+
+window.login = async function () {
+  const email = document.getElementById('loginEmail').value.trim()
+  const password = document.getElementById('loginPassword').value
+  const err = document.getElementById('loginError')
+  err.style.display = 'none'
+
+  const { error } = await supabase.auth.signInWithPassword({ email, password })
+  if (error) {
+    err.textContent = error.message
+    err.style.display = 'block'
+    return
+  }
+  await bootstrap()
+}
+
+window.logout = async function () {
+  await supabase.auth.signOut()
+  location.reload()
+}
+
+async function bootstrap() {
+  const { data: { session } } = await supabase.auth.getSession()
+  if (!session) {
+    document.getElementById('loginScreen').style.display = 'flex'
+    document.getElementById('app').style.display = 'none'
+    return
+  }
+  currentUser = session.user
+  document.getElementById('loginScreen').style.display = 'none'
+  document.getElementById('app').style.display = 'flex'
+
+  // Load profile
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('full_name, role')
+    .eq('id', currentUser.id)
+    .single()
+  currentProfile = profile || { role: 'employee', full_name: currentUser.email }
+
+  document.getElementById('userName').textContent = currentProfile.full_name || currentUser.email
+  document.getElementById('userRole').textContent = currentProfile.role === 'manager'
+    ? 'Manager view' : 'Employee view'
+  document.getElementById('avatar').textContent =
+    (currentProfile.full_name || currentUser.email || 'U').charAt(0).toUpperCase()
+
+  if (currentProfile.role === 'manager') {
+    document.getElementById('navApprovals').style.display = 'flex'
+  }
+
+  wireNavigation()
+  await loadDashboard()
+  await loadMyConversions()
+  await loadLeaderboard()
+  await loadRewards()
+  if (currentProfile.role === 'manager') await loadPendingApprovals()
+}
+
+function wireNavigation() {
+  document.querySelectorAll('#nav button').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#nav button').forEach(b => b.classList.remove('active'))
+      btn.classList.add('active')
+      const page = btn.dataset.page
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('show'))
+      document.getElementById(page).classList.add('show')
+      const names = { dashboard:'Dashboard', doctors:'My Conversions', rankings:'Leaderboard',
+                      rewards:'Rewards', approvals:'Manager Approvals' }
+      document.getElementById('crumb').textContent = names[page] || page
+    }
+  })
+}
+
+window.openModal = () => document.getElementById('modalBack').classList.add('open')
+window.closeModal = () => document.getElementById('modalBack').classList.remove('open')
+
+window.submitConversion = async function () {
+  const doctor_name = document.getElementById('doctorName').value.trim()
+  const hospital = document.getElementById('hospital').value.trim()
+  const city = document.getElementById('city').value.trim()
+  if (!doctor_name) { toast('Doctor name is required'); return }
+
+  const { error } = await supabase.from('conversions').insert({ doctor_name, hospital, city })
+  if (error) { toast(error.message); return }
+
+  document.getElementById('doctorName').value = ''
+  document.getElementById('hospital').value = ''
+  document.getElementById('city').value = ''
+  closeModal()
+  toast('Submitted for approval')
+  await loadMyConversions()
+  await loadDashboard()
+}
+
+async function loadDashboard() {
+  const { count: approved } = await supabase
+    .from('conversions')
+    .select('*', { count: 'exact', head: true })
+    .eq('employee_id', currentUser.id)
+    .eq('status', 'approved')
+
+  const { count: pending } = await supabase
+    .from('conversions')
+    .select('*', { count: 'exact', head: true })
+    .eq('employee_id', currentUser.id)
+    .eq('status', 'pending')
+
+  const { data: gifts } = await supabase.rpc('get_my_rewards')
+
+  document.getElementById('statApproved').textContent = approved ?? 0
+  document.getElementById('statPending').textContent = pending ?? 0
+  document.getElementById('statGifts').textContent = gifts ?? 0
+
+  const pct = Math.min(100, Math.round(((approved ?? 0) / 15) * 100))
+  document.getElementById('progressBar').style.width = pct + '%'
+  document.getElementById('progressLabel').textContent = pct + '%'
+}
+
+async function loadMyConversions() {
+  const { data, error } = await supabase
+    .from('conversions')
+    .select('*')
+    .eq('employee_id', currentUser.id)
+    .order('submitted_at', { ascending: false })
+
+  const body = document.getElementById('myConversionsBody')
+  if (error) { body.innerHTML = `<tr><td colspan="5" class="empty">${error.message}</td></tr>`; return }
+  if (!data.length) { body.innerHTML = '<tr><td colspan="5" class="empty">No submissions yet.</td></tr>'; return }
+
+  body.innerHTML = data.map(r => `
+    <tr>
+      <td><b>${escapeHtml(r.doctor_name)}</b></td>
+      <td>${escapeHtml(r.hospital || '—')}</td>
+      <td>${escapeHtml(r.city || '—')}</td>
+      <td><span class="tag ${r.status}">${r.status}</span></td>
+      <td class="muted">${new Date(r.submitted_at).toLocaleDateString()}</td>
+    </tr>`).join('')
+}
+
+async function loadLeaderboard() {
+  const { data, error } = await supabase.rpc('get_leaderboard')
+  const list = document.getElementById('leaderboardList')
+  if (error) { list.innerHTML = `<div class="empty">${error.message}</div>`; return }
+  if (!data || !data.length) { list.innerHTML = '<div class="empty">No approved conversions yet.</div>'; return }
+
+  const sorted = [...data].sort((a, b) => Number(b.approved_count) - Number(a.approved_count))
+  list.innerHTML = sorted.map((r, i) => `
+    <div class="lb-list-row">
+      <div class="rank-no">#${i + 1}</div>
+      <div><b>Employee ${String(r.employee_id).slice(0, 8)}</b></div>
+      <div><strong>${r.approved_count}</strong></div>
+    </div>`).join('')
+}
+
+async function loadRewards() {
+  const { data: gifts } = await supabase.rpc('get_my_rewards')
+  const g = gifts ?? 0
+  document.getElementById('rewardCount').textContent = g + (g === 1 ? ' gift' : ' gifts')
+
+  const { count: approved } = await supabase
+    .from('conversions')
+    .select('*', { count: 'exact', head: true })
+    .eq('employee_id', currentUser.id)
+    .eq('status', 'approved')
+  const remainder = (approved ?? 0) % 5
+  document.getElementById('rewardHint').textContent =
+    remainder === 0 && approved > 0
+      ? 'Next gift unlocks after 5 more approved conversions.'
+      : `Approve ${5 - remainder} more conversion${5 - remainder === 1 ? '' : 's'} to unlock the next gift.`
+}
+
+async function loadPendingApprovals() {
+  const { data, error } = await supabase
+    .from('conversions')
+    .select('*')
+    .eq('status', 'pending')
+    .order('submitted_at', { ascending: true })
+
+  const body = document.getElementById('pendingBody')
+  if (error) { body.innerHTML = `<tr><td colspan="5" class="empty">${error.message}</td></tr>`; return }
+  if (!data.length) { body.innerHTML = '<tr><td colspan="5" class="empty">No pending approvals.</td></tr>'; return }
+
+  body.innerHTML = data.map(r => `
+    <tr>
+      <td><b>${escapeHtml(r.doctor_name)}</b></td>
+      <td>${escapeHtml(r.hospital || '—')}</td>
+      <td>${escapeHtml(r.city || '—')}</td>
+      <td class="muted">${new Date(r.submitted_at).toLocaleDateString()}</td>
+      <td>
+        <button class="btn primary" style="padding:7px 11px" onclick="approve('${r.id}')">Approve</button>
+        <button class="btn secondary" style="padding:7px 11px" onclick="reject('${r.id}')">Reject</button>
+      </td>
+    </tr>`).join('')
+}
+
+window.approve = async function (id) {
+  const { error } = await supabase.from('conversions')
+    .update({ status: 'approved', approved_at: new Date().toISOString(), approved_by: currentUser.id })
+    .eq('id', id)
+  if (error) { toast(error.message); return }
+  toast('Approved')
+  await loadPendingApprovals()
+}
+
+window.reject = async function (id) {
+  const { error } = await supabase.from('conversions')
+    .update({ status: 'rejected', approved_at: new Date().toISOString(), approved_by: currentUser.id })
+    .eq('id', id)
+  if (error) { toast(error.message); return }
+  toast('Rejected')
+  await loadPendingApprovals()
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]))
+}
+
+// Boot on load
+bootstrap()
+</script>
+</body>
+</html>
