@@ -381,6 +381,15 @@ function weekStart() {
 }
 
 window.login = async function () {
+    const username = document.getElementById('loginUsername').value.trim()
+  const password = document.getElementById('loginPassword').value
+  const err = document.getElementById('loginError')
+  err.style.display = 'none'
+  if (!username || !password) { err.textContent = 'Enter username and password'; err.style.display='block'; return }
+  const email = username.includes('@') ? username : `${username.toLowerCase()}@relugoliz.com`
+  const { error } = await supabase.auth.signInWithPassword({ email, password })
+  if (error) { err.textContent = 'Invalid username or password'; err.style.display='block'; return }
+  await bootstrap()
   const email = `${username.toLowerCase()}@relugoliz.com`;
 const actualPassword = password + '##rlz';
 
