@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RELUGOLIZ | Employee Conversion Portal</title>
 <style>
-:root{--navy:#262326;--teal:#ed1c2b;--mint:#fff0f1;--bg:#f7f7f8;--ink:#292629;--muted:#777178;--line:#e9e6e8;--white:#fff;--gold:#d99a28;--red:#ed1c2b;--green:#078a4c;--shadow:0 8px 28px rgba(38,35,38,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+:root{--navy:#262326;--teal:#ed1c2b;--mint:#fff0f1;--bg:#f7f7f8;--ink:#292629;--muted:#777178;--line:#e9e6e8;--white:#fff;--red:#ed1c2b;--green:#078a4c;--shadow:0 8px 28px rgba(38,35,38,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}
 .app{display:flex;min-height:100vh}
 .sidebar{width:235px;background:linear-gradient(180deg,#262326 0%,#302b2f 100%);color:#fff;padding:22px 15px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:11px;padding:0 4px 20px;border-bottom:1px solid #ffffff20}
-.brand strong{font-size:16px;letter-spacing:.3px}.brand small{display:block;color:#b9c9d9;font-size:11px;margin-top:2px}
+.brand{padding:0 4px 20px;border-bottom:1px solid #ffffff20}
+.brand strong{font-size:16px;letter-spacing:.3px}
+.brand small{display:block;color:#b9c9d9;font-size:11px;margin-top:2px}
 .nav button{width:100%;border:0;background:transparent;color:#c7d4e1;text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0;cursor:pointer;display:flex;gap:11px;align-items:center;font-size:13px}
 .nav button.active,.nav button:hover{background:#ffffff18;color:#fff}
 .nav .ico{width:18px;text-align:center;font-size:15px}
@@ -47,16 +50,15 @@ th{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#8290a0;bac
 td{padding:12px 16px;border-top:1px solid var(--line);font-size:12px;white-space:nowrap}
 td b{color:var(--navy)}
 .tag{display:inline-block;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:700}
-.approved{background:#e7f5ed;color:#087b43}
+.approved,.converted{background:#e7f5ed;color:#087b43}
 .pending{background:#fff4df;color:#a36b12}
 .rejected{background:#fceaea;color:#b64c4c}
-.tag.target{background:#e9f0ff;color:#3a5bb6}
-.tag.converted{background:#e7f5ed;color:#087b43}
-.tag.dropped{background:#f0e9eb;color:#777178}
+.target{background:#e9f0ff;color:#3a5bb6}
+.dropped{background:#f0e9eb;color:#777178}
 .muted{color:var(--muted)}
 .section{display:none}.section.show{display:block}
 .empty{text-align:center;padding:26px;color:var(--muted);font-size:12px}
-.modalback{display:none;position:fixed;inset:0;background:#10243c88;z-index:5;align-items:center;justify-content:center;padding:18px}
+.modalback{display:none;position:fixed;inset:0;background:#10243c88;z-index:50;align-items:center;justify-content:center;padding:18px}
 .modalback.open{display:flex}
 .modal{background:#fff;border-radius:14px;width:min(560px,100%);padding:22px;box-shadow:0 20px 70px #0003;max-height:92vh;overflow-y:auto}
 .modal h2{margin:0 0 4px;color:var(--navy);font-size:18px}
@@ -68,12 +70,13 @@ td b{color:var(--navy)}
 .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;font-size:13px}
 .field textarea{resize:vertical;min-height:64px;font-family:inherit}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:11px 16px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:9;font-size:13px}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:11px 16px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:99;font-size:13px}
 .toast.show{display:block}
 .lb-list{display:flex;flex-direction:column;gap:7px}
-.lb-list-row{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;background:#faf8f9}
+.lb-list-row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;background:#faf8f9}
 .lb-list-row .rank-no{font-weight:900;color:#ed1c2b}
 .lb-list-row b{font-size:12px}
+.lb-list-row small{display:block;color:var(--muted);font-size:10px}
 .lb-list-row strong{font-size:14px;color:#262326}
 .rewardbox{background:linear-gradient(135deg,#fdf8ed,#fff);border:1px solid #f1e4c8;border-radius:11px;padding:16px;display:flex;align-items:center;gap:13px;margin-top:14px}
 .gift{height:46px;width:46px;flex:none;border-radius:12px;background:#fff0cf;display:grid;place-items:center;font-size:23px}
@@ -85,7 +88,7 @@ td b{color:var(--navy)}
 .trend-col b{font-size:11px}.trend-col small{font-size:10px;color:var(--muted)}
 .plan-doctor-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-bottom:7px}
 .plan-doctor-row input{width:100%;border:1px solid var(--line);border-radius:7px;padding:8px;font-size:12px;background:#fff}
-.photo-thumb{width:40px;height:40px;object-fit:cover;border-radius:6px;display:block}
+.photo-thumb{width:42px;height:42px;object-fit:cover;border-radius:6px;display:block}
 .tabs{display:flex;gap:7px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
 .tab{border:0;background:transparent;padding:8px 14px;font-weight:700;color:#5c5358;cursor:pointer;border-radius:8px;font-size:13px}
 .tab.active{background:var(--teal);color:#fff}
@@ -125,13 +128,13 @@ td b{color:var(--navy)}
       <button data-page="plan"><span class="ico">☰</span><span>Monthly Plan</span></button>
       <button data-page="visits"><span class="ico">✎</span><span>Weekly Visits</span></button>
       <button data-page="doctors"><span class="ico">＋</span><span>Conversions</span></button>
+      <button data-page="approvals" id="navApprovals" style="display:none"><span class="ico">✓</span><span>Approvals</span></button>
       <button data-page="rankings"><span class="ico">🏆</span><span>Leaderboard</span></button>
       <button data-page="rewards" id="navRewards"><span class="ico">🎁</span><span>Rewards</span></button>
-      <button data-page="approvals" id="navApprovals" style="display:none"><span class="ico">✓</span><span>Approvals</span></button>
     </nav>
     <div class="sidefoot">
-      <b>My campaign rule</b>
-      Every 5 approved conversions = 1 gift. Submit 10 target doctors at month start.
+      <b>Campaign Rule</b>
+      Submit 10 target doctors at month start. Every 5 approved conversions = 1 gift.
     </div>
   </aside>
 
@@ -157,11 +160,11 @@ td b{color:var(--navy)}
           </div>
           <button class="btn primary" id="dashActionBtn" onclick="openModal()">＋ Submit Conversion</button>
         </div>
-        <div class="cards" id="dashCards">
-          <div class="stat"><div class="stat-top">Approved this month <span class="stat-icon">✓</span></div><strong id="statApproved">0</strong><small>Conversions approved</small></div>
-          <div class="stat"><div class="stat-top">Pending <span class="stat-icon">⏳</span></div><strong id="statPending">0</strong><small>Awaiting review</small></div>
-          <div class="stat"><div class="stat-top">Visits this week <span class="stat-icon">📍</span></div><strong id="statVisits">0</strong><small>Weekly visit reports</small></div>
-          <div class="stat"><div class="stat-top">Gifts unlocked <span class="stat-icon">🎁</span></div><strong id="statGifts">0</strong><small>1 per 5 approved</small></div>
+        <div class="cards">
+          <div class="stat"><div class="stat-top"><span id="card1Title">Approved this month</span><span class="stat-icon">✓</span></div><strong id="statApproved">0</strong><small>Conversions approved</small></div>
+          <div class="stat"><div class="stat-top"><span id="card2Title">Pending conversions</span><span class="stat-icon">⏳</span></div><strong id="statPending">0</strong><small>Awaiting review</small></div>
+          <div class="stat"><div class="stat-top"><span id="card3Title">Visits this week</span><span class="stat-icon">📍</span></div><strong id="statVisits">0</strong><small id="card3Sub">Weekly visit reports</small></div>
+          <div class="stat"><div class="stat-top"><span id="card4Title">Gifts unlocked</span><span class="stat-icon">🎁</span></div><strong id="statGifts">0</strong><small id="card4Sub">1 per 5 approved</small></div>
         </div>
         <div class="panel">
           <div class="panel-head">
@@ -171,7 +174,7 @@ td b{color:var(--navy)}
           <div class="progresswrap"><div class="progress" id="progressBar"></div></div>
         </div>
         <div class="panel">
-          <div class="panel-head"><div><h2>Last 4 months conversions</h2><div class="sub" id="trendSub">Approved conversions per month</div></div></div>
+          <div class="panel-head"><div><h2>Last 4 months conversions</h2><div class="sub">Approved conversions per month</div></div></div>
           <div class="trend-chart" id="trendChart"></div>
         </div>
       </section>
@@ -197,7 +200,7 @@ td b{color:var(--navy)}
             <h1>Weekly Visits</h1>
             <p>Report each doctor visit with feedback and next follow-up date.</p>
           </div>
-          <button class="btn primary" onclick="openVisitModal()">＋ Log Visit</button>
+          <button class="btn primary" id="visitActionBtn" onclick="openVisitModal()">＋ Log Visit</button>
         </div>
         <div class="panel" style="padding:0;overflow:hidden">
           <div class="panel-head" style="padding:16px 18px 0"><h2>Visit history</h2></div>
@@ -216,7 +219,7 @@ td b{color:var(--navy)}
           <div>
             <div class="eyebrow">SUBMISSIONS</div>
             <h1 id="convTitle">My Conversions</h1>
-            <p>All doctor conversion submissions.</p>
+            <p>All doctor conversion submissions with proof photos.</p>
           </div>
           <button class="btn primary" id="convActionBtn" onclick="openModal()">＋ Submit Conversion</button>
         </div>
@@ -227,31 +230,6 @@ td b{color:var(--navy)}
               <thead><tr id="convHeaderRow"><th>Doctor</th><th>Hospital</th><th>City</th><th>Photo</th><th>Status</th><th>Submitted</th></tr></thead>
               <tbody id="myConversionsBody"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
             </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- RANKINGS -->
-      <section id="rankings" class="section">
-        <div class="heading">
-          <div><div class="eyebrow">ALL-INDIA</div><h1>Leaderboard</h1><p>Aggregate approved conversion counts.</p></div>
-        </div>
-        <div class="panel">
-          <div class="panel-head"><h2>Top performers</h2></div>
-          <div class="lb-list" id="leaderboardList"><div class="empty">Loading…</div></div>
-        </div>
-      </section>
-
-      <!-- REWARDS -->
-      <section id="rewards" class="section">
-        <div class="heading">
-          <div><div class="eyebrow">REWARDS</div><h1>My Rewards</h1><p>Every 5 approved conversions unlocks 1 gift.</p></div>
-        </div>
-        <div class="panel">
-          <h2>Gift progress</h2>
-          <div class="rewardbox">
-            <div class="gift">🎁</div>
-            <div><strong id="rewardCount">0 gifts</strong><p id="rewardHint">—</p></div>
           </div>
         </div>
       </section>
@@ -291,6 +269,31 @@ td b{color:var(--navy)}
         </div>
       </section>
 
+      <!-- LEADERBOARD -->
+      <section id="rankings" class="section">
+        <div class="heading">
+          <div><div class="eyebrow">LEADERBOARD</div><h1>Top Performers</h1><p>Aggregate approved conversion counts in your scope.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Rankings</h2></div>
+          <div class="lb-list" id="leaderboardList"><div class="empty">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- REWARDS -->
+      <section id="rewards" class="section">
+        <div class="heading">
+          <div><div class="eyebrow">REWARDS</div><h1>My Rewards</h1><p>Every 5 approved conversions unlocks 1 gift.</p></div>
+        </div>
+        <div class="panel">
+          <h2>Gift progress</h2>
+          <div class="rewardbox">
+            <div class="gift">🎁</div>
+            <div><strong id="rewardCount">0 gifts</strong><p id="rewardHint">—</p></div>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 </div>
@@ -299,7 +302,7 @@ td b{color:var(--navy)}
 <div class="modalback" id="modalBack">
   <div class="modal">
     <h2>Submit New Conversion</h2>
-    <p>Upload a photo as proof. Optionally link to a plan target doctor.</p>
+    <p>Upload a photo as proof and optionally link to an approved plan doctor.</p>
     <div class="formgrid">
       <div class="field full"><label>Doctor name</label><input id="doctorName" placeholder="Dr. Full Name"></div>
       <div class="field"><label>Hospital</label><input id="hospital" placeholder="Hospital name"></div>
@@ -331,13 +334,13 @@ td b{color:var(--navy)}
 <div class="modalback" id="visitModal">
   <div class="modal">
     <h2>Log Weekly Visit</h2>
-    <p>Record the doctor visit and next follow-up.</p>
+    <p>Record the doctor visit, feedback and next follow-up date.</p>
     <div class="formgrid">
       <div class="field"><label>Visit date</label><input id="visitDate" type="date"></div>
       <div class="field"><label>Next follow-up</label><input id="nextFollowup" type="date"></div>
       <div class="field full"><label>Doctor name</label><input id="visitDoctor" placeholder="Dr. Full Name"></div>
       <div class="field full"><label>Hospital</label><input id="visitHospital" placeholder="Hospital"></div>
-      <div class="field full"><label>Feedback</label><textarea id="visitFeedback" placeholder="What happened during the visit?"></textarea></div>
+      <div class="field full"><label>Feedback</label><textarea id="visitFeedback" placeholder="Visit feedback"></textarea></div>
     </div>
     <div class="modal-actions">
       <button class="btn secondary" onclick="closeVisitModal()">Cancel</button>
@@ -351,8 +354,10 @@ td b{color:var(--navy)}
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
 
+// ⚠️ REPLACE THESE TWO VALUES WITH YOUR NEW SUPABASE PROJECT CREDENTIALS
 const SUPABASE_URL = 'https://zenvnpdjbstlmwvaclfd.supabase.co'
 const SUPABASE_ANON_KEY = 'sb_publishable_9LiCkOdgUPi7eyFz3u0y1Q_AddAiPui'
+
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 window.supabase = supabase
 
@@ -361,7 +366,8 @@ let currentProfile = null
 
 function toast(msg) {
   const t = document.getElementById('toast')
-  t.textContent = msg; t.classList.add('show')
+  t.textContent = msg
+  t.classList.add('show')
   setTimeout(() => t.classList.remove('show'), 2500)
 }
 function esc(s) {
@@ -375,10 +381,12 @@ function monthKey() {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`
 }
 function weekStart() {
-  const d = new Date(); const day = d.getDay() || 7
+  const d = new Date()
+  const day = d.getDay() || 7
   d.setDate(d.getDate() - day + 1)
   return d.toISOString().slice(0,10)
 }
+
 window.login = async function () {
   const username = document.getElementById('loginUsername').value.trim()
   const password = document.getElementById('loginPassword').value
@@ -391,14 +399,11 @@ window.login = async function () {
     return
   }
 
-  // Internal email for Supabase Auth
-  const email = `${username.toLowerCase()}@relugoliz.com`
-
-  // Hidden suffix added so 5-digit passwords pass Supabase's length policy
-  const actualPassword = password + '##rlz'
+  const loginEmail = `${username.toLowerCase()}@relugoliz.com`
+  const actualPassword = `${password}##rlz`
 
   const { error } = await supabase.auth.signInWithPassword({
-    email: email,
+    email: loginEmail,
     password: actualPassword
   })
 
@@ -407,9 +412,14 @@ window.login = async function () {
     err.style.display = 'block'
     return
   }
-
   await bootstrap()
 }
+
+window.logout = async function () {
+  await supabase.auth.signOut()
+  location.reload()
+}
+
 async function bootstrap() {
   const { data: { session } } = await supabase.auth.getSession()
   if (!session) {
@@ -422,24 +432,27 @@ async function bootstrap() {
   document.getElementById('app').style.display = 'flex'
 
   const { data: profile } = await supabase
-    .from('profiles').select('full_name, role, zone, region, hq')
-    .eq('id', currentUser.id).single()
+    .from('profiles')
+    .select('username, full_name, role, zone, region, hq')
+    .eq('id', currentUser.id)
+    .single()
+
   currentProfile = profile || { role: 'employee', full_name: currentUser.email }
 
-  document.getElementById('userName').textContent = currentProfile.full_name || currentUser.email
+  document.getElementById('userName').textContent = currentProfile.full_name || currentProfile.username || 'User'
   const labels = {
-    admin: 'Admin · All India',
-    zonal_manager: `Zonal Manager · ${currentProfile.zone || ''}`,
+    admin: `Admin · ${currentProfile.zone || 'HO'}`,
+    zonal_manager: `Zonal Manager · ${currentProfile.zone || ''} Zone`,
     regional_manager: `Regional Manager · ${currentProfile.region || ''}`,
-    employee: `Employee · ${currentProfile.hq || ''}`
+    employee: `Field Employee · ${currentProfile.hq || ''}`
   }
   document.getElementById('userRole').textContent = labels[currentProfile.role] || 'Employee'
-  document.getElementById('avatar').textContent = (currentProfile.full_name || currentUser.email || 'U')[0].toUpperCase()
+  document.getElementById('avatar').textContent = (currentProfile.full_name || 'U')[0].toUpperCase()
 
-  // Manager-only views
   if (isManager()) {
     document.getElementById('navApprovals').style.display = 'flex'
     document.getElementById('navRewards').style.display = 'none'
+    document.getElementById('dashActionBtn').style.display = 'none'
   }
 
   wireNavigation()
@@ -453,8 +466,10 @@ function wireNavigation() {
       btn.classList.add('active')
       document.querySelectorAll('.section').forEach(s => s.classList.remove('show'))
       document.getElementById(btn.dataset.page).classList.add('show')
-      const names = { dashboard:'Dashboard', plan:'Monthly Plan', visits:'Weekly Visits',
-        doctors:'Conversions', rankings:'Leaderboard', rewards:'Rewards', approvals:'Approvals' }
+      const names = {
+        dashboard:'Dashboard', plan:'Monthly Plan', visits:'Weekly Visits',
+        doctors:'Conversions', approvals:'Approvals', rankings:'Leaderboard', rewards:'Rewards'
+      }
       document.getElementById('crumb').textContent = names[btn.dataset.page] || btn.dataset.page
     }
   })
@@ -470,21 +485,15 @@ async function loadAll() {
   if (isManager()) await loadPendingApprovals()
 }
 
-/* ---------- DASHBOARD ---------- */
+/* DASHBOARD */
 async function loadDashboard() {
   const manager = isManager()
   document.getElementById('dashTitle').textContent = manager ? 'Team Dashboard' : 'My Dashboard'
   document.getElementById('dashEyebrow').textContent = manager ? 'TEAM OVERVIEW' : 'EMPLOYEE OVERVIEW'
   document.getElementById('dashSubtitle').textContent = manager
-    ? 'Aggregated performance of your team in scope.'
+    ? 'Performance summary of employees in your scope.'
     : 'Track your plans, conversions, visits and rewards.'
 
-  if (manager) {
-    document.getElementById('dashActionBtn').style.display = 'none'
-    document.getElementById('navRewards').style.display = 'none'
-  }
-
-  // Approved this month (scoped by RLS)
   const monthStart = monthKey() + '-01'
   let q = supabase.from('conversions').select('*', { count:'exact', head:true })
     .eq('status','approved').gte('submitted_at', monthStart)
@@ -499,20 +508,24 @@ async function loadDashboard() {
   document.getElementById('statPending').textContent = pending ?? 0
 
   if (manager) {
-    // Pending plan approvals
+    document.getElementById('card1Title').textContent = 'Team approved this month'
+    document.getElementById('card2Title').textContent = 'Pending conversions'
+    document.getElementById('card3Title').textContent = 'Pending plans'
+    document.getElementById('card3Sub').textContent = 'Plans awaiting review'
+    document.getElementById('card4Title').textContent = 'Approvals waiting'
+    document.getElementById('card4Sub').textContent = 'Total items to review'
+
     const { count: pendingPlans } = await supabase
       .from('monthly_plans').select('*', { count:'exact', head:true }).eq('status','pending')
     document.getElementById('statVisits').textContent = pendingPlans ?? 0
-    document.querySelectorAll('.stat-top')[2].textContent = 'Pending plans'
-    document.getElementById('statGifts').textContent = '—'
-    document.querySelectorAll('.stat-top')[3].textContent = 'Approvals waiting'
+    document.getElementById('statGifts').textContent = (pending ?? 0) + (pendingPlans ?? 0)
+
     document.getElementById('goalTitle').textContent = 'Monthly team goal progress'
-    document.getElementById('goalSub').textContent = 'Approved this month vs 100'
-    const pct = Math.min(100, Math.round(((approved ?? 0) / 100) * 100))
+    document.getElementById('goalSub').textContent = 'Approved conversions this month'
+    const pct = Math.min(100, Math.round(((approved ?? 0) / 50) * 100))
     document.getElementById('progressBar').style.width = pct + '%'
     document.getElementById('progressLabel').textContent = pct + '%'
   } else {
-    // Visits this week
     const { count: visits } = await supabase.from('visits')
       .select('*', { count:'exact', head:true })
       .eq('employee_id', currentUser.id).gte('visit_date', weekStart())
@@ -521,7 +534,6 @@ async function loadDashboard() {
     const { data: gifts } = await supabase.rpc('get_my_rewards')
     document.getElementById('statGifts').textContent = gifts ?? 0
 
-    // Plan progress
     const { data: plan } = await supabase.from('monthly_plans')
       .select('id, status, plan_doctors(status)')
       .eq('employee_id', currentUser.id).eq('month', monthKey()).maybeSingle()
@@ -533,7 +545,6 @@ async function loadDashboard() {
       (plan ? ` (plan ${plan.status})` : ' (no plan this month)')
   }
 
-  // Trend
   const { data: trend } = await supabase.rpc('get_dashboard_trend')
   const chart = document.getElementById('trendChart')
   if (!trend || !trend.length) {
@@ -549,14 +560,14 @@ async function loadDashboard() {
   }
 }
 
-/* ---------- MONTHLY PLAN ---------- */
+/* MONTHLY PLAN */
 async function loadMonthlyPlan() {
   const wrap = document.getElementById('planContent')
   const btn = document.getElementById('newPlanBtn')
   btn.style.display = isManager() ? 'none' : 'inline-block'
 
   if (isManager()) {
-    wrap.innerHTML = '<div class="panel"><div class="empty">Plan submission is for field employees. Managers review plans in Approvals.</div></div>'
+    wrap.innerHTML = '<div class="panel"><div class="empty">Managers review plans under Approvals → Pending Plans.</div></div>'
     return
   }
 
@@ -568,6 +579,7 @@ async function loadMonthlyPlan() {
     .maybeSingle()
 
   if (!plan) {
+    btn.style.display = 'inline-block'
     btn.textContent = '＋ Create Plan'
     wrap.innerHTML = `<div class="panel"><div class="empty">No plan for ${monthKey()}. Create a plan with 10 target doctors at the start of the month.</div></div>`
     return
@@ -576,7 +588,7 @@ async function loadMonthlyPlan() {
   btn.style.display = plan.status === 'approved' ? 'none' : 'inline-block'
   btn.textContent = plan.status === 'rejected' ? '↻ Resubmit Plan' : 'Plan Submitted'
 
-  const statusTag = { pending:'pending', approved:'approved', rejected:'rejected' }[plan.status]
+  const statusTag = plan.status
   wrap.innerHTML = `
     <div class="panel">
       <div class="panel-head">
@@ -602,7 +614,6 @@ async function loadMonthlyPlan() {
 }
 
 window.openPlanModal = async function () {
-  // If an existing plan for this month is rejected, delete it so submit_plan can insert fresh
   const { data: existing } = await supabase.from('monthly_plans')
     .select('id, status').eq('employee_id', currentUser.id).eq('month', monthKey()).maybeSingle()
   if (existing && existing.status === 'approved') { toast('Plan already approved for this month'); return }
@@ -645,7 +656,7 @@ window.submitPlan = async function () {
   await loadDashboard()
 }
 
-/* ---------- VISITS ---------- */
+/* VISITS */
 window.openVisitModal = function () {
   document.getElementById('visitDate').value = new Date().toISOString().slice(0,10)
   document.getElementById('visitDoctor').value = ''
@@ -682,34 +693,36 @@ async function loadVisits() {
   const manager = isManager()
   const body = document.getElementById('visitsBody')
   const header = document.getElementById('visitsHeaderRow')
+  document.getElementById('visitActionBtn').style.display = manager ? 'none' : 'inline-block'
 
-  let q = supabase.from('visits').select('*').order('visit_date', { ascending: false }).limit(200)
+  let q = supabase.from('visits').select('*, profiles!visits_employee_id_fkey(full_name)')
+    .order('visit_date', { ascending: false }).limit(200)
   if (!manager) q = q.eq('employee_id', currentUser.id)
 
   const { data, error } = await q
-  if (error) { body.innerHTML = `<tr><td colspan="5" class="empty">${error.message}</td></tr>`; return }
+  if (error) { body.innerHTML = `<tr><td colspan="6" class="empty">${error.message}</td></tr>`; return }
 
-  header.innerHTML = `<th>Visit date</th><th>Doctor</th><th>Hospital</th><th>Feedback</th><th>Next follow-up</th>`
-  if (!data.length) { body.innerHTML = '<tr><td colspan="5" class="empty">No visits logged yet.</td></tr>'; return }
+  header.innerHTML = `<th>Visit date</th><th>Doctor</th><th>Hospital</th><th>Feedback</th><th>Next follow-up</th>${manager ? '<th>Employee</th>' : ''}`
+  if (!data.length) { body.innerHTML = '<tr><td colspan="6" class="empty">No visits logged yet.</td></tr>'; return }
 
   body.innerHTML = data.map(v => `
     <tr>
       <td><b>${v.visit_date}</b></td>
       <td>${esc(v.doctor_name)}</td>
       <td>${esc(v.hospital || '—')}</td>
-      <td style="white-space:normal;max-width:340px">${esc(v.feedback || '—')}</td>
+      <td style="white-space:normal;max-width:320px">${esc(v.feedback || '—')}</td>
       <td>${v.next_followup || '—'}</td>
+      ${manager ? `<td>${esc(v.profiles?.full_name || '—')}</td>` : ''}
     </tr>`).join('')
 }
 
-/* ---------- CONVERSIONS ---------- */
+/* CONVERSIONS */
 window.openModal = async function () {
   document.getElementById('doctorName').value = ''
   document.getElementById('hospital').value = ''
   document.getElementById('city').value = ''
   document.getElementById('photoInput').value = ''
 
-  // Populate plan doctor dropdown
   const select = document.getElementById('planDoctorSelect')
   select.innerHTML = '<option value="">— Not linked —</option>'
   const { data: plan } = await supabase
@@ -799,37 +812,7 @@ async function loadConversions() {
     </tr>`).join('')
 }
 
-/* ---------- LEADERBOARD ---------- */
-async function loadLeaderboard() {
-  const { data, error } = await supabase.rpc('get_leaderboard')
-  const list = document.getElementById('leaderboardList')
-  if (error) { list.innerHTML = `<div class="empty">${error.message}</div>`; return }
-  if (!data || !data.length) { list.innerHTML = '<div class="empty">No approved conversions yet.</div>'; return }
-  const sorted = [...data].sort((a,b) => Number(b.approved_count) - Number(a.approved_count))
-  list.innerHTML = sorted.map((r,i) => `
-    <div class="lb-list-row">
-      <div class="rank-no">#${i+1}</div>
-      <div><b>${esc(r.full_name || 'Employee ' + String(r.employee_id).slice(0,8))}</b></div>
-      <div><strong>${r.approved_count}</strong></div>
-    </div>`).join('')
-}
-
-/* ---------- REWARDS ---------- */
-async function loadRewards() {
-  if (isManager()) return
-  const { data: gifts } = await supabase.rpc('get_my_rewards')
-  const g = gifts ?? 0
-  document.getElementById('rewardCount').textContent = g + (g === 1 ? ' gift' : ' gifts')
-  const { count: approved } = await supabase.from('conversions')
-    .select('*', { count:'exact', head:true })
-    .eq('employee_id', currentUser.id).eq('status','approved')
-  const rem = (approved ?? 0) % 5
-  document.getElementById('rewardHint').textContent = rem === 0 && approved > 0
-    ? 'Next gift unlocks after 5 more approved conversions.'
-    : `Approve ${5 - rem} more conversion${5 - rem === 1 ? '' : 's'} to unlock the next gift.`
-}
-
-/* ---------- APPROVALS ---------- */
+/* APPROVALS */
 window.switchApprovalTab = function (tab) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'))
   document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active')
@@ -840,7 +823,6 @@ window.switchApprovalTab = function (tab) {
 async function loadPendingApprovals() {
   if (!isManager()) return
 
-  // Pending conversions
   const { data: pending } = await supabase.from('conversions')
     .select('*, profiles!conversions_employee_id_fkey(full_name)')
     .eq('status','pending').order('submitted_at', { ascending: true })
@@ -862,7 +844,6 @@ async function loadPendingApprovals() {
       </tr>`).join('')
   }
 
-  // Pending plans
   const { data: plans } = await supabase.from('monthly_plans')
     .select('*, profiles!monthly_plans_employee_id_fkey(full_name), plan_doctors(count)')
     .eq('status','pending').order('submitted_at', { ascending: true })
@@ -889,29 +870,71 @@ window.approveConversion = async function (id) {
     .update({ status:'approved', approved_at: new Date().toISOString(), approved_by: currentUser.id })
     .eq('id', id)
   if (error) { toast(error.message); return }
-  toast('Approved'); await loadPendingApprovals(); await loadDashboard()
+  toast('Approved')
+  await loadPendingApprovals()
+  await loadDashboard()
 }
+
 window.rejectConversion = async function (id) {
   const { error } = await supabase.from('conversions')
     .update({ status:'rejected', approved_at: new Date().toISOString(), approved_by: currentUser.id })
     .eq('id', id)
   if (error) { toast(error.message); return }
-  toast('Rejected'); await loadPendingApprovals(); await loadDashboard()
+  toast('Rejected')
+  await loadPendingApprovals()
+  await loadDashboard()
 }
+
 window.approvePlan = async function (id) {
   const { error } = await supabase.from('monthly_plans')
     .update({ status:'approved', reviewed_at: new Date().toISOString(), reviewed_by: currentUser.id })
     .eq('id', id)
   if (error) { toast(error.message); return }
-  toast('Plan approved'); await loadPendingApprovals()
+  toast('Plan approved')
+  await loadPendingApprovals()
 }
+
 window.rejectPlan = async function (id) {
   const note = prompt('Reason for rejection (shown to employee):') || ''
   const { error } = await supabase.from('monthly_plans')
     .update({ status:'rejected', reviewed_at: new Date().toISOString(), reviewed_by: currentUser.id, review_note: note })
     .eq('id', id)
   if (error) { toast(error.message); return }
-  toast('Plan rejected'); await loadPendingApprovals()
+  toast('Plan rejected')
+  await loadPendingApprovals()
+}
+
+/* LEADERBOARD */
+async function loadLeaderboard() {
+  const { data, error } = await supabase.rpc('get_leaderboard')
+  const list = document.getElementById('leaderboardList')
+  if (error) { list.innerHTML = `<div class="empty">${error.message}</div>`; return }
+  if (!data || !data.length) { list.innerHTML = '<div class="empty">No approved conversions yet.</div>'; return }
+  list.innerHTML = data.map((r,i) => `
+    <div class="lb-list-row">
+      <div class="rank-no">#${i+1}</div>
+      <div>
+        <b>${esc(r.full_name || r.username || 'Employee')}</b>
+        <small>${esc([r.hq, r.region, r.zone].filter(Boolean).join(' · '))}</small>
+      </div>
+      <div><strong>${r.approved_count}</strong></div>
+    </div>`).join('')
+}
+
+/* REWARDS */
+async function loadRewards() {
+  if (isManager()) return
+  const { data: gifts } = await supabase.rpc('get_my_rewards')
+  const g = gifts ?? 0
+  document.getElementById('rewardCount').textContent = g + (g === 1 ? ' gift' : ' gifts')
+
+  const { count: approved } = await supabase.from('conversions')
+    .select('*', { count:'exact', head:true })
+    .eq('employee_id', currentUser.id).eq('status','approved')
+  const rem = (approved ?? 0) % 5
+  document.getElementById('rewardHint').textContent = rem === 0 && approved > 0
+    ? 'Next gift unlocks after 5 more approved conversions.'
+    : `Approve ${5 - rem} more conversion${5 - rem === 1 ? '' : 's'} to unlock the next gift.`
 }
 
 bootstrap()
