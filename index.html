@@ -35,17 +35,23 @@ button,input,select,textarea{font:inherit}
 .primary{background:var(--teal);color:white}.primary:hover{background:#c91523}
 .secondary{background:#edf2f7;color:var(--navy)}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
+.cards.cards-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
 .stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
 .stat-icon{width:32px;height:32px;border-radius:10px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:16px}
 .stat strong{display:block;font-size:25px;color:var(--navy);margin:9px 0 2px}
-.stat small{color:var(--muted);font-size:11px}
+.stat small{color:var(--green);font-size:11px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);min-width:0;margin-bottom:14px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
 .panel h2{font-size:15px;color:var(--navy);margin:0}
 .sub{color:var(--muted);font-size:11px;margin-top:2px}
 .progresswrap{background:#f0e9eb;height:10px;border-radius:20px;overflow:hidden;margin:12px 0 6px}
 .progress{height:100%;width:0%;background:linear-gradient(90deg,#ed1c2b,#078a4c);border-radius:20px;transition:width .25s}
+.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:14px}
+.barrow{margin:11px 0}
+.barlabel{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+.bar{height:9px;border-radius:99px;background:#eef0f2;overflow:hidden}
+.bar span{height:100%;display:block;background:var(--red);border-radius:99px}
 table{width:100%;border-collapse:collapse;text-align:left}
 th{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#8290a0;background:#f8fafc;padding:11px 14px;white-space:nowrap}
 td{padding:11px 14px;border-top:1px solid var(--line);font-size:12px;white-space:nowrap}
@@ -102,8 +108,9 @@ td b{color:var(--navy)}
 .login-card input{width:100%;padding:10px;margin-bottom:10px;border:1px solid #e9e6e8;border-radius:8px;font-size:14px}
 .login-card button{width:100%;padding:11px;background:#ed1c2b;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
 .login-err{color:#b64c4c;font-size:12px;margin:10px 0 0;display:none}
+@media(max-width:1100px){.cards.cards-5{grid-template-columns:repeat(3,1fr)}.two-col{grid-template-columns:1fr}}
 @media(max-width:950px){.sidebar{width:200px}.cards{grid-template-columns:repeat(2,1fr)}.content{padding:20px 16px}.topbar{padding:0 16px}}
-@media(max-width:650px){.sidebar{width:58px;padding:16px 6px}.brand div:last-child,.nav button span:not(.ico),.sidefoot{display:none}.nav button{justify-content:center;padding:12px 4px}.content{padding:16px 12px}.heading{flex-direction:column}.heading h1{font-size:20px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.plan-doctor-row{grid-template-columns:1fr}}
+@media(max-width:650px){.sidebar{width:58px;padding:16px 6px}.brand div:last-child,.nav button span:not(.ico),.sidefoot{display:none}.nav button{justify-content:center;padding:12px 4px}.content{padding:16px 12px}.heading{flex-direction:column}.heading h1{font-size:20px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.plan-doctor-row{grid-template-columns:1fr}.cards.cards-5{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -169,24 +176,68 @@ td b{color:var(--navy)}
             <h1 id="dashTitle">My Dashboard</h1>
             <p id="dashSubtitle">Track your plans, conversions, visits and rewards.</p>
           </div>
-          <button class="btn primary" id="dashActionBtn" onclick="openModal()">＋ Submit Conversion</button>
-        </div>
-        <div class="cards">
-          <div class="stat"><div class="stat-top"><span id="card1Title">Approved this month</span><span class="stat-icon">✓</span></div><strong id="statApproved">0</strong><small>Conversions approved</small></div>
-          <div class="stat"><div class="stat-top"><span id="card2Title">Pending conversions</span><span class="stat-icon">⏳</span></div><strong id="statPending">0</strong><small>Awaiting review</small></div>
-          <div class="stat"><div class="stat-top"><span id="card3Title">Visits this week</span><span class="stat-icon">📍</span></div><strong id="statVisits">0</strong><small id="card3Sub">Weekly visit reports</small></div>
-          <div class="stat"><div class="stat-top"><span id="card4Title">Gifts unlocked</span><span class="stat-icon">🎁</span></div><strong id="statGifts">0</strong><small id="card4Sub">1 per 5 approved</small></div>
-        </div>
-        <div class="panel">
-          <div class="panel-head">
-            <div><h2 id="goalTitle">Monthly goal progress</h2><div class="sub" id="goalSub">0 of 10 targets converted</div></div>
-            <b id="progressLabel">0%</b>
+          <div style="display:flex;gap:8px">
+            <button class="btn secondary" id="dashRefreshBtn" onclick="loadDashboard()">↻ Refresh</button>
+            <button class="btn primary" id="dashActionBtn" onclick="openModal()">＋ Submit Conversion</button>
           </div>
-          <div class="progresswrap"><div class="progress" id="progressBar"></div></div>
         </div>
-        <div class="panel">
-          <div class="panel-head"><div><h2>Last 4 months conversions</h2><div class="sub">Approved conversions per month</div></div></div>
-          <div class="trend-chart" id="trendChart"></div>
+
+        <!-- EMPLOYEE DASHBOARD -->
+        <div id="empDashContent">
+          <div class="cards">
+            <div class="stat"><div class="stat-top"><span>Approved this month</span><span class="stat-icon">✓</span></div><strong id="statApproved">0</strong><small>Conversions approved</small></div>
+            <div class="stat"><div class="stat-top"><span>Pending conversions</span><span class="stat-icon">⏳</span></div><strong id="statPending">0</strong><small>Awaiting review</small></div>
+            <div class="stat"><div class="stat-top"><span>Visits this week</span><span class="stat-icon">📍</span></div><strong id="statVisits">0</strong><small>Weekly visit reports</small></div>
+            <div class="stat"><div class="stat-top"><span>Gifts unlocked</span><span class="stat-icon">🎁</span></div><strong id="statGifts">0</strong><small>1 per 5 approved</small></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Monthly goal progress</h2><div class="sub" id="goalSub">0 of 10 targets converted</div></div>
+              <b id="progressLabel">0%</b>
+            </div>
+            <div class="progresswrap"><div class="progress" id="progressBar"></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h2>Last 4 months conversions</h2><div class="sub">Approved conversions per month</div></div></div>
+            <div class="trend-chart" id="trendChartEmp"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN / MANAGER DASHBOARD (V2 STYLE) -->
+        <div id="adminDashContent" style="display:none">
+          <div class="cards cards-5">
+            <div class="stat"><div class="stat-top"><span>Monthly Conversion Target</span></div><strong id="v2Target">0</strong><small id="v2TargetSub">0 SBO × 5</small></div>
+            <div class="stat"><div class="stat-top"><span>Verified Conversions</span></div><strong id="v2Verified">0</strong><small id="v2AchieveSub">0% achievement</small></div>
+            <div class="stat"><div class="stat-top"><span>Pending Approvals</span></div><strong id="v2Pending">0</strong><small id="v2PendingSub">Requires manager review</small></div>
+            <div class="stat"><div class="stat-top"><span>Rewards Earned</span></div><strong id="v2Rewards">0</strong><small>Gift milestones achieved</small></div>
+            <div class="stat"><div class="stat-top"><span>Active SBOs</span></div><strong id="v2ActiveSbos">0</strong><small id="v2ActiveRegions">0 regions</small></div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel" style="margin-bottom:0">
+              <div class="panel-head"><div><h2>Region performance</h2><div class="sub">Approved this month vs target</div></div></div>
+              <div id="v2RegionBars"><div class="empty">Loading…</div></div>
+            </div>
+            <div class="panel" style="margin-bottom:0">
+              <div class="panel-head"><div><h2>Conversion status</h2><div class="sub">This month breakdown</div></div></div>
+              <div id="v2StatusBars"><div class="empty">Loading…</div></div>
+            </div>
+          </div>
+
+          <div class="panel" style="padding:0;overflow:hidden">
+            <div class="panel-head" style="padding:16px 18px 0"><h2>Recent activity</h2></div>
+            <div style="overflow-x:auto">
+              <table>
+                <thead><tr><th>Submission</th><th>SBO</th><th>Doctor</th><th>HQ</th><th>Status</th></tr></thead>
+                <tbody id="v2RecentBody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h2>Last 4 months conversions</h2><div class="sub">Approved conversions per month</div></div></div>
+            <div class="trend-chart" id="trendChartAdmin"></div>
+          </div>
         </div>
       </section>
 
@@ -661,13 +712,14 @@ async function bootstrap() {
   document.getElementById('userRole').textContent = labels[currentProfile.role] || 'Employee'
   document.getElementById('avatar').textContent = (currentProfile.full_name || 'U')[0].toUpperCase()
 
-  // Role-based nav visibility
   if (isManager()) {
     document.getElementById('navApprovals').style.display = 'flex'
     document.getElementById('navRewards').style.display = 'none'
     document.getElementById('dashActionBtn').style.display = 'none'
     document.getElementById('navDoctorMaster').style.display = 'flex'
     document.getElementById('navRewardTracker').style.display = 'flex'
+    document.getElementById('empDashContent').style.display = 'none'
+    document.getElementById('adminDashContent').style.display = 'block'
   }
   if (isAdmin()) {
     document.getElementById('navEmployees').style.display = 'flex'
@@ -714,80 +766,146 @@ async function loadAll() {
   if (isManager()) await loadPendingApprovals()
 }
 
-/* ---------- DASHBOARD ---------- */
+/* ---------- DASHBOARD (EMPLOYEE + ADMIN V2) ---------- */
+function renderTrendChart(containerId, trend) {
+  const chart = document.getElementById(containerId)
+  if (!chart) return
+  if (!trend || !trend.length) {
+    chart.innerHTML = '<div class="empty">No approved conversions in the last 4 months.</div>'
+    return
+  }
+  const max = Math.max(1, ...trend.map(t => Number(t.conversions)))
+  chart.innerHTML = trend.map(t => `
+    <div class="trend-col">
+      <b>${t.conversions}</b>
+      <div class="trend-bar" style="height:${(Number(t.conversions)/max)*120}px"></div>
+      <small>${t.month}</small>
+    </div>`).join('')
+}
+
 async function loadDashboard() {
   const manager = isManager()
-  document.getElementById('dashTitle').textContent = manager ? 'Team Dashboard' : 'My Dashboard'
-  document.getElementById('dashEyebrow').textContent = manager ? 'TEAM OVERVIEW' : 'EMPLOYEE OVERVIEW'
 
-  const { data: cfg } = await supabase.from('campaign_settings').select('*').eq('id',1).maybeSingle()
-  const convPerSbo = cfg?.conversions_per_sbo || 5
+  if (manager) {
+    document.getElementById('dashTitle').textContent = 'Admin Dashboard'
+    document.getElementById('dashEyebrow').textContent = 'CAMPAIGN OVERVIEW'
+    document.getElementById('dashSubtitle').textContent =
+      currentProfile.role === 'admin' ? 'All-India campaign overview' :
+      currentProfile.role === 'zonal_manager' ? `Zone overview · ${currentProfile.zone}` :
+      `Region overview · ${currentProfile.region}`
+
+    const { data, error } = await supabase.rpc('get_manager_dashboard')
+    if (error) { toast(error.message); return }
+
+    document.getElementById('v2Target').textContent = data.monthly_target ?? 0
+    document.getElementById('v2TargetSub').textContent =
+      `${data.active_sbos} SBO × ${data.conversions_per_sbo}`
+
+    document.getElementById('v2Verified').textContent = data.verified ?? 0
+    document.getElementById('v2AchieveSub').textContent =
+      `${data.achievement_pct ?? 0}% achievement`
+
+    document.getElementById('v2Pending').textContent = (data.pending ?? 0) + (data.pending_plans ?? 0)
+    document.getElementById('v2PendingSub').textContent =
+      `${data.pending ?? 0} conversions · ${data.pending_plans ?? 0} plans`
+
+    document.getElementById('v2Rewards').textContent = data.rewards_earned ?? 0
+    document.getElementById('v2ActiveSbos').textContent = data.active_sbos ?? 0
+    document.getElementById('v2ActiveRegions').textContent = `${data.active_regions ?? 0} regions`
+
+    // Region performance bars
+    const regions = data.region_performance || []
+    const regionBox = document.getElementById('v2RegionBars')
+    if (!regions.length) {
+      regionBox.innerHTML = '<div class="empty">No region data yet.</div>'
+    } else {
+      regionBox.innerHTML = regions.map(r => {
+        const pct = r.target > 0 ? Math.min(100, (r.approved / r.target) * 100) : 0
+        return `
+          <div class="barrow">
+            <div class="barlabel"><span>${esc(r.region)}</span><b>${r.approved} / ${r.target}</b></div>
+            <div class="bar"><span style="width:${pct}%"></span></div>
+          </div>`
+      }).join('')
+    }
+
+    // Conversion status bars
+    const total = (data.verified || 0) + (data.pending || 0) + (data.rejected || 0)
+    const pctOf = n => total > 0 ? ((n / total) * 100).toFixed(1) : 0
+    document.getElementById('v2StatusBars').innerHTML = `
+      <div class="barrow">
+        <div class="barlabel"><span>Verified</span><b>${data.verified ?? 0}</b></div>
+        <div class="bar"><span style="width:${pctOf(data.verified ?? 0)}%"></span></div>
+      </div>
+      <div class="barrow">
+        <div class="barlabel"><span>Pending</span><b>${data.pending ?? 0}</b></div>
+        <div class="bar"><span style="width:${pctOf(data.pending ?? 0)}%;background:#e6a23c"></span></div>
+      </div>
+      <div class="barrow">
+        <div class="barlabel"><span>Rejected / Returned</span><b>${data.rejected ?? 0}</b></div>
+        <div class="bar"><span style="width:${pctOf(data.rejected ?? 0)}%;background:#667085"></span></div>
+      </div>`
+
+    // Recent activity
+    const recent = data.recent_activity || []
+    const recentBody = document.getElementById('v2RecentBody')
+    if (!recent.length) {
+      recentBody.innerHTML = '<tr><td colspan="5" class="empty">No submissions yet.</td></tr>'
+    } else {
+      recentBody.innerHTML = recent.map(a => `
+        <tr>
+          <td><b>${esc(a.ref)}</b></td>
+          <td>${esc(a.employee)}</td>
+          <td>${esc(a.doctor)}</td>
+          <td>${esc(a.hq)}</td>
+          <td><span class="tag ${a.status}">${a.status}</span></td>
+        </tr>`).join('')
+    }
+
+    renderTrendChart('trendChartAdmin', data.trend)
+    return
+  }
+
+  /* EMPLOYEE DASHBOARD */
+  document.getElementById('dashTitle').textContent = 'My Dashboard'
+  document.getElementById('dashEyebrow').textContent = 'EMPLOYEE OVERVIEW'
+  document.getElementById('dashSubtitle').textContent = 'Track your plans, conversions, visits and rewards.'
+
+  const { data: cfg } = await supabase.from('campaign_settings').select('plan_target_doctors').eq('id',1).maybeSingle()
   const planSize = cfg?.plan_target_doctors || 10
 
   const monthStart = monthKey() + '-01'
-  let q = supabase.from('conversions').select('*', { count:'exact', head:true })
-    .eq('status','approved').gte('submitted_at', monthStart)
-  if (!manager) q = q.eq('employee_id', currentUser.id)
-  const { count: approved } = await q
+  const { count: approved } = await supabase.from('conversions')
+    .select('*', { count:'exact', head:true })
+    .eq('employee_id', currentUser.id).eq('status','approved').gte('submitted_at', monthStart)
 
-  let q2 = supabase.from('conversions').select('*', { count:'exact', head:true }).eq('status','pending')
-  if (!manager) q2 = q2.eq('employee_id', currentUser.id)
-  const { count: pending } = await q2
+  const { count: pending } = await supabase.from('conversions')
+    .select('*', { count:'exact', head:true })
+    .eq('employee_id', currentUser.id).eq('status','pending')
+
+  const { count: visits } = await supabase.from('visits')
+    .select('*', { count:'exact', head:true })
+    .eq('employee_id', currentUser.id).gte('visit_date', weekStart())
+
+  const { data: gifts } = await supabase.rpc('get_my_rewards')
 
   document.getElementById('statApproved').textContent = approved ?? 0
   document.getElementById('statPending').textContent = pending ?? 0
+  document.getElementById('statVisits').textContent = visits ?? 0
+  document.getElementById('statGifts').textContent = gifts ?? 0
 
-  if (manager) {
-    document.getElementById('card1Title').textContent = 'Team approved this month'
-    document.getElementById('card2Title').textContent = 'Pending conversions'
-    document.getElementById('card3Title').textContent = 'Pending plans'
-    document.getElementById('card3Sub').textContent = 'Plans awaiting review'
-    document.getElementById('card4Title').textContent = 'Approvals waiting'
-    document.getElementById('card4Sub').textContent = 'Total items to review'
-
-    const { count: pendingPlans } = await supabase
-      .from('monthly_plans').select('*', { count:'exact', head:true }).eq('status','pending')
-    document.getElementById('statVisits').textContent = pendingPlans ?? 0
-    document.getElementById('statGifts').textContent = (pending ?? 0) + (pendingPlans ?? 0)
-
-    document.getElementById('goalTitle').textContent = 'Monthly team goal progress'
-    document.getElementById('goalSub').textContent = 'Approved conversions this month'
-    const pct = Math.min(100, Math.round(((approved ?? 0) / 50) * 100))
-    document.getElementById('progressBar').style.width = pct + '%'
-    document.getElementById('progressLabel').textContent = pct + '%'
-  } else {
-    const { count: visits } = await supabase.from('visits')
-      .select('*', { count:'exact', head:true })
-      .eq('employee_id', currentUser.id).gte('visit_date', weekStart())
-    document.getElementById('statVisits').textContent = visits ?? 0
-
-    const { data: gifts } = await supabase.rpc('get_my_rewards')
-    document.getElementById('statGifts').textContent = gifts ?? 0
-
-    const { data: plan } = await supabase.from('monthly_plans')
-      .select('id, status, plan_doctors(status)')
-      .eq('employee_id', currentUser.id).eq('month', monthKey()).maybeSingle()
-    const converted = plan?.plan_doctors?.filter(d => d.status === 'converted').length || 0
-    const pct = Math.min(100, Math.round((converted / planSize) * 100))
-    document.getElementById('progressBar').style.width = pct + '%'
-    document.getElementById('progressLabel').textContent = pct + '%'
-    document.getElementById('goalSub').textContent = `${converted} of ${planSize} targets converted` +
-      (plan ? ` (plan ${plan.status})` : ' (no plan this month)')
-  }
+  const { data: plan } = await supabase.from('monthly_plans')
+    .select('id, status, plan_doctors(status)')
+    .eq('employee_id', currentUser.id).eq('month', monthKey()).maybeSingle()
+  const converted = plan?.plan_doctors?.filter(d => d.status === 'converted').length || 0
+  const pct = Math.min(100, Math.round((converted / planSize) * 100))
+  document.getElementById('progressBar').style.width = pct + '%'
+  document.getElementById('progressLabel').textContent = pct + '%'
+  document.getElementById('goalSub').textContent = `${converted} of ${planSize} targets converted` +
+    (plan ? ` (plan ${plan.status})` : ' (no plan this month)')
 
   const { data: trend } = await supabase.rpc('get_dashboard_trend')
-  const chart = document.getElementById('trendChart')
-  if (!trend || !trend.length) {
-    chart.innerHTML = '<div class="empty">No approved conversions in the last 4 months.</div>'
-  } else {
-    const max = Math.max(1, ...trend.map(t => Number(t.conversions)))
-    chart.innerHTML = trend.map(t => `
-      <div class="trend-col">
-        <b>${t.conversions}</b>
-        <div class="trend-bar" style="height:${(Number(t.conversions)/max)*120}px"></div>
-        <small>${t.month}</small>
-      </div>`).join('')
-  }
+  renderTrendChart('trendChartEmp', trend)
 }
 
 /* ---------- MONTHLY PLAN ---------- */
