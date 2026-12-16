@@ -379,28 +379,37 @@ function weekStart() {
   d.setDate(d.getDate() - day + 1)
   return d.toISOString().slice(0,10)
 }
-
 window.login = async function () {
-    const username = document.getElementById('loginUsername').value.trim()
+  const username = document.getElementById('loginUsername').value.trim()
   const password = document.getElementById('loginPassword').value
   const err = document.getElementById('loginError')
   err.style.display = 'none'
-  if (!username || !password) { err.textContent = 'Enter username and password'; err.style.display='block'; return }
-  const email = username.includes('@') ? username : `${username.toLowerCase()}@relugoliz.com`
-  const { error } = await supabase.auth.signInWithPassword({ email, password })
-  if (error) { err.textContent = 'Invalid username or password'; err.style.display='block'; return }
+
+  if (!username || !password) {
+    err.textContent = 'Enter username and password'
+    err.style.display = 'block'
+    return
+  }
+
+  // Internal email for Supabase Auth
+  const email = `${username.toLowerCase()}@relugoliz.com`
+
+  // Hidden suffix added so 5-digit passwords pass Supabase's length policy
+  const actualPassword = password + '##rlz'
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: email,
+    password: actualPassword
+  })
+
+  if (error) {
+    err.textContent = 'Invalid username or password'
+    err.style.display = 'block'
+    return
+  }
+
   await bootstrap()
-  const email = `${username.toLowerCase()}@relugoliz.com`;
-const actualPassword = password + '##rlz';
-
-const { error } = await supabase.auth.signInWithPassword({
-  email,
-  password: actualPassword
-});
-window.logout = async function () {
-  await supabase.auth.signOut(); location.reload()
 }
-
 async function bootstrap() {
   const { data: { session } } = await supabase.auth.getSession()
   if (!session) {
