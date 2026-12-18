@@ -1,1555 +1,188 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RELUGOLIZ | Employee & Admin Portal</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#262326">
+<title>Relugoliz Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#262326;--teal:#ed1c2b;--mint:#fff0f1;--bg:#f7f7f8;--ink:#292629;--muted:#777178;--line:#e9e6e8;--white:#fff;--red:#ed1c2b;--green:#078a4c;--shadow:0 8px 28px rgba(38,35,38,.07)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
-button,input,select,textarea{font:inherit}
-.app{display:flex;min-height:100vh}
-.sidebar{width:240px;background:linear-gradient(180deg,#262326 0%,#302b2f 100%);color:#fff;padding:22px 15px;display:flex;flex-direction:column}
-.brand{padding:0 4px 20px;border-bottom:1px solid #ffffff20}
-.brand strong{font-size:16px;letter-spacing:.3px}
-.brand small{display:block;color:#b9c9d9;font-size:11px;margin-top:2px}
-.nav{overflow-y:auto}
-.nav button{width:100%;border:0;background:transparent;color:#c7d4e1;text-align:left;padding:10px 12px;border-radius:9px;margin:2px 0;cursor:pointer;display:flex;gap:11px;align-items:center;font-size:13px}
-.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}
-.nav .ico{width:18px;text-align:center;font-size:15px}
-.sidefoot{margin-top:auto;background:#ffffff12;padding:12px;border-radius:10px;color:#d4dfeb;font-size:11px}
-.sidefoot b{display:block;color:#fff;font-size:12px;margin-bottom:4px}
-.main{flex:1;min-width:0}
-.topbar{height:66px;background:#fff;border-bottom:3px solid #ed1c2b;display:flex;align-items:center;justify-content:space-between;padding:0 26px}
-.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}
-.user{display:flex;align-items:center;gap:10px}
-.avatar{height:34px;width:34px;border-radius:50%;background:#e8eef5;color:var(--navy);display:grid;place-items:center;font-weight:700}
-.user small{display:block;color:var(--muted);font-size:11px}
-.content{max-width:1400px;margin:auto;padding:24px 26px 42px}
-.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
-.eyebrow{color:#078a4c;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
-.heading h1{font-size:23px;margin:4px 0 3px;color:var(--navy)}
-.heading p{margin:0;color:var(--muted);font-size:13px}
-.btn{border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px}
-.primary{background:var(--teal);color:white}.primary:hover{background:#c91523}
-.secondary{background:#edf2f7;color:var(--navy)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
-.cards.cards-5{grid-template-columns:repeat(5,minmax(0,1fr))}
-.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
-.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
-.stat-icon{width:32px;height:32px;border-radius:10px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:16px}
-.stat strong{display:block;font-size:25px;color:var(--navy);margin:9px 0 2px}
-.stat small{color:var(--green);font-size:11px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);min-width:0;margin-bottom:14px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
-.panel h2{font-size:15px;color:var(--navy);margin:0}
-.sub{color:var(--muted);font-size:11px;margin-top:2px}
-.progresswrap{background:#f0e9eb;height:10px;border-radius:20px;overflow:hidden;margin:12px 0 6px}
-.progress{height:100%;width:0%;background:linear-gradient(90deg,#ed1c2b,#078a4c);border-radius:20px;transition:width .25s}
-.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:14px}
-.barrow{margin:11px 0}
-.barlabel{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
-.bar{height:9px;border-radius:99px;background:#eef0f2;overflow:hidden}
-.bar span{height:100%;display:block;background:var(--red);border-radius:99px}
-table{width:100%;border-collapse:collapse;text-align:left}
-th{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#8290a0;background:#f8fafc;padding:11px 14px;white-space:nowrap}
-td{padding:11px 14px;border-top:1px solid var(--line);font-size:12px;white-space:nowrap}
-td b{color:var(--navy)}
-.tag{display:inline-block;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:700}
-.approved,.converted,.active{background:#e7f5ed;color:#087b43}
-.pending,.pending_dispatch,.pending_approval{background:#fff4df;color:#a36b12}
-.rejected,.non_target{background:#fceaea;color:#b64c4c}
-.target,.dispatched{background:#e9f0ff;color:#3a5bb6}
-.dropped{background:#f0e9eb;color:#777178}
-.muted{color:var(--muted)}
-.section{display:none}.section.show{display:block}
-.empty{text-align:center;padding:24px;color:var(--muted);font-size:12px}
-.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.filter-bar input,.filter-bar select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font-size:12px}
-.modalback{display:none;position:fixed;inset:0;background:#10243c88;z-index:50;align-items:center;justify-content:center;padding:18px}
-.modalback.open{display:flex}
-.modal{background:#fff;border-radius:14px;width:min(600px,100%);padding:22px;box-shadow:0 20px 70px #0003;max-height:92vh;overflow-y:auto}
-.modal h2{margin:0 0 4px;color:var(--navy);font-size:18px}
-.modal p{margin:0 0 16px;color:var(--muted);font-size:12px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{display:flex;flex-direction:column;gap:5px}
-.field.full{grid-column:1/-1}
-.field label{font-size:11px;font-weight:700;color:#526174}
-.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;font-size:13px}
-.field textarea{resize:vertical;min-height:64px;font-family:inherit}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:11px 16px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:99;font-size:13px}
-.toast.show{display:block}
-.lb-list{display:flex;flex-direction:column;gap:7px}
-.lb-list-row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;background:#faf8f9}
-.lb-list-row .rank-no{font-weight:900;color:#ed1c2b}
-.lb-list-row b{font-size:12px}
-.lb-list-row small{display:block;color:var(--muted);font-size:10px}
-.lb-list-row strong{font-size:14px;color:#262326}
-.rewardbox{background:linear-gradient(135deg,#fdf8ed,#fff);border:1px solid #f1e4c8;border-radius:11px;padding:16px;display:flex;align-items:center;gap:13px;margin-top:14px}
-.gift{height:46px;width:46px;flex:none;border-radius:12px;background:#fff0cf;display:grid;place-items:center;font-size:23px}
-.rewardbox strong{font-size:21px;color:#9a6a16}
-.rewardbox p{margin:2px 0 0;color:#806d4e;font-size:11px}
-.trend-chart{display:flex;align-items:flex-end;gap:14px;height:150px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
-.trend-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
-.trend-bar{width:min(36px,65%);min-height:4px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#ed1c2b,#078a4c);transition:height .25s}
-.trend-col b{font-size:11px}.trend-col small{font-size:10px;color:var(--muted)}
-.plan-doctor-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-bottom:7px}
-.plan-doctor-row input{width:100%;border:1px solid var(--line);border-radius:7px;padding:8px;font-size:12px;background:#fff}
-.photo-thumb{width:42px;height:42px;object-fit:cover;border-radius:6px;display:block}
-.tabs{display:flex;gap:7px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.tab{border:0;background:transparent;padding:8px 14px;font-weight:700;color:#5c5358;cursor:pointer;border-radius:8px;font-size:13px}
-.tab.active{background:var(--teal);color:#fff}
-#loginScreen{position:fixed;inset:0;background:#f7f7f8;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
-.login-card{background:#fff;padding:30px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.08);width:min(380px,100%)}
-.login-card h2{margin:0 0 4px;color:#262326;font-size:20px}
-.login-card p{margin:0 0 18px;color:#777178;font-size:12px}
-.login-card input{width:100%;padding:10px;margin-bottom:10px;border:1px solid #e9e6e8;border-radius:8px;font-size:14px}
-.login-card button{width:100%;padding:11px;background:#ed1c2b;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
-.login-err{color:#b64c4c;font-size:12px;margin:10px 0 0;display:none}
-@media(max-width:1100px){.cards.cards-5{grid-template-columns:repeat(3,1fr)}.two-col{grid-template-columns:1fr}}
-@media(max-width:950px){.sidebar{width:200px}.cards{grid-template-columns:repeat(2,1fr)}.content{padding:20px 16px}.topbar{padding:0 16px}}
-@media(max-width:650px){.sidebar{width:58px;padding:16px 6px}.brand div:last-child,.nav button span:not(.ico),.sidefoot{display:none}.nav button{justify-content:center;padding:12px 4px}.content{padding:16px 12px}.heading{flex-direction:column}.heading h1{font-size:20px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.plan-doctor-row{grid-template-columns:1fr}.cards.cards-5{grid-template-columns:repeat(2,1fr)}}
-</style>
-</head>
-<body>
-
-<!-- LOGIN -->
-<div id="loginScreen">
-  <div class="login-card">
-    <h2>RELUGOLIZ</h2>
-    <p>Employee & Admin Conversion Portal</p>
-    <input id="loginUsername" type="text" placeholder="Username" autocomplete="username">
-    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
-    <button onclick="login()">Sign in</button>
-    <p id="loginError" class="login-err"></p>
-  </div>
-</div>
-
-<!-- APP -->
-<div class="app" id="app" style="display:none">
-  <aside class="sidebar">
-    <div class="brand">
-      <div><strong>RELUGOLIZ</strong><small>Conversion Portal</small></div>
-    </div>
-    <nav class="nav" id="nav">
-      <button class="active" data-page="dashboard"><span class="ico">▦</span><span>Dashboard</span></button>
-      <button data-page="plan"><span class="ico">☰</span><span>Monthly Plan</span></button>
-      <button data-page="visits"><span class="ico">✎</span><span>Weekly Visits</span></button>
-      <button data-page="doctors"><span class="ico">＋</span><span>Conversions</span></button>
-      <button data-page="approvals" id="navApprovals" style="display:none"><span class="ico">✓</span><span>Approvals</span></button>
-      <button data-page="rankings"><span class="ico">🏆</span><span>Leaderboard</span></button>
-      <button data-page="rewards" id="navRewards"><span class="ico">🎁</span><span>My Rewards</span></button>
-
-      <!-- Admin V2 Modules -->
-      <button data-page="employees" id="navEmployees" style="display:none"><span class="ico">♙</span><span>Employee Mapping</span></button>
-      <button data-page="doctorMaster" id="navDoctorMaster" style="display:none"><span class="ico">⚕</span><span>Doctor Master</span></button>
-      <button data-page="rewardTracker" id="navRewardTracker" style="display:none"><span class="ico">📦</span><span>Reward Tracker</span></button>
-      <button data-page="reports" id="navReports" style="display:none"><span class="ico">▤</span><span>Reports & Export</span></button>
-      <button data-page="audit" id="navAudit" style="display:none"><span class="ico">⏱</span><span>Audit Trail</span></button>
-      <button data-page="settings" id="navSettings" style="display:none"><span class="ico">⚙</span><span>Campaign Settings</span></button>
-    </nav>
-    <div class="sidefoot">
-      <b>Campaign Rule</b>
-      Submit 10 target doctors at month start. Every 5 approved conversions = 1 gift.
-    </div>
-  </aside>
-
-  <main class="main">
-    <header class="topbar">
-      <div class="crumb">Relugoliz / <b id="crumb">Dashboard</b></div>
-      <div class="user">
-        <div class="avatar" id="avatar">?</div>
-        <div><b id="userName">—</b><small id="userRole">—</small></div>
-        <button class="btn secondary" onclick="logout()" style="padding:7px 11px">Logout</button>
-      </div>
-    </header>
-
-    <div class="content">
-
-      <!-- DASHBOARD -->
-      <section id="dashboard" class="section show">
-        <div class="heading">
-          <div>
-            <div class="eyebrow" id="dashEyebrow">OVERVIEW</div>
-            <h1 id="dashTitle">My Dashboard</h1>
-            <p id="dashSubtitle">Track your plans, conversions, visits and rewards.</p>
-          </div>
-          <div style="display:flex;gap:8px">
-            <button class="btn secondary" id="dashRefreshBtn" onclick="loadDashboard()">↻ Refresh</button>
-            <button class="btn primary" id="dashActionBtn" onclick="openModal()">＋ Submit Conversion</button>
-          </div>
-        </div>
-
-        <!-- EMPLOYEE DASHBOARD -->
-        <div id="empDashContent">
-          <div class="cards">
-            <div class="stat"><div class="stat-top"><span>Approved this month</span><span class="stat-icon">✓</span></div><strong id="statApproved">0</strong><small>Conversions approved</small></div>
-            <div class="stat"><div class="stat-top"><span>Pending conversions</span><span class="stat-icon">⏳</span></div><strong id="statPending">0</strong><small>Awaiting review</small></div>
-            <div class="stat"><div class="stat-top"><span>Visits this week</span><span class="stat-icon">📍</span></div><strong id="statVisits">0</strong><small>Weekly visit reports</small></div>
-            <div class="stat"><div class="stat-top"><span>Gifts unlocked</span><span class="stat-icon">🎁</span></div><strong id="statGifts">0</strong><small>1 per 5 approved</small></div>
-          </div>
-          <div class="panel">
-            <div class="panel-head">
-              <div><h2>Monthly goal progress</h2><div class="sub" id="goalSub">0 of 10 targets converted</div></div>
-              <b id="progressLabel">0%</b>
-            </div>
-            <div class="progresswrap"><div class="progress" id="progressBar"></div></div>
-          </div>
-          <div class="panel">
-            <div class="panel-head"><div><h2>Last 4 months conversions</h2><div class="sub">Approved conversions per month</div></div></div>
-            <div class="trend-chart" id="trendChartEmp"></div>
-          </div>
-        </div>
-
-        <!-- ADMIN / MANAGER DASHBOARD (V2 STYLE) -->
-        <div id="adminDashContent" style="display:none">
-          <div class="cards cards-5">
-            <div class="stat"><div class="stat-top"><span>Monthly Conversion Target</span></div><strong id="v2Target">0</strong><small id="v2TargetSub">0 SBO × 5</small></div>
-            <div class="stat"><div class="stat-top"><span>Verified Conversions</span></div><strong id="v2Verified">0</strong><small id="v2AchieveSub">0% achievement</small></div>
-            <div class="stat"><div class="stat-top"><span>Pending Approvals</span></div><strong id="v2Pending">0</strong><small id="v2PendingSub">Requires manager review</small></div>
-            <div class="stat"><div class="stat-top"><span>Rewards Earned</span></div><strong id="v2Rewards">0</strong><small>Gift milestones achieved</small></div>
-            <div class="stat"><div class="stat-top"><span>Active SBOs</span></div><strong id="v2ActiveSbos">0</strong><small id="v2ActiveRegions">0 regions</small></div>
-          </div>
-
-          <div class="two-col">
-            <div class="panel" style="margin-bottom:0">
-              <div class="panel-head"><div><h2>Region performance</h2><div class="sub">Approved this month vs target</div></div></div>
-              <div id="v2RegionBars"><div class="empty">Loading…</div></div>
-            </div>
-            <div class="panel" style="margin-bottom:0">
-              <div class="panel-head"><div><h2>Conversion status</h2><div class="sub">This month breakdown</div></div></div>
-              <div id="v2StatusBars"><div class="empty">Loading…</div></div>
-            </div>
-          </div>
-
-          <div class="panel" style="padding:0;overflow:hidden">
-            <div class="panel-head" style="padding:16px 18px 0"><h2>Recent activity</h2></div>
-            <div style="overflow-x:auto">
-              <table>
-                <thead><tr><th>Submission</th><th>SBO</th><th>Doctor</th><th>HQ</th><th>Status</th></tr></thead>
-                <tbody id="v2RecentBody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head"><div><h2>Last 4 months conversions</h2><div class="sub">Approved conversions per month</div></div></div>
-            <div class="trend-chart" id="trendChartAdmin"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- MONTHLY PLAN -->
-      <section id="plan" class="section">
-        <div class="heading">
-          <div>
-            <div class="eyebrow">MONTHLY TARGETS</div>
-            <h1>Monthly Plan</h1>
-            <p>Select 10 doctors you will target this month. Your regional manager must approve it.</p>
-          </div>
-          <button class="btn primary" id="newPlanBtn" onclick="openPlanModal()">＋ Create Plan</button>
-        </div>
-        <div id="planContent"><div class="panel"><div class="empty">Loading…</div></div></div>
-      </section>
-
-      <!-- VISITS -->
-      <section id="visits" class="section">
-        <div class="heading">
-          <div>
-            <div class="eyebrow">WEEKLY FIELD ACTIVITY</div>
-            <h1>Weekly Visits</h1>
-            <p>Report each doctor visit with feedback and next follow-up date.</p>
-          </div>
-          <button class="btn primary" id="visitActionBtn" onclick="openVisitModal()">＋ Log Visit</button>
-        </div>
-        <div class="panel" style="padding:0;overflow:hidden">
-          <div class="panel-head" style="padding:16px 18px 0"><h2>Visit history</h2></div>
-          <div style="overflow-x:auto">
-            <table>
-              <thead><tr id="visitsHeaderRow"><th>Visit date</th><th>Doctor</th><th>Hospital</th><th>Feedback</th><th>Next follow-up</th></tr></thead>
-              <tbody id="visitsBody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONVERSIONS -->
-      <section id="doctors" class="section">
-        <div class="heading">
-          <div>
-            <div class="eyebrow">SUBMISSIONS</div>
-            <h1 id="convTitle">My Conversions</h1>
-            <p>All doctor conversion submissions with proof photos.</p>
-          </div>
-          <button class="btn primary" id="convActionBtn" onclick="openModal()">＋ Submit Conversion</button>
-        </div>
-        <div class="panel" style="padding:0;overflow:hidden">
-          <div class="panel-head" style="padding:16px 18px 0"><h2>Conversion history</h2></div>
-          <div style="overflow-x:auto">
-            <table>
-              <thead><tr id="convHeaderRow"><th>Doctor</th><th>HQ/City</th><th>Type</th><th>Rx Date</th><th>Photo</th><th>Status</th><th>Submitted</th></tr></thead>
-              <tbody id="myConversionsBody"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- APPROVALS -->
-      <section id="approvals" class="section">
-        <div class="heading">
-          <div><div class="eyebrow">MANAGER</div><h1>Approvals</h1><p>Review and approve plans and conversions from your team.</p></div>
-        </div>
-        <div class="tabs">
-          <button class="tab active" data-tab="conv" onclick="switchApprovalTab('conv')">Pending Conversions</button>
-          <button class="tab" data-tab="plans" onclick="switchApprovalTab('plans')">Pending Plans</button>
-        </div>
-        <div id="approvalsConv">
-          <div class="panel" style="padding:0;overflow:hidden">
-            <div class="panel-head" style="padding:16px 18px 0"><h2>Pending conversions</h2></div>
-            <div style="overflow-x:auto">
-              <table>
-                <thead><tr><th>Doctor</th><th>HQ/City</th><th>Type</th><th>Rx Date</th><th>Photo</th><th>Employee</th><th>Submitted</th><th>Action</th></tr></thead>
-                <tbody id="pendingBody"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-        <div id="approvalsPlans" style="display:none">
-          <div class="panel" style="padding:0;overflow:hidden">
-            <div class="panel-head" style="padding:16px 18px 0"><h2>Pending monthly plans</h2></div>
-            <div style="overflow-x:auto">
-              <table>
-                <thead><tr><th>Employee</th><th>Month</th><th>Doctors</th><th>Submitted</th><th>Action</th></tr></thead>
-                <tbody id="pendingPlansBody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- LEADERBOARD -->
-      <section id="rankings" class="section">
-        <div class="heading">
-          <div><div class="eyebrow">LEADERBOARD</div><h1>Top Performers</h1><p>Aggregate approved conversion counts in your scope.</p></div>
-        </div>
-        <div class="panel">
-          <div class="panel-head"><h2>Rankings</h2></div>
-          <div class="lb-list" id="leaderboardList"><div class="empty">Loading…</div></div>
-        </div>
-      </section>
-
-      <!-- MY REWARDS -->
-      <section id="rewards" class="section">
-        <div class="heading">
-          <div><div class="eyebrow">REWARDS</div><h1>My Rewards</h1><p>Every 5 approved conversions unlocks 1 gift.</p></div>
-        </div>
-        <div class="panel">
-          <h2>Gift progress</h2>
-          <div class="rewardbox">
-            <div class="gift">🎁</div>
-            <div><strong id="rewardCount">0 gifts</strong><p id="rewardHint">—</p></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ADMIN: EMPLOYEE MAPPING -->
-      <section id="employees" class="section">
-        <div class="heading">
-          <div><div class="eyebrow">ADMIN MASTER</div><h1>Employee & Territory Mapping</h1><p>Manage employee roles, zones, regions and HQ assignments.</p></div>
-        </div>
-        <div class="panel" style="padding:0;overflow:hidden">
-          <div style="padding:14px 18px 0" class="filter-bar">
-            <input id="empSearch" placeholder="Search name / username / HQ / region" oninput="loadEmployees()">
-            <select id="empRoleFilter" onchange="loadEmployees()">
-              <option value="">All roles</option>
-              <option value="admin">Admin</option>
-              <option value="zonal_manager">Zonal Manager</option>
-              <option value="regional_manager">Regional Manager</option>
-              <option value="employee">Employee (SBO)</option>
-            </select>
-          </div>
-          <div style="overflow-x:auto">
-            <table>
-              <thead><tr><th>Username</th><th>Full Name</th><th>Role</th><th>Zone</th><th>Region</th><th>HQ</th><th>Action</th></tr></thead>
-              <tbody id="employeesBody"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ADMIN: DOCTOR MASTER -->
-      <section id="doctorMaster" class="section">
-        <div class="heading">
-          <div><div class="eyebrow">ADMIN MASTER</div><h1>Doctor Master</h1><p>Maintain doctors and prevent duplicate enrollment.</p></div>
-          <button class="btn primary" onclick="openDoctorMasterModal()">＋ Add Doctor</button>
-        </div>
-        <div class="panel" style="padding:0;overflow:hidden">
-          <div style="padding:14px 18px 0" class="filter-bar">
-            <input id="docMasterSearch" placeholder="Search doctor / HQ / region" oninput="loadDoctorMaster()">
-          </div>
-          <div style="overflow-x:auto">
-            <table>
-              <thead><tr><th>Doctor Name</th><th>Specialty</th><th>HQ</th><th>Region</th><th>Mapped Employee</th><th>Enrolled Month</th><th>Action</th></tr></thead>
-              <tbody id="doctorMasterBody"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ADMIN: REWARD TRACKER -->
-      <section id="rewardTracker" class="section">
-        <div class="heading">
-          <div><div class="eyebrow">ADMIN</div><h1>Reward Fulfillment Tracker</h1><p>Track gift milestones and dispatch status for employees.</p></div>
-        </div>
-        <div class="panel" style="padding:0;overflow:hidden">
-          <div style="overflow-x:auto">
-            <table>
-              <thead><tr><th>Employee</th><th>HQ / Region</th><th>Verified Conversions</th><th>Gifts Earned</th><th>Fulfillment Status</th><th>Action</th></tr></thead>
-              <tbody id="rewardTrackerBody"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ADMIN: REPORTS -->
-      <section id="reports" class="section">
-        <div class="heading">
-          <div><div class="eyebrow">ADMIN</div><h1>Reports & Export</h1><p>Download CSV reports for campaign reviews.</p></div>
-        </div>
-        <div class="panel">
-          <h2>Export data</h2>
-          <div class="filter-bar" style="margin-top:12px">
-            <select id="reportType">
-              <option value="conversions">Conversion submissions</option>
-              <option value="employees">Employee performance</option>
-              <option value="doctors">Doctor master / enrollment</option>
-              <option value="visits">Weekly visits</option>
-              <option value="rewards">Reward fulfillments</option>
-            </select>
-            <button class="btn primary" onclick="exportReportCSV()">⬇ Export CSV</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ADMIN: AUDIT TRAIL -->
-      <section id="audit" class="section">
-        <div class="heading">
-          <div><div class="eyebrow">ADMIN</div><h1>Audit Trail</h1><p>Recent approval, rejection and configuration changes.</p></div>
-        </div>
-        <div class="panel" style="padding:0;overflow:hidden">
-          <div style="overflow-x:auto">
-            <table>
-              <thead><tr><th>Date</th><th>User</th><th>Action</th><th>Reference</th><th>Details</th></tr></thead>
-              <tbody id="auditBody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ADMIN: CAMPAIGN SETTINGS -->
-      <section id="settings" class="section">
-        <div class="heading">
-          <div><div class="eyebrow">ADMIN</div><h1>Campaign & Governance Settings</h1><p>Configure targets, milestones and validation rules.</p></div>
-        </div>
-        <div class="panel">
-          <h2>Campaign rules</h2>
-          <div class="formgrid" style="margin-top:14px">
-            <div class="field"><label>Conversions target per SBO</label><input id="setConvPerSbo" type="number" min="1"></div>
-            <div class="field"><label>Monthly plan target doctors</label><input id="setPlanDoctors" type="number" min="1"></div>
-            <div class="field"><label>Reward milestone (approved per gift)</label><input id="setRewardMilestone" type="number" min="1"></div>
-            <div class="field"><label>Evidence requirement</label>
-              <select id="setEvidence">
-                <option>Photo proof required</option>
-                <option>Manager confirmation</option>
-                <option>Prescription reference</option>
-              </select>
-            </div>
-            <div class="field"><label>Approval role</label>
-              <select id="setApprovalRole">
-                <option value="regional_manager">Regional Manager</option>
-                <option value="zonal_manager">Zonal Manager</option>
-                <option value="admin">HO Admin</option>
-              </select>
-            </div>
-            <div class="field"><label>Duplicate doctor validation</label>
-              <select id="setDuplicate">
-                <option value="true">Enabled</option>
-                <option value="false">Disabled</option>
-              </select>
-            </div>
-          </div>
-          <div class="modal-actions" style="justify-content:flex-start;margin-top:16px">
-            <button class="btn primary" onclick="saveCampaignSettings()">Save Settings</button>
-          </div>
-        </div>
-        <div class="panel">
-          <h2>Data & compliance controls</h2>
-          <ul style="font-size:12px;color:#526174;line-height:1.8;margin:10px 0 0;padding-left:18px">
-            <li>Do not capture patient-identifiable information.</li>
-            <li>Doctor details are visible only to the employee and authorized managers.</li>
-            <li>Leaderboard displays aggregate conversion counts only.</li>
-            <li>All approvals, rejections and settings changes are recorded in Audit Trail.</li>
-          </ul>
-        </div>
-      </section>
-
-    </div>
-  </main>
-</div>
-
-<!-- CONVERSION MODAL -->
-<div class="modalback" id="modalBack">
-  <div class="modal">
-    <h2>Submit New Conversion</h2>
-    <p>Upload a photo as proof and optionally link to an approved plan doctor.</p>
-    <div class="formgrid">
-      <div class="field full"><label>Doctor name</label><input id="doctorName" placeholder="Dr. Full Name"></div>
-      <div class="field"><label>HQ</label><input id="hqInput" placeholder="HQ"></div>
-      <div class="field"><label>Hospital / City</label><input id="hospital" placeholder="Hospital / City"></div>
-      <div class="field"><label>Conversion type</label>
-        <select id="convType">
-          <option value="target">Target</option>
-          <option value="non_target">Non-target</option>
-        </select>
-      </div>
-      <div class="field"><label>Rx date</label><input id="rxDate" type="date"></div>
-      <div class="field full"><label>Proof photo</label><input id="photoInput" type="file" accept="image/*"></div>
-      <div class="field full"><label>Link to plan doctor (optional)</label><select id="planDoctorSelect"><option value="">— Not linked —</option></select></div>
-    </div>
-    <div class="modal-actions">
-      <button class="btn secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn primary" onclick="submitConversion()">Submit</button>
-    </div>
-  </div>
-</div>
-
-<!-- REVIEW CONVERSION MODAL -->
-<div class="modalback" id="reviewModal">
-  <div class="modal">
-    <h2>Review Conversion</h2>
-    <p id="reviewInfo">Submission details</p>
-    <div class="formgrid">
-      <div class="field full"><label>Decision</label>
-        <select id="reviewDecision">
-          <option value="approved">Approve</option>
-          <option value="rejected">Return for correction / Reject</option>
-        </select>
-      </div>
-      <div class="field full"><label>Review note (required for return/reject)</label>
-        <textarea id="reviewNote" placeholder="Enter verification note or reason"></textarea>
-      </div>
-    </div>
-    <div class="modal-actions">
-      <button class="btn secondary" onclick="closeReviewModal()">Cancel</button>
-      <button class="btn primary" onclick="saveReviewDecision()">Submit Decision</button>
-    </div>
-  </div>
-</div>
-
-<!-- PLAN MODAL -->
-<div class="modalback" id="planModal">
-  <div class="modal">
-    <h2>Create Monthly Plan</h2>
-    <p>Enter exactly 10 target doctors for this month.</p>
-    <div id="planDoctorRows"></div>
-    <div class="modal-actions">
-      <button class="btn secondary" onclick="closePlanModal()">Cancel</button>
-      <button class="btn primary" onclick="submitPlan()">Submit Plan</button>
-    </div>
-  </div>
-</div>
-
-<!-- VISIT MODAL -->
-<div class="modalback" id="visitModal">
-  <div class="modal">
-    <h2>Log Weekly Visit</h2>
-    <p>Record the doctor visit, feedback and next follow-up date.</p>
-    <div class="formgrid">
-      <div class="field"><label>Visit date</label><input id="visitDate" type="date"></div>
-      <div class="field"><label>Next follow-up</label><input id="nextFollowup" type="date"></div>
-      <div class="field full"><label>Doctor name</label><input id="visitDoctor" placeholder="Dr. Full Name"></div>
-      <div class="field full"><label>Hospital</label><input id="visitHospital" placeholder="Hospital"></div>
-      <div class="field full"><label>Feedback</label><textarea id="visitFeedback" placeholder="Visit feedback"></textarea></div>
-    </div>
-    <div class="modal-actions">
-      <button class="btn secondary" onclick="closeVisitModal()">Cancel</button>
-      <button class="btn primary" onclick="submitVisit()">Save Visit</button>
-    </div>
-  </div>
-</div>
-
-<!-- EDIT EMPLOYEE MODAL -->
-<div class="modalback" id="employeeEditModal">
-  <div class="modal">
-    <h2>Edit Employee Mapping</h2>
-    <input type="hidden" id="editEmpId">
-    <div class="formgrid">
-      <div class="field"><label>Username</label><input id="editEmpUsername" disabled></div>
-      <div class="field"><label>Full Name</label><input id="editEmpName"></div>
-      <div class="field"><label>Role</label>
-        <select id="editEmpRole">
-          <option value="admin">Admin</option>
-          <option value="zonal_manager">Zonal Manager</option>
-          <option value="regional_manager">Regional Manager</option>
-          <option value="employee">Employee (SBO)</option>
-        </select>
-      </div>
-      <div class="field"><label>Zone</label><input id="editEmpZone"></div>
-      <div class="field"><label>Region</label><input id="editEmpRegion"></div>
-      <div class="field"><label>HQ</label><input id="editEmpHq"></div>
-    </div>
-    <div class="modal-actions">
-      <button class="btn secondary" onclick="closeEmployeeEditModal()">Cancel</button>
-      <button class="btn primary" onclick="saveEmployeeMapping()">Save</button>
-    </div>
-  </div>
-</div>
-
-<!-- ADD DOCTOR MODAL -->
-<div class="modalback" id="doctorMasterModal">
-  <div class="modal">
-    <h2>Add Doctor to Master</h2>
-    <p>Duplicate doctor + HQ combinations are blocked.</p>
-    <div class="formgrid">
-      <div class="field full"><label>Doctor name</label><input id="dmName" placeholder="Dr. Full Name"></div>
-      <div class="field"><label>Specialty</label><input id="dmSpecialty" placeholder="Gynaecologist"></div>
-      <div class="field"><label>HQ</label><input id="dmHq" placeholder="HQ"></div>
-      <div class="field"><label>Region</label><input id="dmRegion" placeholder="Region"></div>
-      <div class="field"><label>Mapped Employee</label><select id="dmEmployee"><option value="">— None —</option></select></div>
-    </div>
-    <div class="modal-actions">
-      <button class="btn secondary" onclick="closeDoctorMasterModal()">Cancel</button>
-      <button class="btn primary" onclick="saveDoctorMaster()">Save Doctor</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
+:root{--ink:#262326;--red:#ed1c2b;--ok:#0a7d4a;--amb:#b4690e;--mut:#776f74;--bg:#f4f4f6;--line:#e4e1e4;--hd:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}
+[hidden]{display:none!important}button,input,select,textarea{font:inherit;color:inherit}
+h2,h3{font-family:var(--hd);margin:0;letter-spacing:-.01em}h2{font-size:24px}h3{font-size:18px}p{margin:2px 0}.mut{color:var(--mut)}.err{color:var(--red)}
+.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer;background:#e8e5e8}.btn.p{background:var(--red);color:#fff}.btn.g{background:var(--ok);color:#fff}.btn.s{padding:7px 11px;font-size:13px}.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sb{justify-content:space-between}.end{justify-content:flex-end;margin-top:14px}
+label{display:block;font-weight:600;font-size:12px;margin-top:10px}label input,label select,label textarea,.r3 input{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:400;font-size:14px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin-top:6px}
+#login{min-height:100vh;display:grid;place-items:center;background:var(--ink);padding:20px}
+#login form{background:#fff;border-radius:18px;padding:28px;width:min(380px,100%)}#login h2{font-size:30px}#login h2 b{color:var(--red)}
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;padding-top:calc(10px + env(safe-area-inset-top))}
+header .logo{font:800 20px var(--hd)}header .logo b{color:var(--red)}#who{margin-left:auto;text-align:right;line-height:1.2;font-size:13px}#who small{display:block;color:#b9b3b7;font-size:11px}
+#nav{display:flex;gap:4px;margin-left:18px}#nav button{background:none;border:0;color:#cfc9cd;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;position:relative}#nav button.on{background:#fff2;color:#fff}#nav i{font-style:normal;margin-right:6px}
+#nav em{font-style:normal;background:var(--red);color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-left:6px}#nav em:empty{display:none}
+#bell{position:relative;background:#fff2;border:0;border-radius:50%;width:38px;height:38px;color:#fff;cursor:pointer;font-size:17px}
+#bb{position:absolute;top:-4px;right:-4px;background:var(--red);border-radius:10px;font-size:11px;font-weight:700;padding:1px 6px}
+#bp{position:fixed;top:60px;right:14px;width:min(400px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 50px #0004;z-index:30}
+#bp .tabs{display:flex;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line)}#bp .tabs button{flex:1;border:0;background:none;padding:12px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}#bp .tabs .on{border-color:var(--red)}
+.ni{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:11px 14px;cursor:pointer}.ni.un{background:#fff4f4;border-left:4px solid var(--red)}.ni b{display:block}.ni small{color:var(--mut)}
+main{max-width:1100px;margin:auto;padding:20px 18px 40px}.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.strip{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0 16px}.strip i{height:12px;border-radius:3px;background:#dcd8dc}.strip i.approved{background:var(--ok)}.strip i.pending{background:repeating-linear-gradient(45deg,var(--amb) 0 4px,#e9b86b 4px 8px)}.strip i.rejected{background:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}.kpi{background:#fff;border-radius:10px;padding:12px 14px}.kpi b{display:block;font:800 28px var(--hd)}.kpi span{color:var(--mut);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:#fff;border-radius:8px;padding:14px;border-left:5px solid #cfcacf}.card.approved{border-color:var(--ok)}.card.pending{border-color:var(--amb)}.card.rejected{border-color:var(--red)}.card.late{box-shadow:0 0 0 2px #ed1c2b55}.card+.card{margin-top:10px}.grid .card+.card{margin-top:0}
+.card .mini{display:flex;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:12px;margin:10px 0}.due{color:var(--red);font-weight:700}
+.chip{font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px;background:#e8e5e8}.chip.approved,.chip.converted{background:#dff3e8;color:var(--ok)}.chip.pending{background:#fbeccf;color:var(--amb)}.chip.rejected{background:#fde0e2;color:var(--red)}
+.empty{text-align:center;padding:34px 16px}.th{width:64px;height:64px;object-fit:cover;border-radius:6px;background:#ddd}
+.tabsb{display:flex;gap:6px;margin-bottom:12px}.tabsb button{border:0;background:#e8e5e8;border-radius:20px;padding:7px 14px;font-weight:700;cursor:pointer}.tabsb .on{background:var(--ink);color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}th{color:var(--mut);font-weight:600}.wrap{overflow-x:auto}
+.bar{height:8px;background:#e4e1e4;border-radius:5px;min-width:90px}.bar i{display:block;height:100%;background:var(--red);border-radius:5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters select{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#modal{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:flex-end;justify-content:center}.sheet{background:#fff;width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:720px){#modal{align-items:center}.sheet{border-radius:18px}}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}#toast.show{opacity:1}#toast.bad{background:var(--red)}
+@media(max-width:719px){#nav{position:fixed;bottom:0;left:0;right:0;margin:0;background:#fff;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0002}#nav button{color:var(--ink);flex:1;font-size:11px;padding:6px 2px}#nav button.on{background:#fde0e2;color:var(--red)}#nav i{display:block;margin:0;font-size:18px}main{padding-bottom:90px}#who small{display:none}#toast{bottom:100px}.r3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="login"><form id="lf"><h2>Relugoliz<b>.</b></h2><p class="mut">Conversion portal · sign in with your employee ID</p>
+<label>Username<input id="lu" autocomplete="username" required></label><label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+<p id="le" class="err"></p><button class="btn p" style="width:100%;margin-top:10px">Sign in</button></form></div>
+<div id="app" hidden>
+<header><span class="logo">Relugoliz<b>.</b></span><nav id="nav"></nav><div id="who"></div>
+<button id="bell" aria-label="Notifications">🔔<span id="bb" hidden></span></button><button class="btn s" id="out">Sign out</button></header>
+<div id="bp" hidden></div><main id="main"></main></div>
+<div id="modal" hidden></div><div id="toast" role="status"></div>
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
-
-const SUPABASE_URL = 'https://qhjjkhbxtahizasajtbu.supabase.co'
-const SUPABASE_ANON_KEY = 'sb_publishable_ssbOIk9cZ2wQPi5oLmOQpA_yQF1Rn50'
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-window.supabase = supabase
-
-let currentUser = null
-let currentProfile = null
-let currentReviewRowId = null
-
-function toast(msg) {
-  const t = document.getElementById('toast')
-  t.textContent = msg; t.classList.add('show')
-  setTimeout(() => t.classList.remove('show'), 2500)
-}
-function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-}
-function isManager() {
-  return currentProfile && ['admin','zonal_manager','regional_manager'].includes(currentProfile.role)
-}
-function isAdmin() {
-  return currentProfile && currentProfile.role === 'admin'
-}
-function monthKey() {
-  const d = new Date()
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`
-}
-function weekStart() {
-  const d = new Date()
-  const day = d.getDay() || 7
-  d.setDate(d.getDate() - day + 1)
-  return d.toISOString().slice(0,10)
-}
-
-window.login = async function () {
-  const username = document.getElementById('loginUsername').value.trim()
-  const password = document.getElementById('loginPassword').value
-  const err = document.getElementById('loginError')
-  err.style.display = 'none'
-  if (!username || !password) {
-    err.textContent = 'Enter username and password'; err.style.display = 'block'; return
-  }
-  const loginEmail = `${username.toLowerCase()}@relugoliz.com`
-  const actualPassword = `${password}##rlz`
-  const { error } = await supabase.auth.signInWithPassword({ email: loginEmail, password: actualPassword })
-  if (error) {
-    err.textContent = 'Invalid username or password'; err.style.display = 'block'; return
-  }
-  await bootstrap()
-}
-
-window.logout = async function () {
-  await supabase.auth.signOut(); location.reload()
-}
-
-async function bootstrap() {
-  const { data: { session } } = await supabase.auth.getSession()
-  if (!session) {
-    document.getElementById('loginScreen').style.display = 'flex'
-    document.getElementById('app').style.display = 'none'
-    return
-  }
-  currentUser = session.user
-  document.getElementById('loginScreen').style.display = 'none'
-  document.getElementById('app').style.display = 'flex'
-
-  const { data: profile } = await supabase
-    .from('profiles').select('username, full_name, role, zone, region, hq')
-    .eq('id', currentUser.id).single()
-  currentProfile = profile || { role: 'employee', full_name: currentUser.email }
-
-  document.getElementById('userName').textContent = currentProfile.full_name || currentProfile.username || 'User'
-  const labels = {
-    admin: `Admin · ${currentProfile.zone || 'HO'}`,
-    zonal_manager: `Zonal Manager · ${currentProfile.zone || ''} Zone`,
-    regional_manager: `Regional Manager · ${currentProfile.region || ''}`,
-    employee: `Field Employee · ${currentProfile.hq || ''}`
-  }
-  document.getElementById('userRole').textContent = labels[currentProfile.role] || 'Employee'
-  document.getElementById('avatar').textContent = (currentProfile.full_name || 'U')[0].toUpperCase()
-
-  if (isManager()) {
-    document.getElementById('navApprovals').style.display = 'flex'
-    document.getElementById('navRewards').style.display = 'none'
-    document.getElementById('dashActionBtn').style.display = 'none'
-    document.getElementById('navDoctorMaster').style.display = 'flex'
-    document.getElementById('navRewardTracker').style.display = 'flex'
-    document.getElementById('empDashContent').style.display = 'none'
-    document.getElementById('adminDashContent').style.display = 'block'
-  }
-  if (isAdmin()) {
-    document.getElementById('navEmployees').style.display = 'flex'
-    document.getElementById('navReports').style.display = 'flex'
-    document.getElementById('navAudit').style.display = 'flex'
-    document.getElementById('navSettings').style.display = 'flex'
-  }
-
-  wireNavigation()
-  await loadAll()
-}
-
-function wireNavigation() {
-  document.querySelectorAll('#nav button').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('#nav button').forEach(b => b.classList.remove('active'))
-      btn.classList.add('active')
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('show'))
-      document.getElementById(btn.dataset.page).classList.add('show')
-      const names = {
-        dashboard:'Dashboard', plan:'Monthly Plan', visits:'Weekly Visits', doctors:'Conversions',
-        approvals:'Approvals', rankings:'Leaderboard', rewards:'My Rewards',
-        employees:'Employee Mapping', doctorMaster:'Doctor Master', rewardTracker:'Reward Tracker',
-        reports:'Reports & Export', audit:'Audit Trail', settings:'Campaign Settings'
-      }
-      document.getElementById('crumb').textContent = names[btn.dataset.page] || btn.dataset.page
-      const page = btn.dataset.page
-      if (page === 'employees') loadEmployees()
-      if (page === 'doctorMaster') loadDoctorMaster()
-      if (page === 'rewardTracker') loadRewardTracker()
-      if (page === 'audit') loadAuditLogs()
-      if (page === 'settings') loadCampaignSettings()
-    }
-  })
-}
-
-async function loadAll() {
-  await loadDashboard()
-  await loadMonthlyPlan()
-  await loadVisits()
-  await loadConversions()
-  await loadLeaderboard()
-  if (!isManager()) await loadRewards()
-  if (isManager()) await loadPendingApprovals()
-}
-
-/* ---------- DASHBOARD (EMPLOYEE + ADMIN V2) ---------- */
-function renderTrendChart(containerId, trend) {
-  const chart = document.getElementById(containerId)
-  if (!chart) return
-  if (!trend || !trend.length) {
-    chart.innerHTML = '<div class="empty">No approved conversions in the last 4 months.</div>'
-    return
-  }
-  const max = Math.max(1, ...trend.map(t => Number(t.conversions)))
-  chart.innerHTML = trend.map(t => `
-    <div class="trend-col">
-      <b>${t.conversions}</b>
-      <div class="trend-bar" style="height:${(Number(t.conversions)/max)*120}px"></div>
-      <small>${t.month}</small>
-    </div>`).join('')
-}
-
-async function loadDashboard() {
-  const manager = isManager()
-
-  if (manager) {
-    document.getElementById('dashTitle').textContent = 'Admin Dashboard'
-    document.getElementById('dashEyebrow').textContent = 'CAMPAIGN OVERVIEW'
-    document.getElementById('dashSubtitle').textContent =
-      currentProfile.role === 'admin' ? 'All-India campaign overview' :
-      currentProfile.role === 'zonal_manager' ? `Zone overview · ${currentProfile.zone}` :
-      `Region overview · ${currentProfile.region}`
-
-    const { data, error } = await supabase.rpc('get_manager_dashboard')
-    if (error) { toast(error.message); return }
-
-    document.getElementById('v2Target').textContent = data.monthly_target ?? 0
-    document.getElementById('v2TargetSub').textContent =
-      `${data.active_sbos} SBO × ${data.conversions_per_sbo}`
-
-    document.getElementById('v2Verified').textContent = data.verified ?? 0
-    document.getElementById('v2AchieveSub').textContent =
-      `${data.achievement_pct ?? 0}% achievement`
-
-    document.getElementById('v2Pending').textContent = (data.pending ?? 0) + (data.pending_plans ?? 0)
-    document.getElementById('v2PendingSub').textContent =
-      `${data.pending ?? 0} conversions · ${data.pending_plans ?? 0} plans`
-
-    document.getElementById('v2Rewards').textContent = data.rewards_earned ?? 0
-    document.getElementById('v2ActiveSbos').textContent = data.active_sbos ?? 0
-    document.getElementById('v2ActiveRegions').textContent = `${data.active_regions ?? 0} regions`
-
-    // Region performance bars
-    const regions = data.region_performance || []
-    const regionBox = document.getElementById('v2RegionBars')
-    if (!regions.length) {
-      regionBox.innerHTML = '<div class="empty">No region data yet.</div>'
-    } else {
-      regionBox.innerHTML = regions.map(r => {
-        const pct = r.target > 0 ? Math.min(100, (r.approved / r.target) * 100) : 0
-        return `
-          <div class="barrow">
-            <div class="barlabel"><span>${esc(r.region)}</span><b>${r.approved} / ${r.target}</b></div>
-            <div class="bar"><span style="width:${pct}%"></span></div>
-          </div>`
-      }).join('')
-    }
-
-    // Conversion status bars
-    const total = (data.verified || 0) + (data.pending || 0) + (data.rejected || 0)
-    const pctOf = n => total > 0 ? ((n / total) * 100).toFixed(1) : 0
-    document.getElementById('v2StatusBars').innerHTML = `
-      <div class="barrow">
-        <div class="barlabel"><span>Verified</span><b>${data.verified ?? 0}</b></div>
-        <div class="bar"><span style="width:${pctOf(data.verified ?? 0)}%"></span></div>
-      </div>
-      <div class="barrow">
-        <div class="barlabel"><span>Pending</span><b>${data.pending ?? 0}</b></div>
-        <div class="bar"><span style="width:${pctOf(data.pending ?? 0)}%;background:#e6a23c"></span></div>
-      </div>
-      <div class="barrow">
-        <div class="barlabel"><span>Rejected / Returned</span><b>${data.rejected ?? 0}</b></div>
-        <div class="bar"><span style="width:${pctOf(data.rejected ?? 0)}%;background:#667085"></span></div>
-      </div>`
-
-    // Recent activity
-    const recent = data.recent_activity || []
-    const recentBody = document.getElementById('v2RecentBody')
-    if (!recent.length) {
-      recentBody.innerHTML = '<tr><td colspan="5" class="empty">No submissions yet.</td></tr>'
-    } else {
-      recentBody.innerHTML = recent.map(a => `
-        <tr>
-          <td><b>${esc(a.ref)}</b></td>
-          <td>${esc(a.employee)}</td>
-          <td>${esc(a.doctor)}</td>
-          <td>${esc(a.hq)}</td>
-          <td><span class="tag ${a.status}">${a.status}</span></td>
-        </tr>`).join('')
-    }
-
-    renderTrendChart('trendChartAdmin', data.trend)
-    return
-  }
-
-  /* EMPLOYEE DASHBOARD */
-  document.getElementById('dashTitle').textContent = 'My Dashboard'
-  document.getElementById('dashEyebrow').textContent = 'EMPLOYEE OVERVIEW'
-  document.getElementById('dashSubtitle').textContent = 'Track your plans, conversions, visits and rewards.'
-
-  const { data: cfg } = await supabase.from('campaign_settings').select('plan_target_doctors').eq('id',1).maybeSingle()
-  const planSize = cfg?.plan_target_doctors || 10
-
-  const monthStart = monthKey() + '-01'
-  const { count: approved } = await supabase.from('conversions')
-    .select('*', { count:'exact', head:true })
-    .eq('employee_id', currentUser.id).eq('status','approved').gte('submitted_at', monthStart)
-
-  const { count: pending } = await supabase.from('conversions')
-    .select('*', { count:'exact', head:true })
-    .eq('employee_id', currentUser.id).eq('status','pending')
-
-  const { count: visits } = await supabase.from('visits')
-    .select('*', { count:'exact', head:true })
-    .eq('employee_id', currentUser.id).gte('visit_date', weekStart())
-
-  const { data: gifts } = await supabase.rpc('get_my_rewards')
-
-  document.getElementById('statApproved').textContent = approved ?? 0
-  document.getElementById('statPending').textContent = pending ?? 0
-  document.getElementById('statVisits').textContent = visits ?? 0
-  document.getElementById('statGifts').textContent = gifts ?? 0
-
-  const { data: plan } = await supabase.from('monthly_plans')
-    .select('id, status, plan_doctors(status)')
-    .eq('employee_id', currentUser.id).eq('month', monthKey()).maybeSingle()
-  const converted = plan?.plan_doctors?.filter(d => d.status === 'converted').length || 0
-  const pct = Math.min(100, Math.round((converted / planSize) * 100))
-  document.getElementById('progressBar').style.width = pct + '%'
-  document.getElementById('progressLabel').textContent = pct + '%'
-  document.getElementById('goalSub').textContent = `${converted} of ${planSize} targets converted` +
-    (plan ? ` (plan ${plan.status})` : ' (no plan this month)')
-
-  const { data: trend } = await supabase.rpc('get_dashboard_trend')
-  renderTrendChart('trendChartEmp', trend)
-}
-
-/* ---------- MONTHLY PLAN ---------- */
-async function loadMonthlyPlan() {
-  const wrap = document.getElementById('planContent')
-  const btn = document.getElementById('newPlanBtn')
-  btn.style.display = isManager() ? 'none' : 'inline-block'
-
-  if (isManager()) {
-    wrap.innerHTML = '<div class="panel"><div class="empty">Managers review plans under Approvals → Pending Plans.</div></div>'
-    return
-  }
-
-  const { data: plan } = await supabase
-    .from('monthly_plans').select('*, plan_doctors(*)')
-    .eq('employee_id', currentUser.id).eq('month', monthKey()).maybeSingle()
-
-  if (!plan) {
-    btn.style.display = 'inline-block'; btn.textContent = '＋ Create Plan'
-    wrap.innerHTML = `<div class="panel"><div class="empty">No plan for ${monthKey()}. Create a plan with 10 target doctors.</div></div>`
-    return
-  }
-
-  btn.style.display = plan.status === 'approved' ? 'none' : 'inline-block'
-  btn.textContent = plan.status === 'rejected' ? '↻ Resubmit Plan' : 'Plan Submitted'
-
-  wrap.innerHTML = `
-    <div class="panel">
-      <div class="panel-head">
-        <div><h2>Plan for ${plan.month}</h2><div class="sub">Submitted ${new Date(plan.submitted_at).toLocaleDateString()}</div></div>
-        <span class="tag ${plan.status}">${plan.status}</span>
-      </div>
-      ${plan.review_note ? `<div style="background:#fff7f7;border:1px solid #f5d5d8;border-radius:10px;padding:10px 12px;color:#5c3034;font-size:12px;margin-bottom:12px"><b>Manager note:</b> ${esc(plan.review_note)}</div>` : ''}
-      <div style="overflow-x:auto">
-        <table>
-          <thead><tr><th>Doctor</th><th>Hospital</th><th>City</th><th>Status</th></tr></thead>
-          <tbody>
-            ${plan.plan_doctors.map(d => `
-              <tr>
-                <td><b>${esc(d.doctor_name)}</b></td>
-                <td>${esc(d.hospital || '—')}</td>
-                <td>${esc(d.city || '—')}</td>
-                <td><span class="tag ${d.status}">${d.status}</span></td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>
-    </div>`
-}
-
-window.openPlanModal = async function () {
-  const { data: existing } = await supabase.from('monthly_plans')
-    .select('id, status').eq('employee_id', currentUser.id).eq('month', monthKey()).maybeSingle()
-  if (existing && existing.status === 'approved') { toast('Plan already approved'); return }
-  if (existing) {
-    const { error } = await supabase.from('monthly_plans').delete().eq('id', existing.id)
-    if (error) { toast(error.message); return }
-  }
-
-  const { data: cfg } = await supabase.from('campaign_settings').select('plan_target_doctors').eq('id',1).maybeSingle()
-  const count = cfg?.plan_target_doctors || 10
-
-  const rows = document.getElementById('planDoctorRows')
-  rows.innerHTML = ''
-  for (let i = 0; i < count; i++) {
-    rows.innerHTML += `
-      <div class="plan-doctor-row">
-        <input class="pd-name" placeholder="Doctor ${i+1} name" required>
-        <input class="pd-hosp" placeholder="Hospital">
-        <input class="pd-city" placeholder="City">
-      </div>`
-  }
-  document.getElementById('planModal').classList.add('open')
-}
-window.closePlanModal = function () { document.getElementById('planModal').classList.remove('open') }
-
-window.submitPlan = async function () {
-  const rows = [...document.querySelectorAll('#planDoctorRows .plan-doctor-row')]
-  const doctors = rows.map(r => ({
-    doctor_name: r.querySelector('.pd-name').value.trim(),
-    hospital: r.querySelector('.pd-hosp').value.trim(),
-    city: r.querySelector('.pd-city').value.trim()
-  }))
-  const missing = doctors.findIndex(d => !d.doctor_name)
-  if (missing >= 0) { toast(`Doctor ${missing + 1} name is required`); return }
-
-  const { error } = await supabase.rpc('submit_plan', { p_doctors: doctors })
-  if (error) { toast(error.message); return }
-  closePlanModal()
-  toast('Plan submitted for approval')
-  await loadMonthlyPlan(); await loadDashboard()
-}
-
-/* ---------- VISITS ---------- */
-window.openVisitModal = function () {
-  document.getElementById('visitDate').value = new Date().toISOString().slice(0,10)
-  document.getElementById('visitDoctor').value = ''
-  document.getElementById('visitHospital').value = ''
-  document.getElementById('visitFeedback').value = ''
-  document.getElementById('nextFollowup').value = ''
-  document.getElementById('visitModal').classList.add('open')
-}
-window.closeVisitModal = function () { document.getElementById('visitModal').classList.remove('open') }
-
-window.submitVisit = async function () {
-  const visit_date = document.getElementById('visitDate').value
-  const doctor_name = document.getElementById('visitDoctor').value.trim()
-  const hospital = document.getElementById('visitHospital').value.trim()
-  const feedback = document.getElementById('visitFeedback').value.trim()
-  const next_followup = document.getElementById('nextFollowup').value || null
-  if (!visit_date || !doctor_name) { toast('Visit date and doctor name required'); return }
-
-  const { error } = await supabase.from('visits').insert({
-    visit_date, doctor_name, hospital, feedback, next_followup
-  })
-  if (error) { toast(error.message); return }
-  closeVisitModal(); toast('Visit logged')
-  await loadVisits(); await loadDashboard()
-}
-
-async function loadVisits() {
-  const manager = isManager()
-  const body = document.getElementById('visitsBody')
-  const header = document.getElementById('visitsHeaderRow')
-  document.getElementById('visitActionBtn').style.display = manager ? 'none' : 'inline-block'
-
-  let q = supabase.from('visits').select('*, profiles!visits_employee_id_fkey(full_name)')
-    .order('visit_date', { ascending: false }).limit(200)
-  if (!manager) q = q.eq('employee_id', currentUser.id)
-
-  const { data, error } = await q
-  if (error) { body.innerHTML = `<tr><td colspan="6" class="empty">${error.message}</td></tr>`; return }
-
-  header.innerHTML = `<th>Visit date</th><th>Doctor</th><th>Hospital</th><th>Feedback</th><th>Next follow-up</th>${manager ? '<th>Employee</th>' : ''}`
-  if (!data.length) { body.innerHTML = '<tr><td colspan="6" class="empty">No visits logged yet.</td></tr>'; return }
-
-  body.innerHTML = data.map(v => `
-    <tr>
-      <td><b>${v.visit_date}</b></td>
-      <td>${esc(v.doctor_name)}</td>
-      <td>${esc(v.hospital || '—')}</td>
-      <td style="white-space:normal;max-width:300px">${esc(v.feedback || '—')}</td>
-      <td>${v.next_followup || '—'}</td>
-      ${manager ? `<td>${esc(v.profiles?.full_name || '—')}</td>` : ''}
-    </tr>`).join('')
-}
-
-/* ---------- CONVERSIONS ---------- */
-window.openModal = async function () {
-  document.getElementById('doctorName').value = ''
-  document.getElementById('hqInput').value = currentProfile.hq || ''
-  document.getElementById('hospital').value = ''
-  document.getElementById('convType').value = 'target'
-  document.getElementById('rxDate').value = new Date().toISOString().slice(0,10)
-  document.getElementById('photoInput').value = ''
-
-  const select = document.getElementById('planDoctorSelect')
-  select.innerHTML = '<option value="">— Not linked —</option>'
-  const { data: plan } = await supabase
-    .from('monthly_plans')
-    .select('id, status, plan_doctors(id, doctor_name, hospital, status)')
-    .eq('employee_id', currentUser.id).eq('month', monthKey()).maybeSingle()
-  if (plan && plan.status === 'approved') {
-    plan.plan_doctors.filter(d => d.status === 'target').forEach(d => {
-      const o = document.createElement('option')
-      o.value = d.id
-      o.textContent = `${d.doctor_name}${d.hospital ? ' — ' + d.hospital : ''}`
-      select.appendChild(o)
-    })
-  }
-  document.getElementById('modalBack').classList.add('open')
-}
-window.closeModal = function () { document.getElementById('modalBack').classList.remove('open') }
-
-async function uploadPhoto(file) {
-  const ext = file.name.split('.').pop() || 'jpg'
-  const path = `${currentUser.id}/${crypto.randomUUID()}.${ext}`
-  const { error } = await supabase.storage.from('conversion-proofs').upload(path, file)
-  if (error) throw error
-  const { data } = supabase.storage.from('conversion-proofs').getPublicUrl(path)
-  return data.publicUrl
-}
-
-window.submitConversion = async function () {
-  const doctor_name = document.getElementById('doctorName').value.trim()
-  const hq = document.getElementById('hqInput').value.trim()
-  const hospital = document.getElementById('hospital').value.trim()
-  const conversion_type = document.getElementById('convType').value
-  const rx_date = document.getElementById('rxDate').value || null
-  const plan_doctor_id = document.getElementById('planDoctorSelect').value || null
-  const file = document.getElementById('photoInput').files[0]
-
-  if (!doctor_name) { toast('Doctor name required'); return }
-
-  let photo_url = null
-  try {
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) { toast('Photo must be under 5 MB'); return }
-      photo_url = await uploadPhoto(file)
-    }
-  } catch (e) { toast('Photo upload failed: ' + e.message); return }
-
-  const { error } = await supabase.from('conversions').insert({
-    doctor_name, hq, hospital, city: hq, conversion_type, rx_date, photo_url, plan_doctor_id
-  })
-  if (error) { toast(error.message); return }
-
-  closeModal()
-  toast('Conversion submitted for approval')
-  await loadConversions(); await loadDashboard(); await loadMonthlyPlan()
-}
-
-async function loadConversions() {
-  const manager = isManager()
-  document.getElementById('convTitle').textContent = manager ? 'Team Conversions' : 'My Conversions'
-  document.getElementById('convActionBtn').style.display = manager ? 'none' : 'inline-block'
-
-  const body = document.getElementById('myConversionsBody')
-  const header = document.getElementById('convHeaderRow')
-
-  let q = supabase.from('conversions').select('*, profiles!conversions_employee_id_fkey(full_name)')
-    .order('submitted_at', { ascending: false }).limit(300)
-  if (!manager) q = q.eq('employee_id', currentUser.id)
-
-  const { data, error } = await q
-  if (error) { body.innerHTML = `<tr><td colspan="8" class="empty">${error.message}</td></tr>`; return }
-
-  header.innerHTML = `<th>Doctor</th><th>HQ/City</th><th>Type</th><th>Rx Date</th>${manager ? '<th>Employee</th>' : ''}<th>Photo</th><th>Status</th><th>Submitted</th>`
-  if (!data.length) { body.innerHTML = `<tr><td colspan="8" class="empty">No conversions yet.</td></tr>`; return }
-
-  body.innerHTML = data.map(r => `
-    <tr>
-      <td><b>${esc(r.doctor_name)}</b></td>
-      <td>${esc(r.hq || r.city || '—')}</td>
-      <td><span class="tag ${r.conversion_type || 'target'}">${r.conversion_type === 'non_target' ? 'Non-target' : 'Target'}</span></td>
-      <td>${r.rx_date || '—'}</td>
-      ${manager ? `<td>${esc(r.profiles?.full_name || '—')}</td>` : ''}
-      <td>${r.photo_url ? `<a href="${r.photo_url}" target="_blank"><img src="${r.photo_url}" class="photo-thumb"></a>` : '<span class="muted">—</span>'}</td>
-      <td><span class="tag ${r.status}">${r.status}</span></td>
-      <td class="muted">${new Date(r.submitted_at).toLocaleDateString()}</td>
-    </tr>`).join('')
-}
-
-/* ---------- APPROVALS ---------- */
-window.switchApprovalTab = function (tab) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'))
-  document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active')
-  document.getElementById('approvalsConv').style.display = tab === 'conv' ? 'block' : 'none'
-  document.getElementById('approvalsPlans').style.display = tab === 'plans' ? 'block' : 'none'
-}
-
-async function loadPendingApprovals() {
-  if (!isManager()) return
-
-  const { data: pending } = await supabase.from('conversions')
-    .select('*, profiles!conversions_employee_id_fkey(full_name)')
-    .eq('status','pending').order('submitted_at', { ascending: true })
-  const body = document.getElementById('pendingBody')
-  if (!pending || !pending.length) {
-    body.innerHTML = '<tr><td colspan="8" class="empty">No pending conversions.</td></tr>'
-  } else {
-    body.innerHTML = pending.map(r => `
-      <tr>
-        <td><b>${esc(r.doctor_name)}</b></td>
-        <td>${esc(r.hq || r.city || '—')}</td>
-        <td><span class="tag ${r.conversion_type || 'target'}">${r.conversion_type === 'non_target' ? 'Non-target' : 'Target'}</span></td>
-        <td>${r.rx_date || '—'}</td>
-        <td>${r.photo_url ? `<a href="${r.photo_url}" target="_blank"><img src="${r.photo_url}" class="photo-thumb"></a>` : '<span class="muted">—</span>'}</td>
-        <td>${esc(r.profiles?.full_name || '—')}</td>
-        <td class="muted">${new Date(r.submitted_at).toLocaleDateString()}</td>
-        <td>
-          <button class="btn primary" style="padding:6px 10px" onclick="openReview('${r.id}','${esc(r.doctor_name)}','${esc(r.profiles?.full_name || '')}')">Review</button>
-        </td>
-      </tr>`).join('')
-  }
-
-  const { data: plans } = await supabase.from('monthly_plans')
-    .select('*, profiles!monthly_plans_employee_id_fkey(full_name), plan_doctors(count)')
-    .eq('status','pending').order('submitted_at', { ascending: true })
-  const pBody = document.getElementById('pendingPlansBody')
-  if (!plans || !plans.length) {
-    pBody.innerHTML = '<tr><td colspan="5" class="empty">No pending plans.</td></tr>'
-  } else {
-    pBody.innerHTML = plans.map(p => `
-      <tr>
-        <td><b>${esc(p.profiles?.full_name || '—')}</b></td>
-        <td>${esc(p.month)}</td>
-        <td>${p.plan_doctors?.[0]?.count ?? 0} doctors</td>
-        <td class="muted">${new Date(p.submitted_at).toLocaleDateString()}</td>
-        <td>
-          <button class="btn primary" style="padding:6px 10px" onclick="approvePlan('${p.id}')">Approve</button>
-          <button class="btn secondary" style="padding:6px 10px" onclick="rejectPlan('${p.id}')">Reject</button>
-        </td>
-      </tr>`).join('')
-  }
-}
-
-window.openReview = function (id, doctor, employee) {
-  currentReviewRowId = id
-  document.getElementById('reviewInfo').textContent = `Doctor: ${doctor} · Employee: ${employee}`
-  document.getElementById('reviewDecision').value = 'approved'
-  document.getElementById('reviewNote').value = ''
-  document.getElementById('reviewModal').classList.add('open')
-}
-window.closeReviewModal = function () { document.getElementById('reviewModal').classList.remove('open') }
-
-window.saveReviewDecision = async function () {
-  const decision = document.getElementById('reviewDecision').value
-  const note = document.getElementById('reviewNote').value.trim()
-  if (decision !== 'approved' && !note) {
-    toast('Please enter a note for return/rejection'); return
-  }
-  const { error } = await supabase.from('conversions')
-    .update({
-      status: decision,
-      review_note: note || null,
-      approved_at: new Date().toISOString(),
-      approved_by: currentUser.id
-    })
-    .eq('id', currentReviewRowId)
-  if (error) { toast(error.message); return }
-  closeReviewModal()
-  toast(decision === 'approved' ? 'Conversion approved' : 'Conversion returned')
-  await loadPendingApprovals(); await loadDashboard()
-}
-
-window.approvePlan = async function (id) {
-  const { error } = await supabase.from('monthly_plans')
-    .update({ status:'approved', reviewed_at: new Date().toISOString(), reviewed_by: currentUser.id })
-    .eq('id', id)
-  if (error) { toast(error.message); return }
-  toast('Plan approved'); await loadPendingApprovals()
-}
-
-window.rejectPlan = async function (id) {
-  const note = prompt('Reason for rejection (shown to employee):') || ''
-  const { error } = await supabase.from('monthly_plans')
-    .update({ status:'rejected', reviewed_at: new Date().toISOString(), reviewed_by: currentUser.id, review_note: note })
-    .eq('id', id)
-  if (error) { toast(error.message); return }
-  toast('Plan rejected'); await loadPendingApprovals()
-}
-
-/* ---------- LEADERBOARD ---------- */
-async function loadLeaderboard() {
-  const { data, error } = await supabase.rpc('get_leaderboard')
-  const list = document.getElementById('leaderboardList')
-  if (error) { list.innerHTML = `<div class="empty">${error.message}</div>`; return }
-  if (!data || !data.length) { list.innerHTML = '<div class="empty">No approved conversions yet.</div>'; return }
-  list.innerHTML = data.map((r,i) => `
-    <div class="lb-list-row">
-      <div class="rank-no">#${i+1}</div>
-      <div>
-        <b>${esc(r.full_name || r.username || 'Employee')}</b>
-        <small>${esc([r.hq, r.region, r.zone].filter(Boolean).join(' · '))}</small>
-      </div>
-      <div><strong>${r.approved_count}</strong></div>
-    </div>`).join('')
-}
-
-/* ---------- MY REWARDS ---------- */
-async function loadRewards() {
-  if (isManager()) return
-  const { data: gifts } = await supabase.rpc('get_my_rewards')
-  const g = gifts ?? 0
-  document.getElementById('rewardCount').textContent = g + (g === 1 ? ' gift' : ' gifts')
-  const { count: approved } = await supabase.from('conversions')
-    .select('*', { count:'exact', head:true })
-    .eq('employee_id', currentUser.id).eq('status','approved')
-  const rem = (approved ?? 0) % 5
-  document.getElementById('rewardHint').textContent = rem === 0 && approved > 0
-    ? 'Next gift unlocks after 5 more approved conversions.'
-    : `Approve ${5 - rem} more conversion${5 - rem === 1 ? '' : 's'} to unlock the next gift.`
-}
-
-/* ---------- ADMIN: EMPLOYEE MAPPING ---------- */
-async function loadEmployees() {
-  if (!isAdmin()) return
-  const qStr = (document.getElementById('empSearch').value || '').trim().toLowerCase()
-  const roleFilter = document.getElementById('empRoleFilter').value
-
-  let query = supabase.from('profiles').select('id, username, full_name, role, zone, region, hq')
-    .order('zone').order('region').order('full_name')
-  if (roleFilter) query = query.eq('role', roleFilter)
-
-  const { data, error } = await query
-  const body = document.getElementById('employeesBody')
-  if (error) { body.innerHTML = `<tr><td colspan="7" class="empty">${error.message}</td></tr>`; return }
-
-  const filtered = (data || []).filter(p =>
-    !qStr || [p.username, p.full_name, p.zone, p.region, p.hq].some(v => (v || '').toLowerCase().includes(qStr))
-  )
-  if (!filtered.length) { body.innerHTML = '<tr><td colspan="7" class="empty">No employees match.</td></tr>'; return }
-
-  body.innerHTML = filtered.map(p => `
-    <tr>
-      <td><b>${esc(p.username || '—')}</b></td>
-      <td>${esc(p.full_name || '—')}</td>
-      <td><span class="tag active">${esc(p.role)}</span></td>
-      <td>${esc(p.zone || '—')}</td>
-      <td>${esc(p.region || '—')}</td>
-      <td>${esc(p.hq || '—')}</td>
-      <td><button class="btn secondary" style="padding:5px 9px" onclick="openEmployeeEdit('${p.id}','${esc(p.username||'')}','${esc(p.full_name||'')}','${p.role}','${esc(p.zone||'')}','${esc(p.region||'')}','${esc(p.hq||'')}')">Edit</button></td>
-    </tr>`).join('')
-}
-
-window.openEmployeeEdit = function (id, username, full_name, role, zone, region, hq) {
-  document.getElementById('editEmpId').value = id
-  document.getElementById('editEmpUsername').value = username
-  document.getElementById('editEmpName').value = full_name
-  document.getElementById('editEmpRole').value = role
-  document.getElementById('editEmpZone').value = zone
-  document.getElementById('editEmpRegion').value = region
-  document.getElementById('editEmpHq').value = hq
-  document.getElementById('employeeEditModal').classList.add('open')
-}
-window.closeEmployeeEditModal = function () { document.getElementById('employeeEditModal').classList.remove('open') }
-
-window.saveEmployeeMapping = async function () {
-  const id = document.getElementById('editEmpId').value
-  const { error } = await supabase.from('profiles').update({
-    full_name: document.getElementById('editEmpName').value.trim(),
-    role: document.getElementById('editEmpRole').value,
-    zone: document.getElementById('editEmpZone').value.trim() || null,
-    region: document.getElementById('editEmpRegion').value.trim() || null,
-    hq: document.getElementById('editEmpHq').value.trim() || null
-  }).eq('id', id)
-  if (error) { toast(error.message); return }
-  closeEmployeeEditModal(); toast('Employee mapping updated'); await loadEmployees()
-}
-
-/* ---------- ADMIN: DOCTOR MASTER ---------- */
-async function loadDoctorMaster() {
-  const qStr = (document.getElementById('docMasterSearch').value || '').trim().toLowerCase()
-  let query = supabase.from('doctors')
-    .select('*, profiles!doctors_mapped_employee_id_fkey(full_name, username)')
-    .order('created_at', { ascending: false })
-  const { data, error } = await query
-  const body = document.getElementById('doctorMasterBody')
-  if (error) { body.innerHTML = `<tr><td colspan="7" class="empty">${error.message}</td></tr>`; return }
-
-  const filtered = (data || []).filter(d =>
-    !qStr || [d.doctor_name, d.hq, d.region, d.specialty].some(v => (v || '').toLowerCase().includes(qStr))
-  )
-  if (!filtered.length) { body.innerHTML = '<tr><td colspan="7" class="empty">No doctors found.</td></tr>'; return }
-
-  body.innerHTML = filtered.map(d => `
-    <tr>
-      <td><b>${esc(d.doctor_name)}</b></td>
-      <td>${esc(d.specialty || '—')}</td>
-      <td>${esc(d.hq || '—')}</td>
-      <td>${esc(d.region || '—')}</td>
-      <td>${esc(d.profiles?.full_name || '—')}</td>
-      <td>${esc(d.enrolled_month || '—')}</td>
-      <td>${isAdmin() ? `<button class="btn secondary" style="padding:5px 9px" onclick="deleteDoctor('${d.id}')">Delete</button>` : '—'}</td>
-    </tr>`).join('')
-}
-
-window.openDoctorMasterModal = async function () {
-  document.getElementById('dmName').value = ''
-  document.getElementById('dmSpecialty').value = ''
-  document.getElementById('dmHq').value = ''
-  document.getElementById('dmRegion').value = ''
-  const sel = document.getElementById('dmEmployee')
-  sel.innerHTML = '<option value="">— None —</option>'
-  const { data: emps } = await supabase.from('profiles')
-    .select('id, full_name, username, role').in('role', ['employee'])
-    .order('full_name')
-  ;(emps || []).forEach(e => {
-    const o = document.createElement('option')
-    o.value = e.id
-    o.textContent = `${e.full_name || e.username}`
-    sel.appendChild(o)
-  })
-  document.getElementById('doctorMasterModal').classList.add('open')
-}
-window.closeDoctorMasterModal = function () { document.getElementById('doctorMasterModal').classList.remove('open') }
-
-window.saveDoctorMaster = async function () {
-  const doctor_name = document.getElementById('dmName').value.trim()
-  const specialty = document.getElementById('dmSpecialty').value.trim()
-  const hq = document.getElementById('dmHq').value.trim()
-  const region = document.getElementById('dmRegion').value.trim()
-  const mapped_employee_id = document.getElementById('dmEmployee').value || null
-  if (!doctor_name) { toast('Doctor name required'); return }
-
-  const { error } = await supabase.from('doctors').insert({
-    doctor_name, specialty, hq, region, mapped_employee_id,
-    enrolled_month: monthKey()
-  })
-  if (error) {
-    if (error.code === '23505') toast('Duplicate doctor + HQ already exists in Doctor Master')
-    else toast(error.message)
-    return
-  }
-  closeDoctorMasterModal(); toast('Doctor added to master'); await loadDoctorMaster()
-}
-
-window.deleteDoctor = async function (id) {
-  if (!confirm('Delete this doctor from master?')) return
-  const { error } = await supabase.from('doctors').delete().eq('id', id)
-  if (error) { toast(error.message); return }
-  toast('Doctor deleted'); await loadDoctorMaster()
-}
-
-/* ---------- ADMIN: REWARD TRACKER ---------- */
-async function loadRewardTracker() {
-  const { data, error } = await supabase.from('profiles')
-    .select('id, full_name, username, hq, region, conversions(id, status)')
-    .eq('role', 'employee')
-  const body = document.getElementById('rewardTrackerBody')
-  if (error) { body.innerHTML = `<tr><td colspan="6" class="empty">${error.message}</td></tr>`; return }
-
-  const rows = (data || []).map(p => {
-    const approved = (p.conversions || []).filter(c => c.status === 'approved').length
-    const gifts = Math.floor(approved / 5)
-    return { ...p, approved, gifts }
-  }).filter(r => r.gifts > 0)
-
-  if (!rows.length) { body.innerHTML = '<tr><td colspan="6" class="empty">No earned rewards yet.</td></tr>'; return }
-
-  body.innerHTML = rows.map(r => `
-    <tr>
-      <td><b>${esc(r.full_name || r.username)}</b></td>
-      <td>${esc([r.hq, r.region].filter(Boolean).join(' / ') || '—')}</td>
-      <td>${r.approved}</td>
-      <td><b>${r.gifts}</b></td>
-      <td><span class="tag pending_dispatch">Pending dispatch</span></td>
-      <td><button class="btn secondary" style="padding:5px 9px" onclick="markDispatched('${r.id}',${r.gifts})">Mark Dispatched</button></td>
-    </tr>`).join('')
-}
-
-window.markDispatched = async function (employeeId, rewardCount) {
-  const { error } = await supabase.from('reward_fulfillments').upsert({
-    employee_id: employeeId,
-    reward_count: rewardCount,
-    status: 'dispatched',
-    updated_by: currentUser.id,
-    updated_at: new Date().toISOString()
-  }, { onConflict: 'employee_id,reward_count' })
-  if (error) { toast(error.message); return }
-  toast('Marked dispatched')
-  await loadRewardTracker()
-}
-
-/* ---------- ADMIN: AUDIT TRAIL ---------- */
-async function loadAuditLogs() {
-  const { data, error } = await supabase.from('audit_logs')
-    .select('*').order('created_at', { ascending: false }).limit(100)
-  const body = document.getElementById('auditBody')
-  if (error) { body.innerHTML = `<tr><td colspan="5" class="empty">${error.message}</td></tr>`; return }
-  if (!data || !data.length) { body.innerHTML = '<tr><td colspan="5" class="empty">No audit entries yet.</td></tr>'; return }
-
-  body.innerHTML = data.map(a => `
-    <tr>
-      <td class="muted">${new Date(a.created_at).toLocaleString()}</td>
-      <td><b>${esc(a.user_name || '—')}</b></td>
-      <td>${esc(a.action)}</td>
-      <td>${esc(a.reference || '—')}</td>
-      <td style="white-space:normal;max-width:260px">${esc(a.details ? JSON.stringify(a.details) : '—')}</td>
-    </tr>`).join('')
-}
-
-/* ---------- ADMIN: CAMPAIGN SETTINGS ---------- */
-async function loadCampaignSettings() {
-  const { data } = await supabase.from('campaign_settings').select('*').eq('id', 1).maybeSingle()
-  if (!data) return
-  document.getElementById('setConvPerSbo').value = data.conversions_per_sbo
-  document.getElementById('setPlanDoctors').value = data.plan_target_doctors
-  document.getElementById('setRewardMilestone').value = data.reward_milestone
-  document.getElementById('setEvidence').value = data.evidence_requirement
-  document.getElementById('setApprovalRole').value = data.approval_role
-  document.getElementById('setDuplicate').value = String(data.duplicate_validation)
-}
-
-window.saveCampaignSettings = async function () {
-  const { error } = await supabase.from('campaign_settings').update({
-    conversions_per_sbo: Number(document.getElementById('setConvPerSbo').value) || 5,
-    plan_target_doctors: Number(document.getElementById('setPlanDoctors').value) || 10,
-    reward_milestone: Number(document.getElementById('setRewardMilestone').value) || 5,
-    evidence_requirement: document.getElementById('setEvidence').value,
-    approval_role: document.getElementById('setApprovalRole').value,
-    duplicate_validation: document.getElementById('setDuplicate').value === 'true'
-  }).eq('id', 1)
-  if (error) { toast(error.message); return }
-  toast('Campaign settings saved')
-}
-
-/* ---------- ADMIN: CSV EXPORT ---------- */
-window.exportReportCSV = async function () {
-  const type = document.getElementById('reportType').value
-  let rows = [], filename = 'relugoliz-report.csv'
-
-  if (type === 'conversions') {
-    const { data } = await supabase.from('conversions')
-      .select('*, profiles!conversions_employee_id_fkey(full_name)')
-      .order('submitted_at', { ascending: false })
-    rows = [['Doctor','HQ/City','Type','Rx Date','Status','Employee','Submitted']]
-    ;(data || []).forEach(c => rows.push([
-      c.doctor_name, c.hq || c.city || '', c.conversion_type || 'target',
-      c.rx_date || '', c.status, c.profiles?.full_name || '', c.submitted_at
-    ]))
-    filename = 'conversions-report.csv'
-  } else if (type === 'employees') {
-    const { data } = await supabase.from('profiles')
-      .select('username, full_name, role, zone, region, hq')
-    rows = [['Username','Full Name','Role','Zone','Region','HQ']]
-    ;(data || []).forEach(p => rows.push([p.username, p.full_name, p.role, p.zone, p.region, p.hq]))
-    filename = 'employee-mapping.csv'
-  } else if (type === 'doctors') {
-    const { data } = await supabase.from('doctors')
-      .select('doctor_name, specialty, hq, region, enrolled_month')
-    rows = [['Doctor','Specialty','HQ','Region','Enrolled Month']]
-    ;(data || []).forEach(d => rows.push([d.doctor_name, d.specialty, d.hq, d.region, d.enrolled_month]))
-    filename = 'doctor-master.csv'
-  } else if (type === 'visits') {
-    const { data } = await supabase.from('visits')
-      .select('*, profiles!visits_employee_id_fkey(full_name)').order('visit_date', { ascending: false })
-    rows = [['Visit Date','Doctor','Hospital','Feedback','Next Follow-up','Employee']]
-    ;(data || []).forEach(v => rows.push([
-      v.visit_date, v.doctor_name, v.hospital, v.feedback, v.next_followup, v.profiles?.full_name || ''
-    ]))
-    filename = 'visits-report.csv'
-  } else if (type === 'rewards') {
-    const { data } = await supabase.from('reward_fulfillments')
-      .select('*, profiles!reward_fulfillments_employee_id_fkey(full_name)')
-    rows = [['Employee','Reward Count','Status','Updated At']]
-    ;(data || []).forEach(r => rows.push([
-      r.profiles?.full_name || '', r.reward_count, r.status, r.updated_at
-    ]))
-    filename = 'reward-fulfillments.csv'
-  }
-
-  const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n')
-  const blob = new Blob([csv], { type: 'text/csv' })
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(blob)
-  a.download = filename
-  a.click()
-  URL.revokeObjectURL(a.href)
-  toast('CSV exported')
-}
-
-bootstrap()
-</script>
-</body>
-</html>
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+const sb=createClient('https://qhjjkhbxtahizasajtbu.supabase.co','sb_publishable_ssbOIk9cZ2wQPi5oLmOQpA_yQF1Rn50');
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROLE={admin:'Admin',zonal_manager:'Zonal manager',regional_manager:'Regional manager',employee:'Field employee'};
+let me,mgr,page,tdocs=[],apTab='c',tm={by:'region',zone:'',region:''},rows=[],bt='n';
+const today=()=>new Date().toLocaleDateString('en-CA');
+const day=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'—';
+const ago=t=>{const h=(Date.now()-new Date(t))/36e5;return h<1?Math.max(1,Math.round(h*60))+' min':h<48?Math.round(h)+' h':Math.round(h/24)+' days'};
+const late=t=>(Date.now()-new Date(t))>48*36e5;
+const LBL={target:'Target',pending:'Pending',approved:'Converted',rejected:'Returned',non_target:'Non-target'};
+const chip=s=>`<span class="chip ${s}">${LBL[s]||s}</span>`;
+const kpi=(l,v)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.className='show'+(bad?' bad':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',3600)}
+function modal(title,body,ok,label='Save',force){const m=$('#modal');m.innerHTML=`<form class="sheet"><h3>${title}</h3>${body}<div class="row end"><button type="button" class="btn" id="mx">Cancel</button><button class="btn p">${label}</button></div></form>`;m.hidden=false;$('#mx').hidden=!!force;$('#mx').onclick=()=>m.hidden=true;
+ m.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await ok(new FormData(e.target));m.hidden=true}catch(x){toast(x.message||String(x),1);b.disabled=false}}}
+async function shrink(f){const bm=await createImageBitmap(f),k=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*k;c.height=bm.height*k;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.72))}
+async function upload(f){const path=`${me.id}/${crypto.randomUUID()}.jpg`,{error}=await sb.storage.from('conversion-proofs').upload(path,await shrink(f),{contentType:'image/jpeg'});if(error)throw error;return sb.storage.from('conversion-proofs').getPublicUrl(path).data.publicUrl}
+
+/* ---------- sign in ---------- */
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#le').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('#lu').value.trim().toLowerCase()+'@relugoliz.com',password:$('#lp').value+'##rlz'});if(error){$('#le').textContent='Wrong username or password. Check your employee ID and try again.';return}boot()};
+$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+async function boot(){
+ const {data:{session}}=await sb.auth.getSession();if(!session){$('#login').hidden=false;$('#app').hidden=true;return}
+ const {data}=await sb.from('profiles').select('*').eq('id',session.user.id).single();me=data;mgr=['admin','zonal_manager','regional_manager'].includes(me.role);
+ $('#login').hidden=true;$('#app').hidden=false;$('#who').innerHTML=`<b>${esc(me.full_name)}</b><small>${ROLE[me.role]} · ${esc(me.hq||me.region||'')}</small>`;
+ buildNav();go(mgr?'approvals':'targets');realtime();badges();if(me.must_change_password===true)pwModal()}
+function pwModal(){modal('Set your own password','<p class="mut">Your first password was your employee ID. Choose a new one before you continue.</p><label>New password (8+ characters)<input name="p" type="password" minlength="8" required></label><label>Repeat password<input name="q" type="password" required></label>',async f=>{const p=f.get('p');if(p!==f.get('q'))throw Error('The two passwords do not match');if(p.toLowerCase()===me.username.toLowerCase())throw Error('Choose something other than your employee ID');const {error}=await sb.auth.updateUser({password:p+'##rlz'});if(error)throw error;await sb.rpc('mark_password_changed');toast('Password updated')},'Update password',true)}
+
+/* ---------- navigation ---------- */
+const NAV=()=>mgr?[['approvals','✓','Approvals'],['team','▦','Team'],['rank','🏆','Ranking']]:[['targets','◎','Targets'],['visits','✎','Visits'],['conv','＋','Conversions'],['rank','🏆','Ranking']];
+function buildNav(){$('#nav').innerHTML=NAV().map(([k,i,l])=>`<button data-k="${k}"><i>${i}</i>${l}<em id="nb-${k}"></em></button>`).join('');$('#nav').onclick=e=>{const b=e.target.closest('button');b&&go(b.dataset.k)}}
+async function go(k){page=k;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('#bp').hidden=true;$('#main').innerHTML='<p class="mut">Loading…</p>';
+ try{await ({targets:pgTargets,visits:pgVisits,conv:pgConv,approvals:pgApprovals,team:pgTeam,rank:pgRank})[k]()}catch(e){$('#main').innerHTML=`<p class="err">Could not load this page: ${esc(e.message)}</p>`}}
+async function loadT(){const {data}=await sb.rpc('get_my_target_doctors');tdocs=data||[]}
+
+/* ---------- target-doctor hub ---------- */
+const dst=d=>({approved:'approved',pending:'pending',rejected:'rejected'})[d.conversion_status]||'target';
+async function pgTargets(){
+ const [,{data:pf}]=await Promise.all([loadT(),sb.rpc('get_performance')]);const s=(pf&&pf[0])||{};
+ const n=tdocs.filter(d=>dst(d)==='approved').length;
+ let h=`<div class="hd"><div><h2>My target doctors</h2><p class="mut">${tdocs.length?`${n} of ${tdocs.length} converted · plan ${esc(tdocs[0].plan_status)}`:'No plan for this month yet'}</p></div><div class="row"><button class="btn" id="bV">Log visit</button><button class="btn p" id="bC">Submit conversion</button></div></div>`;
+ if(!tdocs.length)return $('#main').innerHTML=h+`<div class="card empty"><h3>Start this month's plan</h3><p class="mut">Add your 10 target doctors. Your approver reviews the plan, then each doctor appears here.</p><p><button class="btn p" id="bP" style="margin-top:12px">Create plan</button></p></div>`;
+ h+=`<div class="strip" title="One segment per target doctor">${tdocs.map(d=>`<i class="${dst(d)}"></i>`).join('')}</div>`;
+ h+=`<div class="kpis">${kpi('Approved this month',s.approved??0)}${kpi('Your target',s.target??0)}${kpi('Waiting for approval',s.pending??0)}${kpi('Gifts earned',s.gifts??0)}</div><div class="grid">`;
+ h+=tdocs.map(d=>{const st=dst(d),fu=d.next_followup,due=fu&&new Date(fu)<=new Date(today());
+  return `<div class="card ${st}"><div class="row sb"><b>${esc(d.doctor_name)}</b>${chip(st)}</div><p class="mut">${esc([d.hospital,d.city].filter(Boolean).join(', ')||'No hospital added')}</p>
+  <div class="mini"><span>${d.visit_count} visit${d.visit_count==1?'':'s'}</span><span>Last visit ${day(d.last_visit)}</span><span class="${due?'due':''}">Follow-up ${day(fu)}</span></div>
+  <div class="row"><button class="btn s" data-v="${d.plan_doctor_id}">Log visit</button><button class="btn s p" data-c="${d.plan_doctor_id}" ${st==='approved'||st==='pending'?'disabled':''}>${st==='rejected'?'Submit again':'Convert'}</button></div></div>`}).join('')+'</div>';
+ $('#main').innerHTML=h}
+function planModal(){modal('Create monthly plan','<p class="mut">Enter exactly 10 doctors.</p>'+Array.from({length:10},(_,i)=>`<div class="r3"><input name="n${i}" placeholder="Doctor ${i+1}" required><input name="h${i}" placeholder="Hospital"><input name="c${i}" placeholder="City"></div>`).join(''),
+ async f=>{const d=Array.from({length:10},(_,i)=>({doctor_name:f.get('n'+i),hospital:f.get('h'+i),city:f.get('c'+i)}));const {error}=await sb.rpc('submit_plan',{p_doctors:d});if(error)throw error;toast('Plan sent for approval');go('targets')},'Send plan')}
+function visitModal(pid){modal('Log visit',`<label>Doctor<select name="d" id="vd">${tdocs.map(d=>`<option value="${d.plan_doctor_id}" ${d.plan_doctor_id===pid?'selected':''}>${esc(d.doctor_name)}</option>`).join('')}<option value="">Other doctor (not in my plan)</option></select></label>
+ <label id="vo" hidden>Doctor name<input name="o"></label><div class="r2"><label>Visit date<input type="date" name="dt" value="${today()}" required></label><label>Next follow-up<input type="date" name="nf"></label></div>
+ <label>Outcome<select name="oc"><option value="">Not set</option><option value="met">Met the doctor</option><option value="not_available">Doctor not available</option><option value="follow_up_needed">Follow-up needed</option><option value="prescription_promised">Prescription promised</option><option value="converted">Converted</option></select></label><label>Feedback<textarea name="fb" rows="3"></textarea></label>`,
+ async f=>{const id=f.get('d'),r={visit_date:f.get('dt'),next_followup:f.get('nf')||null,outcome:f.get('oc')||null,feedback:f.get('fb')||null};
+  if(id){const d=tdocs.find(x=>x.plan_doctor_id===id);Object.assign(r,{plan_doctor_id:id,doctor_name:d.doctor_name,hospital:d.hospital})}else{const o=(f.get('o')||'').trim();if(!o)throw Error('Enter the doctor name');r.doctor_name=o}
+  const {error}=await sb.from('visits').insert(r);if(error)throw error;toast('Visit saved');go(page)},'Save visit');
+ const sync=()=>$('#vo').hidden=!!$('#vd').value;$('#vd').onchange=sync;sync()}
+function convModal(pid){const o=tdocs.filter(d=>!['approved','pending'].includes(d.conversion_status));
+ modal('Submit conversion',`<label>Doctor<select name="d" id="cd">${o.map(d=>`<option value="${d.plan_doctor_id}" ${d.plan_doctor_id===pid?'selected':''}>${esc(d.doctor_name)} (target)</option>`).join('')}<option value="">Non-target doctor</option></select></label>
+ <label id="cn" hidden>Doctor name<input name="n"></label><div class="r2"><label>HQ<input name="hq" value="${esc(me.hq||'')}" required></label><label>Prescription date<input type="date" name="rx" value="${today()}" required></label></div>
+ <label>Hospital or clinic<input name="ho"></label><label>Proof photo<input type="file" name="ph" accept="image/*" capture="environment" required></label>`,
+ async f=>{const id=f.get('d'),file=f.get('ph');if(!file||!file.size)throw Error('Attach a proof photo');const r={hq:f.get('hq'),hospital:f.get('ho')||null,rx_date:f.get('rx')};
+  if(id){const d=tdocs.find(x=>x.plan_doctor_id===id);Object.assign(r,{doctor_name:d.doctor_name,plan_doctor_id:id,conversion_type:'target'})}else{const n=(f.get('n')||'').trim();if(!n)throw Error('Enter the doctor name');Object.assign(r,{doctor_name:n,conversion_type:'non_target'})}
+  r.photo_url=await upload(file);const {error}=await sb.from('conversions').insert(r);if(error)throw error;toast('Sent to your approver');go(page)},'Send for approval');
+ const sync=()=>$('#cn').hidden=!!$('#cd').value;$('#cd').onchange=sync;sync()}
+
+/* ---------- visits and my conversions ---------- */
+async function pgVisits(){await loadT();const {data,error}=await sb.from('visits').select('*').order('visit_date',{ascending:false}).limit(60);if(error)throw error;
+ $('#main').innerHTML=`<div class="hd"><div><h2>Visits</h2><p class="mut">Your last ${data.length} visits</p></div><button class="btn p" id="bV">Log visit</button></div>`+(data.length?`<div class="wrap"><table><tr><th>Date</th><th>Doctor</th><th>Outcome</th><th>Feedback</th><th>Next follow-up</th></tr>${data.map(v=>`<tr><td>${day(v.visit_date)}</td><td>${esc(v.doctor_name)}${v.plan_doctor_id?' ':' <span class="mut">(not in plan)</span>'}</td><td>${esc((v.outcome||'').replace(/_/g,' '))}</td><td>${esc(v.feedback||'')}</td><td>${day(v.next_followup)}</td></tr>`).join('')}</table></div>`:'<div class="card empty"><p class="mut">No visits yet. Log your first visit.</p></div>')}
+async function pgConv(){await loadT();const {data,error}=await sb.from('conversions').select('*').order('submitted_at',{ascending:false}).limit(60);if(error)throw error;
+ $('#main').innerHTML=`<div class="hd"><div><h2>My conversions</h2><p class="mut">${data.filter(c=>c.status==='approved').length} approved</p></div><button class="btn p" id="bC">Submit conversion</button></div>`+(data.length?data.map(c=>`<div class="card ${c.status}"><div class="row sb"><div class="row"><a href="${esc(c.photo_url)}" target="_blank" rel="noopener"><img class="th" src="${esc(c.photo_url)}" alt="Proof photo"></a><div><b>${esc(c.doctor_name)}</b> ${chip(c.conversion_type)}<p class="mut">${esc(c.hq||'')} · submitted ${day(c.submitted_at)}</p></div></div>${chip(c.status)}</div>${c.status==='rejected'?`<p class="err" style="margin-top:8px">Returned: ${esc(c.review_note||'please check and resubmit')}</p><button class="btn s p" data-fix="${c.id}" style="margin-top:6px">Fix and resubmit</button>`:''}</div>`).join(''):'<div class="card empty"><p class="mut">No conversions yet.</p></div>')}
+function fixModal(id){modal('Fix and resubmit','<label>New proof photo (optional)<input type="file" name="ph" accept="image/*" capture="environment"></label><label>Prescription date (optional)<input type="date" name="rx"></label>',async f=>{const u={status:'pending'},file=f.get('ph');if(file&&file.size)u.photo_url=await upload(file);if(f.get('rx'))u.rx_date=f.get('rx');const {error}=await sb.from('conversions').update(u).eq('id',id);if(error)throw error;toast('Sent to your approver again');go('conv')},'Resubmit')}
+
+/* ---------- approver inbox ---------- */
+async function pgApprovals(){
+ const [c,p]=await Promise.all([sb.from('conversions').select('*').eq('status','pending').order('queued_at'),sb.from('monthly_plans').select('*,plan_doctors(*)').eq('status','pending').order('submitted_at')]);
+ if(c.error)throw c.error;const cv=c.data||[],pl=p.data||[],ids=[...new Set([...cv,...pl].map(x=>x.employee_id))];
+ const {data:pr}=ids.length?await sb.from('profiles').select('id,full_name,hq').in('id',ids):{data:[]};const nm=Object.fromEntries((pr||[]).map(x=>[x.id,x]));
+ const who=id=>`${esc(nm[id]?.full_name||'Employee')} · ${esc(nm[id]?.hq||'')}`;const nLate=cv.filter(x=>late(x.queued_at)).length;
+ $('#nb-approvals').textContent=cv.length+pl.length||'';
+ let h=`<div class="hd"><div><h2>Approvals</h2><p class="mut">${cv.length+pl.length?`${cv.length+pl.length} waiting${nLate?` · <b class="due">${nLate} waiting over 48 hours</b>`:''}`:'Nothing waiting. You are all caught up.'}</p></div></div>
+ <div class="tabsb"><button data-tab="c" class="${apTab==='c'?'on':''}">Conversions (${cv.length})</button><button data-tab="p" class="${apTab==='p'?'on':''}">Monthly plans (${pl.length})</button></div>`;
+ if(apTab==='c')h+=cv.map(x=>`<div class="card pending ${late(x.queued_at)?'late':''}"><div class="row sb"><div><b>${esc(x.doctor_name)}</b> ${chip(x.conversion_type)}<p class="mut">${who(x.employee_id)}</p></div><span class="${late(x.queued_at)?'due':'mut'}">${ago(x.queued_at)} waiting</span></div>
+  <div class="row" style="margin:10px 0"><a href="${esc(x.photo_url)}" target="_blank" rel="noopener"><img class="th" src="${esc(x.photo_url)}" alt="Proof photo"></a><div class="mut">Prescription ${day(x.rx_date)}<br>${esc(x.hospital||'')}${x.plan_doctor_id?'<br>Linked to monthly plan':''}</div></div>
+  <div class="row"><button class="btn g" data-a="${x.id}">Approve</button><button class="btn" data-r="${x.id}">Return</button></div></div>`).join('')||'<div class="card empty"><p class="mut">No conversions waiting.</p></div>';
+ else h+=pl.map(x=>`<div class="card pending"><div class="row sb"><div><b>${who(x.employee_id)}</b><p class="mut">${esc(x.month)} plan · ${x.plan_doctors.length} doctors</p></div><span class="mut">${ago(x.submitted_at)} waiting</span></div>
+  <p class="mut" style="margin:8px 0">${x.plan_doctors.map(d=>esc(d.doctor_name)).join(', ')}</p><div class="row"><button class="btn g" data-pa="${x.id}">Approve plan</button><button class="btn" data-pr="${x.id}">Return</button></div></div>`).join('')||'<div class="card empty"><p class="mut">No plans waiting.</p></div>';
+ $('#main').innerHTML=h}
+async function review(tbl,id,u){const {data,error}=await sb.from(tbl).update(u).eq('id',id).select('id');if(error)throw error;if(!data.length)throw Error('You cannot review this item, or it was already reviewed');toast(u.status==='approved'?'Approved':'Returned to the employee');go('approvals');badges()}
+function retModal(tbl,id){modal('Return with a reason','<label>What should the employee fix?<textarea name="n" rows="3" required></textarea></label>',f=>review(tbl,id,{status:'rejected',review_note:f.get('n').trim()}),'Return')}
+
+/* ---------- team view ---------- */
+async function pgTeam(){const [{data:d,error},{data:r}]=await Promise.all([sb.rpc('get_manager_dashboard'),sb.rpc('get_performance')]);if(error)throw error;rows=(r||[]).filter(x=>x.is_active);
+ $('#main').innerHTML=`<div class="hd"><div><h2>Team performance</h2><p class="mut">This month · conversions approved against target</p></div></div><div class="kpis">${kpi('Target',d.monthly_target)}${kpi('Approved',d.verified)}${kpi('Achievement',d.achievement_pct+'%')}${kpi('Waiting',(d.pending||0)+(d.pending_plans||0))}${kpi('Over 48 hours',d.overdue||0)}${kpi('Gifts earned',d.rewards_earned)}</div><div id="tf"></div><div id="tt"></div>`;drawTeam()}
+function drawTeam(){const zs=[...new Set(rows.map(x=>x.zone))].filter(Boolean).sort(),rs=[...new Set(rows.filter(x=>!tm.zone||x.zone===tm.zone).map(x=>x.region))].filter(Boolean).sort();
+ const opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+ $('#tf').innerHTML=`<div class="filters"><select data-f="by">${[['zone','By zone'],['region','By region'],['hq','By HQ'],['full_name','By employee']].map(([k,l])=>`<option value="${k}" ${tm.by===k?'selected':''}>${l}</option>`).join('')}</select><select data-f="zone"><option value="">All zones</option>${opt(zs,tm.zone)}</select><select data-f="region"><option value="">All regions</option>${opt(rs,tm.region)}</select></div>`;
+ const f=rows.filter(x=>(!tm.zone||x.zone===tm.zone)&&(!tm.region||x.region===tm.region)),g={};
+ f.forEach(x=>{const k=x[tm.by]||'Unassigned',a=g[k]||(g[k]={k,n:0,t:0,a:0,p:0,v:0,np:0,hq:x.hq});a.n++;a.t+=x.target;a.a+=x.approved;a.p+=x.pending;a.v+=x.visits;if(!x.plan_status)a.np++});
+ const L=Object.values(g).sort((a,b)=>b.a-a.a);
+ $('#tt').innerHTML=`<div class="wrap"><table><tr><th>${tm.by==='full_name'?'Employee':tm.by==='hq'?'HQ':tm.by[0].toUpperCase()+tm.by.slice(1)}</th><th>People</th><th>Approved / target</th><th></th><th>Waiting</th><th>Visits</th><th>No plan yet</th></tr>${L.map(a=>`<tr><td><b>${esc(a.k)}</b>${tm.by==='full_name'?` <span class="mut">${esc(a.hq||'')}</span>`:''}</td><td>${a.n}</td><td>${a.a} / ${a.t}</td><td><div class="bar"><i style="width:${a.t?Math.min(100,a.a/a.t*100):0}%"></i></div></td><td>${a.p}</td><td>${a.v}</td><td class="${a.np?'due':''}">${a.np||'—'}</td></tr>`).join('')}</table></div>`}
+async function pgRank(){const {data,error}=await sb.rpc('get_leaderboard');if(error)throw error;
+ $('#main').innerHTML=`<div class="hd"><div><h2>Ranking</h2><p class="mut">Approved conversions, all time</p></div></div>`+(data.length?data.slice(0,40).map((x,i)=>`<div class="card ${x.employee_id===me.id?'approved':''}"><div class="row sb"><span><b>${i+1}.</b> ${esc(x.full_name)} <span class="mut">${esc(x.hq||'')}</span></span><b>${x.approved_count}</b></div></div>`).join(''):'<div class="card empty"><p class="mut">No approved conversions yet.</p></div>')}
+
+/* ---------- notification bell ---------- */
+async function badges(){const {data}=await sb.rpc('get_badges');if(!data)return;const n=data.notifications||0,f=data.feed||0,t=n+f,b=$('#bb');b.textContent=t>99?'99+':t;b.hidden=!t;$('#bp').dataset.n=n;$('#bp').dataset.f=f;
+ if(mgr){const {count}=await sb.from('conversions').select('id',{count:'exact',head:true}).eq('status','pending');const e=$('#nb-approvals');if(e)e.textContent=count||''}}
+async function bellDraw(){const [n,f]=await Promise.all([sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(25),sb.from('activity_feed').select('*').order('created_at',{ascending:false}).limit(25)]);
+ const nd=n.data||[],fd=f.data||[],un=nd.filter(x=>!x.is_read).length;
+ $('#bp').innerHTML=`<div class="tabs"><button data-bt="n" class="${bt==='n'?'on':''}">My alerts${un?` (${un})`:''}</button><button data-bt="f" class="${bt==='f'?'on':''}">Team wins</button></div>`+
+ (bt==='n'?(un?'<button class="btn s" data-readall style="margin:8px 14px">Mark all read</button>':'')+(nd.map(x=>`<button class="ni ${x.is_read?'':'un'}" data-n="${x.id}" data-l="${esc(x.link_page||'')}"><b>${esc(x.title)}</b>${x.body?`<span>${esc(x.body)}</span>`:''}<small>${ago(x.created_at)} ago</small></button>`).join('')||'<p class="mut" style="padding:18px">No alerts yet.</p>'):
+ (fd.map(x=>`<div class="ni"><b>${esc(x.message)}</b><small>${ago(x.created_at)} ago</small></div>`).join('')||'<p class="mut" style="padding:18px">No team wins yet.</p>'));
+ if(bt==='f'){await sb.rpc('mark_feed_seen');badges()}}
+$('#bell').onclick=()=>{const p=$('#bp');p.hidden=!p.hidden;if(!p.hidden)bellDraw()};
+$('#bp').onclick=async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.bt){bt=t.dataset.bt;return bellDraw()}
+ if(t.hasAttribute('data-readall')){await sb.from('notifications').update({is_read:true}).eq('is_read',false);badges();return bellDraw()}
+ if(t.dataset.n){await sb.from('notifications').update({is_read:true}).eq('id',t.dataset.n);const M={approvals:'approvals',plan:'targets',visits:'visits',doctors:'conv',rewards:'rank',rewardTracker:'rank'},k=M[t.dataset.l];badges();if(k&&NAV().some(x=>x[0]===k))go(k);else bellDraw()}};
+document.addEventListener('click',e=>{if(!e.target.closest('#bp,#bell'))$('#bp').hidden=true});
+function realtime(){sb.channel('rlz').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`user_id=eq.${me.id}`},p=>{toast('🔔 '+p.new.title);badges();if(page==='approvals')go('approvals');if(!$('#bp').hidden)bellDraw()})
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_feed'},p=>{if(p.new.actor_id!==me.id)toast(p.new.message);badges()}).subscribe()}
+
+/* ---------- page actions ---------- */
+$('#main').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.id==='bV')visitModal();else if(t.id==='bC')convModal();else if(t.id==='bP')planModal();
+ else if(d.v)visitModal(d.v);else if(d.c)convModal(d.c);else if(d.fix)fixModal(d.fix);
+ else if(d.a)review('conversions',d.a,{status:'approved'}).catch(x=>toast(x.message,1));else if(d.r)retModal('conversions',d.r);
+ else if(d.pa)review('monthly_plans',d.pa,{status:'approved'}).catch(x=>toast(x.message,1));else if(d.pr)retModal('monthly_plans',d.pr);
+ else if(d.tab){apTab=d.tab;go('approvals')}};
+$('#main').onchange=e=>{const f=e.target.dataset.f;if(f){tm[f]=e.target.value;if(f==='zone')tm.region='';drawTeam()}};
+boot();
+</script></body></html>
