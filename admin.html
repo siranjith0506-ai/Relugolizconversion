@@ -150,7 +150,7 @@ async function refreshAll() {
     supabase.from('employees').select('*').order('name'),
     supabase.from('doctors').select('id,name,specialty,hq,mapped_sbo_id,employees(name)').order('name'),
     supabase.from('reward_dispatches').select('*,employees(name,hq)').order('created_at',{ascending:false}),
-    supabase.from('monthly_plans').select('*,employees!monthly_plans_employee_id_fkey(name,hq,region,zone)').order('created_at',{ascending:false}),
+    supabase.from('monthly_plans').select('*,employees!monthly_plans_employee_id_fkey(name,hq,region,zone)').order('submitted_at',{ascending:false,nullsFirst:false}).order('campaign_month',{ascending:false}),
     supabase.from('monthly_targets').select('id,employee_id,campaign_month,plan_id,target_brand,potential_qty,strategic_reason,doctors(name,hq),employees(name,hq,region)'),
     supabase.from('visits').select('id,target_id,employee_id,visit_date,conversion_status,brand_discussed,next_followup_date,doctors(name)'),
     supabase.from('territories').select('*').order('hq'),
