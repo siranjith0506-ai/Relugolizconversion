@@ -7,6 +7,7 @@
 <div class="shell"><nav>
 <button class="navbtn active" data-view="dashboard">▦ Dashboard</button>
 <button class="navbtn" data-view="approvals">✓ Conversion Approvals</button>
+<button class="navbtn" data-view="plans">📋 Monthly Plan Approvals<span id="planBadge" style="margin-left:6px;background:var(--red);color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:800;display:none"></span></button>
 <button class="navbtn admin-only" data-view="employees">♙ Employee &amp; Mapping</button>
 <button class="navbtn admin-only" data-view="doctors">⚕ Doctor Master</button>
 <button class="navbtn admin-only" data-view="targets">◎ Campaign Settings</button>
@@ -23,14 +24,19 @@
   <div class="kpi"><span class="label">Rewards Earned</span><strong id="kpiRewards">0</strong><small>Gift milestones</small></div>
   <div class="kpi"><span class="label">SBOs in scope</span><strong id="kpiSbos">0</strong><small id="kpiSbosSub">—</small></div>
 </div>
+<div class="cards" id="brandCards" style="grid-template-columns:repeat(5,minmax(140px,1fr))"></div>
 <div class="two"><div class="panel"><h3>Region performance</h3><div id="regionBars"></div></div>
 <div class="panel"><h3>Conversion status</h3><div id="statusBars"></div></div></div>
 <div class="panel"><h3>Recent submissions</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>SBO</th><th>Doctor</th><th>HQ</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
 </section>
 
+<section class="view" id="plans"><div class="heading"><div><h2>Monthly Plan Approvals</h2><p>Review each SBO's monthly target doctor plan before it becomes active.</p></div></div>
+<div class="panel"><div class="filter"><input id="planSearch" placeholder="Search SBO / HQ" oninput="renderPlanApprovals()"><select id="planFilter" onchange="renderPlanApprovals()"><option>All statuses</option><option>Pending</option><option>Draft</option><option>Approved</option><option>Rejected</option><option>Needs Correction</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Month</th><th>SBO</th><th>HQ / Region</th><th>Doctors</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody id="planTable"></tbody></table></div></div></section>
+
 <section class="view" id="approvals"><div class="heading"><div><h2>Conversion Approvals</h2><p>Review submissions and verify first prescriptions, scoped to your region/zone.</p></div></div>
 <div class="panel"><div class="filter"><input id="approvalSearch" placeholder="Search doctor / SBO" oninput="filterApprovals()"><select id="approvalFilter" onchange="filterApprovals()"><option>All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></div>
-<div class="tablewrap"><table><thead><tr><th>Submitted</th><th>SBO</th><th>Doctor</th><th>HQ / Region</th><th>Type</th><th>Rx Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="approvalTable"></tbody></table></div></div></section>
+<div class="tablewrap"><table><thead><tr><th>Submitted</th><th>SBO</th><th>Doctor</th><th>HQ / Region</th><th>Category</th><th>Target brand</th><th>Converted brand</th><th>Qty (R / E)</th><th>Rx Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="approvalTable"></tbody></table></div></div></section>
 
 <section class="view" id="employees"><div class="heading"><div><h2>Employee &amp; Territory Mapping</h2><p>Add employees, set their reporting manager, HQ/region/zone, and deactivate access — no email required.</p></div><button class="btn" onclick="openAddEmployee()">+ Add employee</button></div>
 <div class="panel"><div class="filter"><input id="empSearch" placeholder="Search employee / HQ / region" oninput="renderEmployees()"></div>
@@ -78,6 +84,16 @@
 <div class="formgrid"><label style="grid-column:1/-1">New temporary password<input id="resetPwValue" type="text" minlength="6"></label></div><p></p>
 <button class="btn" onclick="saveResetPassword()">Set new password</button> <button class="btn secondary" onclick="closeModal('resetPwModal')">Cancel</button></div></div>
 
+<div class="modal" id="planReviewModal"><div class="modalbox" style="max-width:720px"><h3>Review Monthly Plan</h3><p id="planReviewInfo"></p>
+<div class="tablewrap" style="margin-bottom:14px"><table><thead><tr><th>Doctor</th><th>Brand</th><th>Potential qty</th><th>HQ</th><th>Strategic reason</th></tr></thead><tbody id="planReviewDoctors"></tbody></table></div>
+<div class="formgrid"><label>Decision<select id="planDecision"><option>Approve</option><option>Reject</option><option>Send Back for Correction</option></select></label><label style="grid-column:span 2">Reason / note (required unless Approve)<input id="planDecisionNotes" placeholder="Explain what needs to change or why it's rejected"></label></div><p></p>
+<button class="btn" onclick="savePlanReview()">Submit decision</button> <button class="btn secondary" onclick="closeModal('planReviewModal')">Cancel</button></div></div>
+
+<div class="modal" id="drillModal"><div class="modalbox" style="max-width:900px"><h3 id="drillTitle">Detail</h3>
+<div class="filter" id="drillFilters"></div>
+<div class="tablewrap"><table><thead id="drillHead"></thead><tbody id="drillRows"></tbody></table></div>
+<p></p><button class="btn secondary" onclick="closeModal('drillModal')">Close</button></div></div>
+
 <div class="modal" id="doctorModal"><div class="modalbox"><h3>Add Doctor</h3><div class="formgrid"><label>Name<input id="newDocName"></label><label>Specialty<input id="newDocSpecialty" value="Gynaecologist"></label><label>HQ<input id="newDocHq"></label></div><p></p>
 <button class="btn" onclick="saveDoctor()">Save</button> <button class="btn secondary" onclick="closeModal('doctorModal')">Close</button></div></div>
 
@@ -86,7 +102,8 @@
 <script src="shared.js"></script>
 <script>
 let ME = null;
-let STATE = { conversions: [], employees: [], doctors: [], rewards: [], settings: {} };
+let STATE = { conversions: [], employees: [], doctors: [], rewards: [], settings: {}, plans: [], targets: [], visits: [] };
+let drillFilterData = [];
 
 (async function init() {
   ME = await requireRole(['RBM','ZBM','ADMIN']);
@@ -108,14 +125,18 @@ async function loadSettings() {
 }
 
 async function refreshAll() {
-  const [{ data: conv }, { data: emps }, { data: docs }, { data: rewards }] = await Promise.all([
-    supabase.from('conversions').select('id,doctor_id,employee_id,source,rx_date,status,review_notes,created_at,doctors(name,hq),employees!conversions_employee_id_fkey(name,hq,region)').order('created_at',{ascending:false}),
+  const [{ data: conv }, { data: emps }, { data: docs }, { data: rewards }, { data: plans }, { data: targets }, { data: visits }] = await Promise.all([
+    supabase.from('conversions').select('id,doctor_id,employee_id,source,doctor_category,target_brand,potential_qty,converted_brand,qty_relugoliz,qty_elgoliz,rx_date,status,review_notes,created_at,doctors(name,hq),employees!conversions_employee_id_fkey(name,hq,region)').order('created_at',{ascending:false}),
     supabase.from('employees').select('*').order('name'),
     supabase.from('doctors').select('id,name,specialty,hq,mapped_sbo_id,employees(name)').order('name'),
     supabase.from('reward_dispatches').select('*,employees(name,hq)').order('created_at',{ascending:false}),
+    supabase.from('monthly_plans').select('*,employees(name,hq,region,zone)').order('created_at',{ascending:false}),
+    supabase.from('monthly_targets').select('id,employee_id,campaign_month,plan_id,target_brand,potential_qty,strategic_reason,doctors(name,hq),employees(name,hq,region)'),
+    supabase.from('visits').select('id,target_id,employee_id,visit_date,conversion_status,brand_discussed,next_followup_date,doctors(name)'),
   ]);
   STATE.conversions = conv || []; STATE.employees = emps || []; STATE.doctors = docs || []; STATE.rewards = rewards || [];
-  renderDashboard(); renderApprovals(); renderEmployees(); renderDoctorMaster(); renderRewards(); renderAdminLeaderboard();
+  STATE.plans = plans || []; STATE.targets = targets || []; STATE.visits = visits || [];
+  renderDashboard(); renderApprovals(); renderEmployees(); renderDoctorMaster(); renderRewards(); renderAdminLeaderboard(); renderPlanApprovals();
 }
 
 function badge(s){ return `<span class="badge ${s.toLowerCase()}">${s}</span>`; }
@@ -148,9 +169,114 @@ function renderDashboard() {
     `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${n}</span><b>${v}</b></div><div style="height:9px;border-radius:99px;background:#eef0f2;overflow:hidden"><span style="display:block;height:100%;width:${v/maxS*100}%;background:${c}"></span></div></div>`
   ).join('');
 
+  renderBrandCards();
+
   document.getElementById('recentRows').innerHTML = STATE.conversions.slice(0,8).map(c =>
     `<tr><td>${fmtDate(c.created_at?.slice(0,10))}</td><td>${esc(c.employees?.name)}</td><td>${esc(c.doctors?.name)}</td><td>${esc(c.doctors?.hq)}</td><td>${badge(c.status)}</td></tr>`
   ).join('') || '<tr><td colspan="5" class="empty">No submissions in scope yet.</td></tr>';
+}
+
+// ---------------------------------------------------------------------
+// Brand-wise, Target/Non-Target KPI cards: hover tooltip (per-HQ/brand
+// breakdown, computed live) + click drill-down (filtered record table).
+// Every number here comes from STATE (already fetched, role-scoped by RLS)
+// — nothing is hardcoded.
+// ---------------------------------------------------------------------
+function renderBrandCards() {
+  const approved = STATE.conversions.filter(c => c.status === 'Approved');
+  const pending = STATE.conversions.filter(c => c.status === 'Pending');
+  const totalTargets = STATE.targets.length;
+  const convertedDoctorIds = new Set(approved.map(c => c.doctor_id));
+  const relugolizConv = approved.filter(c => c.converted_brand === 'Relugoliz' || c.converted_brand === 'Both');
+  const elgolizConv = approved.filter(c => c.converted_brand === 'Elgoliz' || c.converted_brand === 'Both');
+  const nonTarget = STATE.conversions.filter(c => c.doctor_category === 'Non-Target');
+  const totalQty = approved.reduce((s,c) => s + (c.qty_relugoliz||0) + (c.qty_elgoliz||0), 0);
+  const visitedTargetIds = new Set(STATE.visits.map(v => v.target_id));
+  const pendingVisitTargets = STATE.targets.filter(t => !visitedTargetIds.has(t.id));
+  const achievement = totalTargets ? Math.round(convertedDoctorIds.size / totalTargets * 100) : 0;
+
+  const byHq = (list, keyFn) => { const m={}; list.forEach(x=>{ const k=keyFn(x)||'—'; m[k]=(m[k]||0)+1; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>`${esc(k)}: ${v}`).join('\n') || 'No records yet'; };
+
+  const cards = [
+    { label:'Total Target Doctors', value: totalTargets, tip: byHq(STATE.targets, t=>t.doctors?.hq), drill:()=>openDrill('Target Doctors', ['Doctor','Brand','Potential Qty','HQ','SBO'], STATE.targets.map(t=>[t.doctors?.name,t.target_brand,t.potential_qty,t.doctors?.hq,t.employees?.name])) },
+    { label:'Total Converted Doctors', value: convertedDoctorIds.size, tip: byHq(approved, c=>c.doctors?.hq), drill:()=>openDrill('Converted Doctors', ['Doctor','Category','Converted Brand','Qty R/E','HQ','SBO'], approved.map(c=>[c.doctors?.name,c.doctor_category,c.converted_brand,(c.qty_relugoliz||0)+'/'+(c.qty_elgoliz||0),c.doctors?.hq,c.employees?.name])) },
+    { label:'Pending Conversions', value: pending.length, tip: byHq(pending, c=>c.doctors?.hq), drill:()=>openDrill('Pending Conversions', ['Doctor','Category','Target Brand','HQ','SBO','Submitted'], pending.map(c=>[c.doctors?.name,c.doctor_category,c.target_brand,c.doctors?.hq,c.employees?.name,fmtDate(c.created_at?.slice(0,10))])) },
+    { label:'Conversion Achievement %', value: achievement+'%', tip: convertedDoctorIds.size+' of '+totalTargets+' target doctors converted', drill:null },
+    { label:'Relugoliz Conversions', value: relugolizConv.length, tip: byHq(relugolizConv, c=>c.doctors?.hq), drill:()=>openDrill('Relugoliz Conversions', ['Doctor','Category','Qty','HQ','SBO'], relugolizConv.map(c=>[c.doctors?.name,c.doctor_category,c.qty_relugoliz,c.doctors?.hq,c.employees?.name])) },
+    { label:'Elgoliz Conversions', value: elgolizConv.length, tip: byHq(elgolizConv, c=>c.doctors?.hq), drill:()=>openDrill('Elgoliz Conversions', ['Doctor','Category','Qty','HQ','SBO'], elgolizConv.map(c=>[c.doctors?.name,c.doctor_category,c.qty_elgoliz,c.doctors?.hq,c.employees?.name])) },
+    { label:'Total Converted Qty', value: totalQty, tip: 'Relugoliz + Elgoliz units across all approved conversions', drill:()=>openDrill('Converted Quantity', ['Doctor','Brand','Qty R','Qty E','HQ','SBO'], approved.map(c=>[c.doctors?.name,c.converted_brand,c.qty_relugoliz,c.qty_elgoliz,c.doctors?.hq,c.employees?.name])) },
+    { label:'Pending Doctor Visits', value: pendingVisitTargets.length, tip: byHq(pendingVisitTargets, t=>t.doctors?.hq), drill:()=>openDrill('Target Doctors With No Visit Yet', ['Doctor','Brand','HQ','SBO','Month'], pendingVisitTargets.map(t=>[t.doctors?.name,t.target_brand,t.doctors?.hq,t.employees?.name,fmtDate(t.campaign_month)])) },
+    { label:'Non-Target Conversions', value: nonTarget.length, tip: byHq(nonTarget, c=>c.doctors?.hq), drill:()=>openDrill('Non-Target Conversions', ['Doctor','Converted Brand','Qty R/E','HQ','SBO','Status'], nonTarget.map(c=>[c.doctors?.name,c.converted_brand,(c.qty_relugoliz||0)+'/'+(c.qty_elgoliz||0),c.doctors?.hq,c.employees?.name,c.status])) },
+  ];
+  document.getElementById('brandCards').innerHTML = cards.map((c,i) =>
+    `<div class="kpi" title="${esc(c.tip)}" style="${c.drill?'cursor:pointer':''}" ${c.drill?`onclick="window.__brandDrill${i}()"`:''}><span class="label">${esc(c.label)}</span><strong>${c.value}</strong><small>${c.drill?'Click for detail':'Hover for breakdown'}</small></div>`
+  ).join('');
+  cards.forEach((c,i) => { if (c.drill) window['__brandDrill'+i] = c.drill; });
+}
+
+function openDrill(title, columns, rows) {
+  document.getElementById('drillTitle').textContent = title;
+  document.getElementById('drillHead').innerHTML = '<tr>' + columns.map(c=>`<th>${esc(c)}</th>`).join('') + '</tr>';
+  drillFilterData = rows;
+  document.getElementById('drillFilters').innerHTML = '<input placeholder="Filter rows..." oninput="renderDrillRows(this.value)">';
+  renderDrillRows('');
+  openModal('drillModal');
+}
+function renderDrillRows(q) {
+  q = (q||'').toLowerCase();
+  const rows = drillFilterData.filter(r => r.join(' ').toLowerCase().includes(q));
+  document.getElementById('drillRows').innerHTML = rows.map(r => '<tr>' + r.map(v=>`<td>${esc(v ?? '—')}</td>`).join('') + '</tr>').join('') || `<tr><td colspan="10" class="empty">No records.</td></tr>`;
+}
+
+// ---------------------------------------------------------------------
+// Monthly plan approval queue (the mandatory RBM/ZBM/Admin workflow).
+// ---------------------------------------------------------------------
+const PLAN_BADGE = { Draft:'pending', Pending:'pending', Approved:'approved', Rejected:'rejected', 'Needs Correction':'rejected' };
+function renderPlanApprovals() {
+  const q = (document.getElementById('planSearch')?.value||'').toLowerCase();
+  const status = document.getElementById('planFilter')?.value || 'All statuses';
+  const pendingCount = STATE.plans.filter(p=>p.status==='Pending').length;
+  const badgeEl = document.getElementById('planBadge');
+  if (badgeEl) { badgeEl.style.display = pendingCount ? 'inline-block' : 'none'; badgeEl.textContent = pendingCount; }
+  const rows = STATE.plans.filter(p => {
+    const text = ((p.employees?.name||'')+' '+(p.employees?.hq||'')).toLowerCase();
+    return text.includes(q) && (status==='All statuses' || p.status===status);
+  });
+  document.getElementById('planTable').innerHTML = rows.map(p => {
+    const docCount = STATE.targets.filter(t=>t.plan_id===p.id).length;
+    return `<tr><td>${fmtDate(p.campaign_month)}</td><td><b>${esc(p.employees?.name)}</b></td><td>${esc(p.employees?.hq)} / ${esc(p.employees?.region)}</td>
+      <td>${docCount}</td><td>${p.submitted_at?fmtDate(p.submitted_at.slice(0,10)):'—'}</td><td>${badge2(p.status)}</td>
+      <td>${p.status==='Pending' ? `<button class="btn" onclick="reviewPlan('${p.id}')">Review</button>` : (p.decision_notes?esc(p.decision_notes):'—')}</td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="empty">No plans match.</td></tr>';
+}
+function badge2(s){ return `<span class="badge ${(PLAN_BADGE[s]||'pending')}">${esc(s)}</span>`; }
+
+let currentPlanReviewId = null;
+function reviewPlan(id) {
+  currentPlanReviewId = id;
+  const p = STATE.plans.find(x=>x.id===id);
+  if (!p) return;
+  document.getElementById('planReviewInfo').textContent = `${p.employees?.name} (${p.employees?.hq}) · ${fmtDate(p.campaign_month)}`;
+  const docs = STATE.targets.filter(t=>t.plan_id===id);
+  document.getElementById('planReviewDoctors').innerHTML = docs.map(t =>
+    `<tr><td><b>${esc(t.doctors?.name)}</b></td><td>${esc(t.target_brand||'—')}</td><td>${t.potential_qty ?? '—'}</td><td>${esc(t.doctors?.hq)}</td><td>${esc(t.strategic_reason||'—')}</td></tr>`
+  ).join('') || '<tr><td colspan="5" class="empty">No doctors enrolled in this plan.</td></tr>';
+  document.getElementById('planDecision').value = 'Approve';
+  document.getElementById('planDecisionNotes').value = '';
+  openModal('planReviewModal');
+}
+async function savePlanReview() {
+  const decision = document.getElementById('planDecision').value;
+  const notes = document.getElementById('planDecisionNotes').value.trim();
+  if (decision !== 'Approve' && !notes) { toast('Please enter a reason for Reject / Send Back.'); return; }
+  const statusMap = { 'Approve':'Approved', 'Reject':'Rejected', 'Send Back for Correction':'Needs Correction' };
+  const { error } = await supabase.from('monthly_plans').update({
+    status: statusMap[decision], reviewed_by: ME.id, reviewed_at: new Date().toISOString(), decision_notes: notes || null,
+  }).eq('id', currentPlanReviewId);
+  closeModal('planReviewModal');
+  if (error) { toast('Could not save: ' + error.message); return; }
+  toast('Plan decision recorded.');
+  await refreshAll();
 }
 
 function renderApprovals() { filterApprovals(); }
@@ -163,10 +289,13 @@ function filterApprovals() {
   });
   document.getElementById('approvalTable').innerHTML = rows.map(c => `<tr>
     <td>${fmtDate(c.created_at?.slice(0,10))}</td><td>${esc(c.employees?.name)}</td><td>${esc(c.doctors?.name)}</td>
-    <td>${esc(c.doctors?.hq)} / ${esc(c.employees?.region)}</td><td>${esc(c.source)}</td><td>${fmtDate(c.rx_date)}</td>
+    <td>${esc(c.doctors?.hq)} / ${esc(c.employees?.region)}</td>
+    <td>${esc(c.doctor_category||'Target')}</td><td>${esc(c.target_brand||'—')}</td><td>${esc(c.converted_brand||'—')}</td>
+    <td>${c.qty_relugoliz||0} / ${c.qty_elgoliz||0}</td>
+    <td>${fmtDate(c.rx_date)}</td>
     <td>${badge(c.status)}</td>
     <td>${c.status==='Pending' ? `<button class="btn" onclick="review('${c.id}')">Review</button>` : (c.review_notes?esc(c.review_notes):'—')}</td>
-  </tr>`).join('') || '<tr><td colspan="8" class="empty">Nothing matches.</td></tr>';
+  </tr>`).join('') || '<tr><td colspan="11" class="empty">Nothing matches.</td></tr>';
 }
 
 let currentReviewId = null;
@@ -358,6 +487,7 @@ function subscribeRealtime() {
   supabase.channel('admin-live')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'conversions' }, refreshAll)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'reward_dispatches' }, refreshAll)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'monthly_plans' }, refreshAll)
     .subscribe();
 }
 </script>
