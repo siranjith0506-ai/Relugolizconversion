@@ -144,17 +144,20 @@ async function loadSettings() {
 }
 
 async function refreshAll() {
-  const [{ data: conv }, { data: emps }, { data: docs }, { data: rewards }, { data: plans }, { data: targets }, { data: visits }, { data: territories }, { data: mismatches }] = await Promise.all([
+  const labels = ['conversions','employees','doctors','reward_dispatches','monthly_plans','monthly_targets','visits','territories','v_territory_mismatches'];
+  const results = await Promise.all([
     supabase.from('conversions').select('id,doctor_id,employee_id,source,doctor_category,target_brand,potential_qty,converted_brand,qty_relugoliz,qty_elgoliz,rx_date,status,review_notes,created_at,doctors(name,hq),employees!conversions_employee_id_fkey(name,hq,region)').order('created_at',{ascending:false}),
     supabase.from('employees').select('*').order('name'),
     supabase.from('doctors').select('id,name,specialty,hq,mapped_sbo_id,employees(name)').order('name'),
     supabase.from('reward_dispatches').select('*,employees(name,hq)').order('created_at',{ascending:false}),
-    supabase.from('monthly_plans').select('*,employees(name,hq,region,zone)').order('created_at',{ascending:false}),
+    supabase.from('monthly_plans').select('*,employees!monthly_plans_employee_id_fkey(name,hq,region,zone)').order('created_at',{ascending:false}),
     supabase.from('monthly_targets').select('id,employee_id,campaign_month,plan_id,target_brand,potential_qty,strategic_reason,doctors(name,hq),employees(name,hq,region)'),
     supabase.from('visits').select('id,target_id,employee_id,visit_date,conversion_status,brand_discussed,next_followup_date,doctors(name)'),
     supabase.from('territories').select('*').order('hq'),
     supabase.from('v_territory_mismatches').select('*'),
   ]);
+  results.forEach((r, i) => { if (r.error) console.error(`[refreshAll] ${labels[i]} query failed:`, r.error); });
+  const [{ data: conv }, { data: emps }, { data: docs }, { data: rewards }, { data: plans }, { data: targets }, { data: visits }, { data: territories }, { data: mismatches }] = results;
   STATE.conversions = conv || []; STATE.employees = emps || []; STATE.doctors = docs || []; STATE.rewards = rewards || [];
   STATE.plans = plans || []; STATE.targets = targets || []; STATE.visits = visits || [];
   STATE.territories = territories || []; STATE.mismatches = mismatches || [];
