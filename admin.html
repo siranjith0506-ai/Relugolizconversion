@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relugoliz | Admin Portal</title><style>
+:root{--red:#c92732;--dark:#25272b;--green:#198754;--bg:#f4f6f8;--muted:#667085}*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:#20242a}.top{background:linear-gradient(115deg,#22252a,#41444a);color:white;padding:20px 26px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:14px;align-items:center}.brand h1{font-size:20px;margin:0}.brand small{color:#ddd}.user{font-size:13px;background:#ffffff18;border:1px solid #ffffff25;padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:10px}.user button{background:#fff;color:#333;border:0;border-radius:7px;padding:6px 10px;cursor:pointer;font-size:12px}.shell{display:flex;min-height:calc(100vh - 80px)}nav{width:225px;background:#fff;padding:18px 12px;border-right:1px solid #e5e7eb}.navbtn{display:block;width:100%;text-align:left;border:0;background:white;padding:12px 14px;margin:3px 0;border-radius:9px;color:#444;font-size:14px;cursor:pointer}.navbtn.active,.navbtn:hover{background:#fff0f1;color:var(--red);font-weight:700}.main{padding:24px;flex:1;min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.heading h2{margin:0;font-size:23px}.heading p{color:var(--muted);margin:5px 0}.btn{background:var(--red);color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:600}.btn.secondary{background:#fff;color:#333;border:1px solid #ddd}.cards{display:grid;grid-template-columns:repeat(5,minmax(140px,1fr));gap:14px;margin-bottom:20px}.kpi{background:white;border-radius:14px;padding:16px;border:1px solid #e8eaed;box-shadow:0 2px 8px #18223006}.kpi .label{font-size:12px;color:var(--muted)}.kpi strong{display:block;font-size:26px;margin:9px 0 5px}.kpi small{font-size:12px;color:var(--green)}.panel{background:white;border:1px solid #e8eaed;border-radius:14px;padding:18px;margin-bottom:18px}.panel h3{margin:0 0 14px;font-size:17px}.two{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #edf0f2;white-space:nowrap}th{background:#f8f9fb;color:#667085;font-size:12px}.badge{padding:5px 8px;border-radius:99px;font-size:11px;font-weight:700}.pending{background:#fff2d8;color:#946200}.approved{background:#e2f5e9;color:#187344}.rejected{background:#ffe3e4;color:#b4232b}.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.filter input,.filter select,.formgrid input,.formgrid select{border:1px solid #d8dde3;border-radius:8px;padding:9px;background:#fff}.view{display:none}.view.active{display:block}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.formgrid label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#667085}.empty{color:#667085;text-align:center;padding:25px}.modal{display:none;position:fixed;inset:0;background:#0006;align-items:center;justify-content:center;padding:20px;z-index:9}.modal.open{display:flex}.modalbox{background:white;border-radius:14px;padding:22px;max-width:600px;width:100%;box-shadow:0 20px 60px #0003}.modalbox h3{margin-top:0}.foot{color:#888;font-size:11px;margin:10px 0}.toast{position:fixed;bottom:22px;right:22px;background:#25272b;color:#fff;padding:12px 17px;border-radius:9px;display:none;z-index:9}.toast.show{display:block}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}nav{width:180px}}@media(max-width:700px){.shell{display:block}nav{width:100%;display:flex;overflow:auto;padding:8px}.navbtn{white-space:nowrap;width:auto}.main{padding:14px}.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.top{padding:14px}}
+</style></head><body>
+<header class="top"><div class="brand"><div><h1>Doctor Conversion &amp; Reward Portal</h1><small id="roleLabel">Administrator workspace</small></div></div>
+<div class="user"><span id="userName">—</span><button onclick="signOut()">Sign out</button></div></header>
+<div class="shell"><nav>
+<button class="navbtn active" data-view="dashboard">▦ Dashboard</button>
+<button class="navbtn" data-view="approvals">✓ Conversion Approvals</button>
+<button class="navbtn admin-only" data-view="employees">♙ Employee &amp; Mapping</button>
+<button class="navbtn admin-only" data-view="doctors">⚕ Doctor Master</button>
+<button class="navbtn admin-only" data-view="targets">◎ Campaign Settings</button>
+<button class="navbtn" data-view="leaderboard">♜ Leaderboards</button>
+<button class="navbtn" data-view="rewards">🎁 Reward Tracker</button>
+<button class="navbtn" data-view="reports">▤ Reports &amp; Export</button>
+</nav><main class="main">
+
+<section class="view active" id="dashboard"><div class="heading"><div><h2>Dashboard</h2><p>Live campaign overview, scoped to what your role can see.</p></div></div>
+<div class="cards">
+  <div class="kpi"><span class="label">Monthly Target</span><strong id="kpiTarget">—</strong><small id="kpiTargetSub">—</small></div>
+  <div class="kpi"><span class="label">Verified Conversions</span><strong id="kpiApproved">0</strong><small id="kpiApprovedSub">—</small></div>
+  <div class="kpi"><span class="label">Pending Approvals</span><strong id="kpiPending">0</strong><small>Requires review</small></div>
+  <div class="kpi"><span class="label">Rewards Earned</span><strong id="kpiRewards">0</strong><small>Gift milestones</small></div>
+  <div class="kpi"><span class="label">SBOs in scope</span><strong id="kpiSbos">0</strong><small id="kpiSbosSub">—</small></div>
+</div>
+<div class="two"><div class="panel"><h3>Region performance</h3><div id="regionBars"></div></div>
+<div class="panel"><h3>Conversion status</h3><div id="statusBars"></div></div></div>
+<div class="panel"><h3>Recent submissions</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>SBO</th><th>Doctor</th><th>HQ</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+</section>
+
+<section class="view" id="approvals"><div class="heading"><div><h2>Conversion Approvals</h2><p>Review submissions and verify first prescriptions, scoped to your region/zone.</p></div></div>
+<div class="panel"><div class="filter"><input id="approvalSearch" placeholder="Search doctor / SBO" oninput="filterApprovals()"><select id="approvalFilter" onchange="filterApprovals()"><option>All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Submitted</th><th>SBO</th><th>Doctor</th><th>HQ / Region</th><th>Type</th><th>Rx Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="approvalTable"></tbody></table></div></div></section>
+
+<section class="view" id="employees"><div class="heading"><div><h2>Employee &amp; Territory Mapping</h2><p>Add employees, set their reporting manager, HQ/region/zone, and deactivate access — no email required.</p></div><button class="btn" onclick="openAddEmployee()">+ Add employee</button></div>
+<div class="panel"><div class="filter"><input id="empSearch" placeholder="Search employee / HQ / region" oninput="renderEmployees()"></div>
+<div class="tablewrap"><table><thead><tr><th>Employee</th><th>Login ID</th><th>Role</th><th>HQ</th><th>Region</th><th>Zone</th><th>Reports to</th><th>Status</th><th>Actions</th></tr></thead><tbody id="employeeRows"></tbody></table></div></div></section>
+
+<section class="view" id="doctors"><div class="heading"><div><h2>Doctor Master</h2><p>Maintain doctor and HQ mapping; prevent duplicate enrollments.</p></div><button class="btn" onclick="openModal('doctorModal')">+ Add Doctor</button></div>
+<div class="panel"><div class="filter"><input id="docSearch" placeholder="Search doctor / HQ" oninput="renderDoctorMaster()"></div>
+<div class="tablewrap"><table><thead><tr><th>Doctor</th><th>Specialty</th><th>HQ</th><th>Mapped SBO</th></tr></thead><tbody id="doctorMasterRows"></tbody></table></div></div></section>
+
+<section class="view" id="targets"><div class="heading"><div><h2>Campaign Settings</h2><p>Set the monthly enrollment and conversion targets used across the portal.</p></div></div>
+<div class="panel"><div class="formgrid"><label>Monthly target per SBO (doctors)<input type="number" id="targetInput" min="1"></label><label>Conversions required per gift<input type="number" id="slabInput" min="1"></label></div><p></p><button class="btn" onclick="saveSettings()">Save settings</button></div></section>
+
+<section class="view" id="leaderboard"><div class="heading"><div><h2>All-India Leaderboards</h2><p>Approved conversions only.</p></div></div>
+<div class="panel"><div class="filter"><select id="lbTabSelect" onchange="renderAdminLeaderboard()"><option value="region">Region</option><option value="hq">HQ</option><option value="sbo">SBO</option><option value="manager">RBM / ZBM</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Rank</th><th>Name</th><th>Approved</th></tr></thead><tbody id="lbRows"></tbody></table></div></div></section>
+
+<section class="view" id="rewards"><div class="heading"><div><h2>Reward Tracker</h2><p>Track earned reward milestones and fulfillment.</p></div></div>
+<div class="cards"><div class="kpi"><span class="label">Earned</span><strong id="rwEarned">0</strong></div><div class="kpi"><span class="label">Pending Dispatch</span><strong id="rwPending">0</strong></div><div class="kpi"><span class="label">Dispatched</span><strong id="rwDispatched">0</strong></div></div>
+<div class="panel"><div class="tablewrap"><table><thead><tr><th>SBO</th><th>Gift #</th><th>Earned on</th><th>Status</th><th>Action</th></tr></thead><tbody id="rewardRows"></tbody></table></div></div></section>
+
+<section class="view" id="reports"><div class="heading"><div><h2>Reports &amp; Export</h2><p>Download the conversion register in scope.</p></div></div>
+<div class="panel"><button class="btn" onclick="exportCSV()">Export CSV</button></div></section>
+
+</main></div>
+
+<div class="modal" id="reviewModal"><div class="modalbox"><h3>Review Conversion</h3><p id="reviewInfo"></p>
+<div class="formgrid"><label>Decision<select id="decision"><option>Approve</option><option>Reject</option></select></label><label style="grid-column:span 2">Review notes<input id="reviewNotes" placeholder="Enter verification note / reason"></label></div><p></p>
+<button class="btn" onclick="saveReview()">Submit decision</button> <button class="btn secondary" onclick="closeModal('reviewModal')">Cancel</button></div></div>
+
+<div class="modal" id="employeeModal"><div class="modalbox"><h3 id="employeeModalTitle">Add employee</h3><p id="employeeModalHint">Give them a Login ID and a temporary password to sign in with — no email needed.</p>
+<div class="formgrid">
+  <label>Name<input id="newEmpName"></label>
+  <label id="loginIdField">Login ID<input id="newEmpLoginId" placeholder="e.g. SBO103" autocomplete="off"></label>
+  <label id="passwordField">Temporary password<input id="newEmpPassword" type="text" placeholder="Tell them this once"></label>
+  <label>Role<select id="newEmpRole" onchange="populateReportsToOptions()"><option>SBO</option><option>RBM</option><option>ZBM</option><option>ADMIN</option></select></label>
+  <label>HQ<input id="newEmpHq"></label>
+  <label>Region<input id="newEmpRegion"></label>
+  <label>Zone<input id="newEmpZone"></label>
+  <label class="full" style="grid-column:1/-1">Reports to<select id="newEmpReportsTo"><option value="">— None (top of hierarchy) —</option></select></label>
+  <label id="activeField" style="display:none">Status<select id="newEmpActive"><option value="true">Active</option><option value="false">Inactive</option></select></label>
+</div><p></p>
+<button class="btn" onclick="saveEmployee()">Save</button> <button class="btn secondary" onclick="closeModal('employeeModal')">Close</button></div></div>
+
+<div class="modal" id="resetPwModal"><div class="modalbox"><h3>Reset password</h3><p id="resetPwInfo"></p>
+<div class="formgrid"><label style="grid-column:1/-1">New temporary password<input id="resetPwValue" type="text" minlength="6"></label></div><p></p>
+<button class="btn" onclick="saveResetPassword()">Set new password</button> <button class="btn secondary" onclick="closeModal('resetPwModal')">Cancel</button></div></div>
+
+<div class="modal" id="doctorModal"><div class="modalbox"><h3>Add Doctor</h3><div class="formgrid"><label>Name<input id="newDocName"></label><label>Specialty<input id="newDocSpecialty" value="Gynaecologist"></label><label>HQ<input id="newDocHq"></label></div><p></p>
+<button class="btn" onclick="saveDoctor()">Save</button> <button class="btn secondary" onclick="closeModal('doctorModal')">Close</button></div></div>
+
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="shared.js"></script>
+<script>
+let ME = null;
+let STATE = { conversions: [], employees: [], doctors: [], rewards: [], settings: {} };
+
+(async function init() {
+  ME = await requireRole(['RBM','ZBM','ADMIN']);
+  if (!ME) return;
+  document.getElementById('userName').textContent = ME.name + ' · ' + ME.role;
+  document.getElementById('roleLabel').textContent = ME.role + ' workspace' + (ME.region ? ' · ' + ME.region : '') + (ME.zone ? ' · ' + ME.zone : '');
+  if (ME.role !== 'ADMIN') document.querySelectorAll('.admin-only').forEach(b => b.style.display = 'none');
+  document.querySelectorAll('.navbtn[data-view]').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+  await loadSettings();
+  await refreshAll();
+  subscribeRealtime();
+})();
+
+async function loadSettings() {
+  const { data } = await supabase.from('campaign_settings').select('*').eq('id',1).maybeSingle();
+  STATE.settings = data || { monthly_target_per_sbo: 5, conversions_per_gift: 5 };
+  document.getElementById('targetInput').value = STATE.settings.monthly_target_per_sbo;
+  document.getElementById('slabInput').value = STATE.settings.conversions_per_gift;
+}
+
+async function refreshAll() {
+  const [{ data: conv }, { data: emps }, { data: docs }, { data: rewards }] = await Promise.all([
+    supabase.from('conversions').select('id,doctor_id,employee_id,source,rx_date,status,review_notes,created_at,doctors(name,hq),employees!conversions_employee_id_fkey(name,hq,region)').order('created_at',{ascending:false}),
+    supabase.from('employees').select('*').order('name'),
+    supabase.from('doctors').select('id,name,specialty,hq,mapped_sbo_id,employees(name)').order('name'),
+    supabase.from('reward_dispatches').select('*,employees(name,hq)').order('created_at',{ascending:false}),
+  ]);
+  STATE.conversions = conv || []; STATE.employees = emps || []; STATE.doctors = docs || []; STATE.rewards = rewards || [];
+  renderDashboard(); renderApprovals(); renderEmployees(); renderDoctorMaster(); renderRewards(); renderAdminLeaderboard();
+}
+
+function badge(s){ return `<span class="badge ${s.toLowerCase()}">${s}</span>`; }
+
+function renderDashboard() {
+  const approved = STATE.conversions.filter(c=>c.status==='Approved');
+  const pending = STATE.conversions.filter(c=>c.status==='Pending');
+  const sbos = STATE.employees.filter(e=>e.role==='SBO');
+  document.getElementById('kpiTarget').textContent = sbos.length * STATE.settings.monthly_target_per_sbo;
+  document.getElementById('kpiTargetSub').textContent = sbos.length + ' SBO × ' + STATE.settings.monthly_target_per_sbo;
+  document.getElementById('kpiApproved').textContent = approved.length;
+  document.getElementById('kpiApprovedSub').textContent = STATE.conversions.length ? Math.round(approved.length/STATE.conversions.length*100)+'% of submissions' : '—';
+  document.getElementById('kpiPending').textContent = pending.length;
+  document.getElementById('kpiRewards').textContent = STATE.rewards.length;
+  document.getElementById('kpiSbos').textContent = sbos.length;
+  document.getElementById('kpiSbosSub').textContent = [...new Set(sbos.map(s=>s.region))].filter(Boolean).length + ' regions';
+
+  const byRegion = {};
+  sbos.forEach(e => { const r = e.region||'Unassigned'; byRegion[r] = byRegion[r] || {approved:0,total:0}; });
+  approved.forEach(c => { const r = c.employees?.region || 'Unassigned'; if(!byRegion[r]) byRegion[r]={approved:0,total:0}; byRegion[r].approved++; });
+  const regions = Object.entries(byRegion).sort((a,b)=>b[1].approved-a[1].approved);
+  const maxR = Math.max(1, ...regions.map(r=>r[1].approved));
+  document.getElementById('regionBars').innerHTML = regions.map(([n,v]) =>
+    `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${esc(n)}</span><b>${v.approved}</b></div><div style="height:9px;border-radius:99px;background:#eef0f2;overflow:hidden"><span style="display:block;height:100%;width:${v.approved/maxR*100}%;background:var(--red)"></span></div></div>`
+  ).join('') || '<div class="empty">No data yet.</div>';
+
+  const statuses = [['Approved', approved.length, '#198754'],['Pending', pending.length, '#e6a23c'],['Rejected', STATE.conversions.filter(c=>c.status==='Rejected').length, '#667085']];
+  const maxS = Math.max(1, ...statuses.map(s=>s[1]));
+  document.getElementById('statusBars').innerHTML = statuses.map(([n,v,c]) =>
+    `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${n}</span><b>${v}</b></div><div style="height:9px;border-radius:99px;background:#eef0f2;overflow:hidden"><span style="display:block;height:100%;width:${v/maxS*100}%;background:${c}"></span></div></div>`
+  ).join('');
+
+  document.getElementById('recentRows').innerHTML = STATE.conversions.slice(0,8).map(c =>
+    `<tr><td>${fmtDate(c.created_at?.slice(0,10))}</td><td>${esc(c.employees?.name)}</td><td>${esc(c.doctors?.name)}</td><td>${esc(c.doctors?.hq)}</td><td>${badge(c.status)}</td></tr>`
+  ).join('') || '<tr><td colspan="5" class="empty">No submissions in scope yet.</td></tr>';
+}
+
+function renderApprovals() { filterApprovals(); }
+function filterApprovals() {
+  const q = (document.getElementById('approvalSearch').value||'').toLowerCase();
+  const status = document.getElementById('approvalFilter').value;
+  const rows = STATE.conversions.filter(c => {
+    const text = (c.doctors?.name+' '+c.employees?.name).toLowerCase();
+    return text.includes(q) && (status==='All statuses' || c.status===status);
+  });
+  document.getElementById('approvalTable').innerHTML = rows.map(c => `<tr>
+    <td>${fmtDate(c.created_at?.slice(0,10))}</td><td>${esc(c.employees?.name)}</td><td>${esc(c.doctors?.name)}</td>
+    <td>${esc(c.doctors?.hq)} / ${esc(c.employees?.region)}</td><td>${esc(c.source)}</td><td>${fmtDate(c.rx_date)}</td>
+    <td>${badge(c.status)}</td>
+    <td>${c.status==='Pending' ? `<button class="btn" onclick="review('${c.id}')">Review</button>` : (c.review_notes?esc(c.review_notes):'—')}</td>
+  </tr>`).join('') || '<tr><td colspan="8" class="empty">Nothing matches.</td></tr>';
+}
+
+let currentReviewId = null;
+function review(id) {
+  currentReviewId = id;
+  const c = STATE.conversions.find(x=>x.id===id);
+  document.getElementById('reviewInfo').textContent = `${c.doctors?.name} · submitted by ${c.employees?.name} (${c.employees?.hq})`;
+  openModal('reviewModal');
+}
+async function saveReview() {
+  const decision = document.getElementById('decision').value;
+  const notes = document.getElementById('reviewNotes').value.trim();
+  if (decision !== 'Approve' && !notes) { toast('Please enter a note for a rejection.'); return; }
+  const { error } = await supabase.from('conversions').update({
+    status: decision === 'Approve' ? 'Approved' : 'Rejected',
+    reviewed_by: ME.id, reviewed_at: new Date().toISOString(), review_notes: notes || null,
+  }).eq('id', currentReviewId);
+  closeModal('reviewModal');
+  if (error) { toast('Could not save: ' + error.message); return; }
+  toast('Decision recorded.');
+  await refreshAll();
+}
+
+function renderEmployees() {
+  const q = (document.getElementById('empSearch')?.value||'').toLowerCase();
+  const byId = Object.fromEntries(STATE.employees.map(e=>[e.id,e]));
+  document.getElementById('employeeRows').innerHTML = STATE.employees
+    .filter(e => (e.name+e.hq+e.region).toLowerCase().includes(q))
+    .map(e => `<tr><td><b>${esc(e.name)}</b></td><td>${esc(e.login_id)}</td><td>${esc(e.role)}</td><td>${esc(e.hq)}</td><td>${esc(e.region)}</td><td>${esc(e.zone)}</td><td>${esc(byId[e.reports_to]?.name||'—')}</td><td>${e.active?badge('Approved')+' Active':badge('Rejected')+' Inactive'}</td>
+      <td style="white-space:normal"><button class="btn secondary" onclick="openEditEmployee('${e.id}')">Edit</button> <button class="btn secondary" onclick="openResetPassword('${e.id}')">Reset password</button></td></tr>`)
+    .join('') || '<tr><td colspan="9" class="empty">No employees yet.</td></tr>';
+}
+
+let editingEmployeeId = null;
+
+function populateReportsToOptions(excludeId) {
+  const sel = document.getElementById('newEmpReportsTo');
+  const current = sel.value;
+  sel.innerHTML = '<option value="">— None (top of hierarchy) —</option>' +
+    STATE.employees.filter(e => e.id !== excludeId && e.active).map(e =>
+      `<option value="${e.id}">${esc(e.name)} — ${esc(e.role)}${e.region?', '+esc(e.region):''}</option>`).join('');
+  sel.value = current;
+}
+
+function openAddEmployee() {
+  editingEmployeeId = null;
+  document.getElementById('employeeModalTitle').textContent = 'Add employee';
+  document.getElementById('employeeModalHint').textContent = 'Give them a Login ID and a temporary password to sign in with — no email needed.';
+  ['newEmpName','newEmpLoginId','newEmpPassword','newEmpHq','newEmpRegion','newEmpZone'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('newEmpRole').value = 'SBO';
+  document.getElementById('loginIdField').style.display = '';
+  document.getElementById('passwordField').style.display = '';
+  document.getElementById('newEmpLoginId').disabled = false;
+  document.getElementById('activeField').style.display = 'none';
+  populateReportsToOptions();
+  openModal('employeeModal');
+}
+
+function openEditEmployee(id) {
+  const e = STATE.employees.find(x => x.id === id);
+  if (!e) return;
+  editingEmployeeId = id;
+  document.getElementById('employeeModalTitle').textContent = 'Edit ' + e.name;
+  document.getElementById('employeeModalHint').textContent = 'Change role, hierarchy, territory or active status. Use "Reset password" to change their login password.';
+  document.getElementById('newEmpName').value = e.name || '';
+  document.getElementById('newEmpHq').value = e.hq || '';
+  document.getElementById('newEmpRegion').value = e.region || '';
+  document.getElementById('newEmpZone').value = e.zone || '';
+  document.getElementById('newEmpRole').value = e.role;
+  document.getElementById('loginIdField').style.display = 'none'; // login id never changes after creation
+  document.getElementById('passwordField').style.display = 'none';
+  document.getElementById('activeField').style.display = '';
+  document.getElementById('newEmpActive').value = String(!!e.active);
+  populateReportsToOptions(id);
+  document.getElementById('newEmpReportsTo').value = e.reports_to || '';
+  openModal('employeeModal');
+}
+
+function openResetPassword(id) {
+  const e = STATE.employees.find(x => x.id === id);
+  if (!e) return;
+  editingEmployeeId = id;
+  document.getElementById('resetPwInfo').textContent = `New password for ${e.name} (Login ID: ${e.login_id})`;
+  document.getElementById('resetPwValue').value = '';
+  openModal('resetPwModal');
+}
+async function saveResetPassword() {
+  const newPassword = document.getElementById('resetPwValue').value;
+  if (!newPassword || newPassword.length < 6) { toast('Password must be at least 6 characters.'); return; }
+  const { data, error } = await supabase.functions.invoke('admin-create-employee', {
+    body: { action: 'reset_password', employeeId: editingEmployeeId, newPassword },
+  });
+  if (error || data?.error) { toast('Failed: ' + (data?.error || error.message)); return; }
+  closeModal('resetPwModal'); toast('Password updated — tell them the new one.');
+}
+
+function renderDoctorMaster() {
+  const q = (document.getElementById('docSearch')?.value||'').toLowerCase();
+  document.getElementById('doctorMasterRows').innerHTML = STATE.doctors
+    .filter(d => (d.name+' '+d.hq).toLowerCase().includes(q))
+    .map(d => `<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.specialty)}</td><td>${esc(d.hq)}</td><td>${esc(d.employees?.name||'—')}</td></tr>`)
+    .join('') || '<tr><td colspan="4" class="empty">No doctors yet.</td></tr>';
+}
+
+function renderRewards() {
+  document.getElementById('rwEarned').textContent = STATE.rewards.length;
+  document.getElementById('rwPending').textContent = STATE.rewards.filter(r=>r.status==='Pending dispatch').length;
+  document.getElementById('rwDispatched').textContent = STATE.rewards.filter(r=>r.status==='Dispatched').length;
+  document.getElementById('rewardRows').innerHTML = STATE.rewards.map(r => `<tr><td><b>${esc(r.employees?.name)}</b></td><td>#${r.milestone_number}</td><td>${fmtDate(r.created_at?.slice(0,10))}</td><td>${badge(r.status==='Dispatched'?'Approved':'Pending')} ${esc(r.status)}</td>
+    <td>${r.status==='Pending dispatch' && ME.role==='ADMIN' ? `<button class="btn secondary" onclick="dispatchReward('${r.id}')">Mark dispatched</button>` : '—'}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No gifts earned yet.</td></tr>';
+}
+async function dispatchReward(id) {
+  const { error } = await supabase.from('reward_dispatches').update({ status: 'Dispatched', dispatched_at: new Date().toISOString() }).eq('id', id);
+  if (error) { toast('Failed: ' + error.message); return; }
+  toast('Marked as dispatched.'); await refreshAll();
+}
+
+async function renderAdminLeaderboard() {
+  const tab = document.getElementById('lbTabSelect').value;
+  const view = { region:'v_leaderboard_region', hq:'v_leaderboard_hq', sbo:'v_leaderboard_sbo', manager:'v_leaderboard_manager' }[tab];
+  const { data } = await supabase.from(view).select('*').order('approved',{ascending:false}).limit(50);
+  document.getElementById('lbRows').innerHTML = (data||[]).map((r,i) =>
+    `<tr><td>${i+1}</td><td><b>${esc(r.name)}</b></td><td>${r.approved}</td></tr>`
+  ).join('') || '<tr><td colspan="3" class="empty">No data yet.</td></tr>';
+}
+
+async function saveEmployee() {
+  const name = document.getElementById('newEmpName').value.trim();
+  const role = document.getElementById('newEmpRole').value;
+  const hq = document.getElementById('newEmpHq').value.trim();
+  const region = document.getElementById('newEmpRegion').value.trim();
+  const zone = document.getElementById('newEmpZone').value.trim();
+  const reportsTo = document.getElementById('newEmpReportsTo').value || null;
+  if (!name) { toast('Name is required.'); return; }
+
+  if (editingEmployeeId) {
+    // Editing an existing employee: role, hierarchy, territory, active status.
+    // Login ID and password are not changed here — use "Reset password" for that.
+    const payload = { name, role, hq, region, zone, reports_to: reportsTo };
+    const activeField = document.getElementById('newEmpActive');
+    if (activeField && activeField.style.display !== 'none') {
+      payload.active = activeField.value === 'true';
+    }
+    const { error } = await supabase.from('employees').update(payload).eq('id', editingEmployeeId);
+    if (error) { toast('Failed: ' + error.message); return; }
+    closeModal('employeeModal'); toast('Employee updated.'); await refreshAll();
+    return;
+  }
+
+  // Creating a new employee: needs a Login ID + temporary password, provisioned
+  // through the Edge Function (service-role only — never done from the browser directly).
+  const loginId = document.getElementById('newEmpLoginId').value.trim().toLowerCase();
+  const password = document.getElementById('newEmpPassword').value;
+  if (!loginId || !/^[a-z0-9._-]{2,32}$/.test(loginId)) { toast('Login ID must be 2-32 characters: letters, numbers, dot, underscore or hyphen.'); return; }
+  if (!password || password.length < 6) { toast('Password must be at least 6 characters.'); return; }
+  const { data, error } = await supabase.functions.invoke('admin-create-employee', {
+    body: { action: 'create', name, loginId, password, role, hq, region, zone, reportsTo },
+  });
+  if (error || data?.error) { toast('Failed: ' + (data?.error || error.message)); return; }
+  closeModal('employeeModal'); toast('Employee added.'); await refreshAll();
+}
+async function saveDoctor() {
+  const payload = { name: document.getElementById('newDocName').value.trim(), specialty: document.getElementById('newDocSpecialty').value.trim(), hq: document.getElementById('newDocHq').value.trim() };
+  if (!payload.name) { toast('Doctor name is required.'); return; }
+  const { error } = await supabase.from('doctors').insert(payload);
+  if (error) { toast('Failed: ' + error.message); return; }
+  closeModal('doctorModal'); toast('Doctor added.'); await refreshAll();
+}
+async function saveSettings() {
+  const payload = { monthly_target_per_sbo: +document.getElementById('targetInput').value || 5, conversions_per_gift: +document.getElementById('slabInput').value || 5, updated_at: new Date().toISOString() };
+  const { error } = await supabase.from('campaign_settings').update(payload).eq('id',1);
+  if (error) { toast('Failed: ' + error.message); return; }
+  toast('Campaign settings updated.'); await loadSettings();
+}
+
+function exportCSV() {
+  const rows = [['Date','SBO','HQ','Region','Doctor','Source','Rx Date','Status'],
+    ...STATE.conversions.map(c=>[fmtDate(c.created_at?.slice(0,10)),c.employees?.name,c.employees?.hq,c.employees?.region,c.doctors?.name,c.source,fmtDate(c.rx_date),c.status])];
+  const csv = rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download = 'relugoliz-conversion-register.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function showView(v){ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id===v)); document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===v)); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
+
+function subscribeRealtime() {
+  supabase.channel('admin-live')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'conversions' }, refreshAll)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'reward_dispatches' }, refreshAll)
+    .subscribe();
+}
+</script>
+</body></html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RELUGOLIZ | Employee Conversion Portal</title>
+<style>
+:root{--navy:#262326;--navy2:#393438;--teal:#ed1c2b;--mint:#fff0f1;--bg:#f7f7f8;--ink:#292629;--muted:#777178;--line:#e9e6e8;--white:#fff;--gold:#d99a28;--red:#ed1c2b;--green:#078a4c;--shadow:0 8px 28px rgba(38,35,38,.07)}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:linear-gradient(180deg,#262326 0%,#302b2f 100%);color:#fff;padding:25px 17px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 4px 24px;border-bottom:1px solid #ffffff20}.brand strong{font-size:16px;letter-spacing:.3px}.navlabel{display:none}.nav button{width:100%;border:0;background:transparent;color:#c7d4e1;text-align:left;padding:12px 13px;border-radius:9px;margin:2px 0;cursor:pointer;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;background:#ffffff12;padding:13px;border-radius:10px;color:#d4dfeb;font-size:11px;line-height:1.55}.sidefoot b{display:block;color:#fff;font-size:12px;margin-bottom:4px}.sidecaption{font-size:10px;letter-spacing:1.5px;color:#8a8d98;font-weight:800;padding:20px 18px 8px}.main{flex:1;min-width:0}.topbar{height:72px;background:#fff;border-bottom:3px solid #ed1c2b;display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.user{display:flex;align-items:center;gap:10px}.avatar{height:35px;width:35px;border-radius:50%;background:#e8eef5;color:var(--navy);display:grid;place-items:center;font-weight:700}.user small{display:block;color:#858b98;font-size:11px}.signout{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;cursor:pointer;font-size:12px;color:#555}.content{max-width:1400px;margin:auto;padding:30px 34px 45px}.employee-note{background:#fff7f7;border:1px solid #f5d5d8;border-radius:12px;padding:12px 14px;color:#5c3034;font-size:12px;margin:0 0 16px}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:23px}.eyebrow{color:#078a4c;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.heading h1{font-size:26px;margin:5px 0 4px;color:var(--navy)}.heading p{margin:0;color:var(--muted)}.btn{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:var(--teal);color:white}.primary:hover{background:#c91523}.secondary{background:#edf2f7;color:var(--navy)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;border-radius:10px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:17px}.stat strong{display:block;font-size:27px;color:var(--navy);margin:10px 0 3px}.stat small{color:var(--muted);font-size:11px}.green{color:var(--green)!important}.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:17px;margin-bottom:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel h2{font-size:15px;color:var(--navy);margin:0}.sub{color:var(--muted);font-size:11px;margin-top:3px}.progresswrap{background:#f0e9eb;height:10px;border-radius:20px;overflow:hidden;margin:14px 0 8px}.progress{height:100%;width:0%;background:linear-gradient(90deg,#ed1c2b,#078a4c);border-radius:20px;transition:width .25s}.milestones{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:18px}.mile{background:#f5f8fa;border:1px solid var(--line);border-radius:9px;text-align:center;padding:11px 3px;color:var(--muted);font-size:10px}.mile b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}.mile.done{background:#fff0f1;border-color:#f3b8bd}.mile.done b{color:var(--teal)}.rewardbox{background:linear-gradient(135deg,#fdf8ed,#fff);border:1px solid #f1e4c8;border-radius:11px;padding:17px;display:flex;align-items:center;gap:14px}.gift{height:48px;width:48px;flex:none;border-radius:13px;background:#fff0cf;display:grid;place-items:center;font-size:25px}.rewardbox strong{font-size:23px;color:#9a6a16}.rewardbox p{margin:2px 0 0;color:#806d4e;font-size:11px}.tablepanel{padding:0;overflow:hidden}.tablepanel .panel-head{padding:19px 20px 0}.toolbar{display:flex;gap:8px;align-items:center}.search{border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:180px;outline:none}.search:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0e8f8615;outline:none}table{width:100%;border-collapse:collapse;text-align:left}th{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#8290a0;background:#f8fafc;padding:12px 18px;white-space:nowrap}td{padding:14px 18px;border-top:1px solid var(--line);font-size:12px;white-space:nowrap}td b{color:var(--navy)}.tag{display:inline-block;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:700}.approved{background:#e7f5ed;color:#087b43}.pending{background:#fff4df;color:#a36b12}.rejected{background:#fceaea;color:#b64c4c}.muted{color:var(--muted)}.section{display:none}.section.show{display:block}.empty{text-align:center;padding:30px;color:var(--muted)}.modalback{display:none;position:fixed;inset:0;background:#10243c88;z-index:5;align-items:center;justify-content:center;padding:18px}.modalback.open{display:flex}.modal{background:#fff;border-radius:15px;width:min(520px,100%);padding:24px;box-shadow:0 20px 70px #0003}.modal h2{margin:0 0 5px;color:var(--navy);font-size:19px}.modal p{margin:0 0 18px;color:var(--muted);font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#526174}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.notice{background:#f0f7fa;border-left:3px solid var(--teal);padding:12px 14px;color:#526174;font-size:11px;border-radius:5px;margin-top:15px}.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:12px 17px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:9}.toast.show{display:block}
+.lb-tabs{display:flex;gap:7px;margin:4px 0 18px;flex-wrap:wrap}.lb-tab{border:1px solid #eadfe2;background:#fff;color:#5c5358;border-radius:10px;padding:10px 17px;font-weight:700;cursor:pointer}.lb-tab.active{background:#ed1c2b;color:#fff;border-color:#ed1c2b;box-shadow:0 5px 14px #ed1c2b30}.lb-list-panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow)}.lb-list-panel h3{margin:0 0 12px;color:var(--navy);font-size:14px}.lb-list{display:flex;flex-direction:column;gap:8px}.lb-list-row{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;background:#faf8f9}.lb-list-row .rank-no{font-weight:900;color:#ed1c2b}.lb-list-row b{font-size:12px}.lb-list-row small{display:block;color:var(--muted);font-size:10px}.lb-list-row strong{font-size:14px;color:#262326}.lb-note{font-size:11px;color:var(--muted);margin:12px 0 0}
+.funnel-row{display:grid;grid-template-columns:110px 1fr 35px;gap:9px;align-items:center;margin:15px 0}.funnel-track{height:12px;background:#f0edef;border-radius:20px;overflow:hidden}.funnel-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#ed1c2b,#078a4c)}.notice-item{display:flex;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer}.notice-item:last-child{border:0}.notice-item.unread{background:#fff7f7}.notice-dot{width:10px;height:10px;border-radius:50%;background:var(--red);margin-top:5px;flex:none}.notice-item small{display:block;color:var(--muted);margin-top:3px}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;resize:vertical;min-height:72px}
+@media(max-width:950px){.sidebar{width:205px}.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.content{padding:24px 20px}.topbar{padding:0 20px}}
+@media(max-width:650px){.sidebar{width:62px;padding:18px 8px}.brand{padding:0 3px 22px;border:0}.brand div:last-child,.sidefoot,.sidecaption{display:none}.nav button{justify-content:center;padding:13px 5px}.nav .ico{font-size:18px}.topbar{height:60px;padding:0 13px}.content{padding:20px 13px}.heading{flex-direction:column}.heading h1{font-size:22px}.cards{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.panel{padding:15px}.tablepanel{overflow-x:auto}table{min-width:680px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.user small{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div><strong>RELUGOLIZ</strong></div></div>
+  <div class="sidecaption">EMPLOYEE WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span><span>My Dashboard</span></button>
+    <button data-page="workflow"><span class="ico">▣</span><span>Monthly Plan &amp; Visits</span></button>
+    <button data-page="doctors"><span class="ico">＋</span><span>Submit / My Conversions</span></button>
+    <button data-page="rankings"><span class="ico">🏆</span><span>All-India Leaderboard</span></button>
+    <button data-page="rewards"><span class="ico">🎁</span><span>My Rewards</span></button>
+    <button data-page="notifications"><span class="ico">♧</span><span>Notifications</span><span id="notifBadge" style="margin-left:auto;background:#fff;color:#ed1c2b;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:800;display:none"></span></button>
+  </nav>
+  <div class="sidefoot"><b id="rewardRuleText">My campaign rule</b><span id="rewardRuleSub">Every 5 approved first-time doctor conversions unlocks 1 employee gift.</span></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="crumb">Relugoliz / <b id="crumb">Dashboard</b></div>
+    <div class="user">
+      <div class="avatar" id="avatarLetter">?</div>
+      <div><b id="userName">—</b><small id="userMeta">—</small></div>
+      <button class="signout" onclick="signOut()">Sign out</button>
+    </div>
+  </header>
+  <div class="content">
+  <div class="employee-note"><b>Employee view:</b> Your doctor-level submissions and reward details are private to you and authorised managers. All-India leaderboard shows aggregate approved conversion counts.</div>
+
+  <section id="dashboard" class="section show">
+    <div class="heading"><div><div class="eyebrow">EMPLOYEE OVERVIEW</div><h1>My Conversion Dashboard</h1><p>Track your verified doctor conversions, monthly target and gift progress.</p></div><button class="btn primary" onclick="openModal()">＋ Submit New Conversion</button></div>
+    <div class="cards">
+      <div class="stat"><div class="stat-top">Doctors converted <span class="stat-icon">✚</span></div><strong id="myApprovedBig">0</strong><small>Approved first-time conversions</small></div>
+      <div class="stat"><div class="stat-top">Gifts earned <span class="stat-icon">♧</span></div><strong id="myGiftsBig">0</strong><small>Based on approved conversions</small></div>
+      <div class="stat"><div class="stat-top">Awaiting approval <span class="stat-icon">◷</span></div><strong id="myPendingBig">0</strong><small>Submitted for RBM verification</small></div>
+      <div class="stat"><div class="stat-top">This month's target <span class="stat-icon">◎</span></div><strong id="myTargetBig">—</strong><small>Set by HO Admin</small></div>
+    </div>
+    <div class="layout">
+      <div class="panel"><div class="panel-head"><div><h2>My monthly conversion target</h2><div class="sub" id="meLabel">—</div></div><span class="tag pending" id="targetStatus">In progress</span></div>
+        <div style="display:flex;align-items:end;justify-content:space-between"><div><strong style="font-size:31px;color:var(--navy)" id="myApproved">0</strong><span class="muted"> / <span id="targetNum">5</span> doctors</span></div><b class="green" id="percent">0%</b></div>
+        <div class="progresswrap"><div class="progress" id="myProgress"></div></div>
+        <div class="sub">Only RBM-approved first prescriptions count towards the monthly reward.</div>
+        <div class="milestones" id="milestones"></div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h2>My gift entitlement</h2><div class="sub">Live reward calculation</div></div><span style="font-size:20px">🎁</span></div>
+        <div class="rewardbox"><div class="gift">🎁</div><div><strong id="myGifts">0 Gifts</strong><p id="giftText">Loading…</p></div></div>
+        <div style="margin-top:17px;display:flex;justify-content:space-between;font-size:12px"><span class="muted">Reward rule</span><b id="slabText">1 gift / 5 conversions</b></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:9px"><span class="muted">Next milestone</span><b id="nextMilestone">—</b></div>
+      </div>
+    </div>
+    <div class="panel tablepanel" style="margin-top:18px"><div class="panel-head"><div><h2>My recent submissions</h2><div class="sub">Your own conversion history</div></div><div class="toolbar"><input class="search" placeholder="Search doctor..." oninput="filterRows(this.value)"><button class="btn secondary" onclick="showPage('doctors')">View all</button></div></div>
+      <table><thead><tr><th>Doctor</th><th>HQ</th><th>Source</th><th>First Rx date</th><th>Verification status</th></tr></thead><tbody id="recentRows"></tbody></table>
+    </div>
+  </section>
+
+  <section id="rankings" class="section">
+    <div class="heading"><div><div class="eyebrow">ALL-INDIA EMPLOYEE LEADERBOARD</div><h1>🏆 Relugoliz Leaderboard</h1><p>See which region, HQ and field team is leading on verified first-time doctor conversions.</p></div><span class="tag approved">Visible to all employees</span></div>
+    <div class="lb-tabs"><button class="lb-tab active" onclick="switchLb('region',this)">♧ Regions</button><button class="lb-tab" onclick="switchLb('hq',this)">⌖ HQs</button><button class="lb-tab" onclick="switchLb('sbo',this)">♙ Top SBOs</button><button class="lb-tab" onclick="switchLb('manager',this)">Managers</button></div>
+    <div class="lb-list-panel"><h3 id="lbTitle">Regions</h3><div class="lb-list" id="lbList"></div><p class="lb-note">Only RBM-approved first-time Relugoliz doctor conversions are counted.</p></div>
+  </section>
+
+  <section id="rewards" class="section">
+    <div class="heading"><div><div class="eyebrow">My rewards</div><h1>My Gift Entitlements</h1><p>Track gifts earned from your approved doctor conversions.</p></div></div>
+    <div class="cards">
+      <div class="stat"><div class="stat-top">Total gifts earned</div><strong id="rewardTotal">0</strong></div>
+      <div class="stat"><div class="stat-top">Pending dispatch</div><strong id="rewardPending">0</strong></div>
+      <div class="stat"><div class="stat-top">Dispatched</div><strong id="rewardDispatched">0</strong></div>
+      <div class="stat"><div class="stat-top">Reward slab</div><strong id="rewardSlab">5:1</strong></div>
+    </div>
+    <div class="panel tablepanel"><div class="panel-head"><div><h2>My gift ledger</h2><div class="sub">One gift is earned for each complete block of approved conversions.</div></div></div>
+      <table><thead><tr><th>Gift #</th><th>Milestone reached on</th><th>Dispatch status</th></tr></thead><tbody id="giftLedgerRows"></tbody></table>
+    </div>
+  </section>
+
+  <section id="notifications" class="section">
+    <div class="heading"><div><div class="eyebrow">Activity centre</div><h1>Notifications &amp; Alerts</h1><p>Updates from your managers and the reward engine.</p></div><button class="btn secondary" onclick="markAllRead()">Mark all read</button></div>
+    <div class="panel"><div id="notificationList"><div class="empty">Loading…</div></div></div>
+  </section>
+
+  <section id="workflow" class="section">
+    <div class="heading"><div><div class="eyebrow">Monthly field execution</div><h1>Monthly Doctor Plan &amp; Visit Reports</h1><p>Enroll target doctors at the beginning of the month and submit an update after every visit.</p></div><span class="tag approved" id="planMonthLabel">Current month</span></div>
+    <div class="cards">
+      <div class="stat"><div class="stat-top">Target doctors enrolled</div><strong id="enrolledCount">0</strong><small>Doctors in this month's plan</small></div>
+      <div class="stat"><div class="stat-top">Visits reported</div><strong id="visitCount">0</strong><small>Visit reports submitted</small></div>
+      <div class="stat"><div class="stat-top">Converted from target list</div><strong id="targetConvertedCount">0</strong><small>Submitted for verification</small></div>
+      <div class="stat"><div class="stat-top">Non-target conversions</div><strong id="nonTargetCount">0</strong><small>Additional doctor conversions</small></div>
+    </div>
+    <div class="layout" style="margin-top:18px;align-items:start">
+      <div class="panel"><div class="panel-head"><div><h2>1. Enrol target doctors</h2><div class="sub">Complete this plan at the beginning of each month.</div></div></div>
+        <form id="enrolForm"><div class="formgrid">
+          <div class="field"><label>Campaign month *</label><input type="month" name="month" id="enrolMonth" required></div>
+          <div class="field"><label>Doctor name *</label><input name="doctor" required placeholder="Dr. Full Name"></div>
+          <div class="field"><label>Specialty *</label><select name="specialty"><option>Gynaecologist</option><option>Obstetrician &amp; Gynaecologist</option><option>Other</option></select></div>
+          <div class="field"><label>HQ *</label><input name="hq" id="enrolHq" required></div>
+        </div><button class="btn primary" style="margin-top:14px">＋ Add to monthly target list</button></form>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h2>2. Submit doctor visit report</h2><div class="sub">Submit a report after every visit, whether converted or not.</div></div></div>
+        <form id="visitForm"><div class="formgrid">
+          <div class="field full"><label>Target doctor *</label><select name="targetId" id="visitDoctorSelect" required><option value="">Select enrolled doctor</option></select></div>
+          <div class="field"><label>Visit date *</label><input type="date" name="visitDate" required></div>
+          <div class="field"><label>Visit outcome *</label><select name="outcome" id="visitOutcome" required><option value="">Select outcome</option><option value="Not converted">Not converted</option><option value="Converted">Converted</option></select></div>
+          <div class="field full" id="feedbackField"><label>Doctor feedback / reason not converted *</label><textarea name="feedback" rows="3"></textarea></div>
+          <div class="field" id="rxDateField" style="display:none"><label>First prescription date *</label><input type="date" name="rxDate"></div>
+          <div class="field" id="evidenceField" style="display:none"><label>Evidence reference *</label><input name="evidence" placeholder="Internal Rx report / reference ID"></div>
+        </div><button class="btn primary" style="margin-top:14px">Submit visit report</button></form>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:18px"><div class="panel-head"><div><h2>3. Non-target doctor conversion</h2><div class="sub">Record a first-time Relugoliz prescriber who was not included in this month's target list.</div></div><span class="tag pending">Additional conversion</span></div>
+      <form id="nonTargetForm"><div class="formgrid">
+        <div class="field"><label>Doctor name *</label><input name="doctor" required placeholder="Dr. Full Name"></div>
+        <div class="field"><label>Specialty *</label><select name="specialty"><option>Gynaecologist</option><option>Obstetrician &amp; Gynaecologist</option><option>Other</option></select></div>
+        <div class="field"><label>HQ *</label><input name="hq" id="nonTargetHq" required></div>
+        <div class="field"><label>First prescription date *</label><input type="date" name="rxDate" required></div>
+        <div class="field"><label>Evidence reference *</label><input name="evidence" required placeholder="Internal Rx report / reference ID"></div>
+      </div><button class="btn primary" style="margin-top:14px">＋ Submit non-target conversion</button></form>
+    </div>
+    <div class="panel tablepanel" style="margin-top:18px"><div class="panel-head"><div><h2>My monthly target doctor list</h2></div></div><table><thead><tr><th>Doctor</th><th>Specialty</th><th>HQ</th><th>Visits</th><th>Latest outcome</th></tr></thead><tbody id="targetDoctorRows"></tbody></table></div>
+  </section>
+
+  <section id="doctors" class="section"><div class="heading"><div><div class="eyebrow">My conversion activity</div><h1>My Doctor Conversions</h1><p>Submit a newly converted doctor and track your approval status.</p></div><button class="btn primary" onclick="openModal()">＋ Submit New Conversion</button></div>
+    <div class="panel tablepanel"><div class="panel-head"><div><h2>My submission history</h2><div class="sub">One qualifying first conversion per doctor for Relugoliz.</div></div><input class="search" placeholder="Search doctor..." oninput="filterRows(this.value)"></div>
+    <table><thead><tr><th>Doctor</th><th>Specialty</th><th>HQ</th><th>First Rx date</th><th>Verification status</th></tr></thead><tbody id="doctorRows"></tbody></table></div>
+  </section>
+
+  </div>
+</main>
+</div>
+
+<div class="modalback" id="modal"><div class="modal"><h2>Register doctor conversion</h2><p>Enter doctor and first-prescription details. The submission will remain pending until manager verification.</p>
+  <form id="doctorForm"><div class="formgrid">
+    <div class="field"><label>Doctor name *</label><input name="doctor" required placeholder="Dr. Full Name"></div>
+    <div class="field"><label>Specialty</label><select name="specialty"><option>Gynaecologist</option><option>Obstetrician &amp; Gynaecologist</option><option>Other</option></select></div>
+    <div class="field"><label>HQ *</label><input name="hq" id="modalHq" required></div>
+    <div class="field"><label>First prescription date *</label><input type="date" name="date" required></div>
+    <div class="field"><label>Evidence reference</label><input name="evidence" placeholder="Internal reference / report ID"></div>
+    <div class="field full"><label><input type="checkbox" required style="width:auto"> I confirm this is a new Relugoliz prescriber and the entry contains no patient-identifiable information.</label></div>
+  </div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary" type="submit">Submit for approval</button></div></form>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="shared.js"></script>
+<script>
+let ME = null;
+let STATE = { conversions: [], targets: [], visits: [], rewards: [], notifications: [], settings: { conversions_per_gift: 5, monthly_target_per_sbo: 5 } };
+
+(async function init() {
+  ME = await requireRole(['SBO']);
+  if (!ME) return;
+  document.getElementById('userName').textContent = ME.name;
+  document.getElementById('userMeta').textContent = (ME.hq || '—') + ' · ' + ME.role;
+  document.getElementById('avatarLetter').textContent = (ME.name || '?').trim()[0].toUpperCase();
+  document.getElementById('meLabel').textContent = ME.name + ' · ' + (ME.hq || '—');
+  ['enrolHq','nonTargetHq','modalHq'].forEach(id => document.getElementById(id).value = ME.hq || '');
+  document.getElementById('enrolMonth').value = currentMonthStr();
+  document.querySelectorAll('.nav button[data-page]').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
+  wireForms();
+  await loadSettings();
+  await refreshAll();
+  subscribeRealtime();
+})();
+
+function currentMonthStr(){ return new Date().toISOString().slice(0,7); }
+
+async function loadSettings() {
+  const { data } = await supabase.from('campaign_settings').select('*').eq('id', 1).maybeSingle();
+  if (data) STATE.settings = data;
+  document.getElementById('targetNum').textContent = STATE.settings.monthly_target_per_sbo;
+  document.getElementById('myTargetBig').textContent = STATE.settings.monthly_target_per_sbo;
+  document.getElementById('slabText').textContent = '1 gift / ' + STATE.settings.conversions_per_gift + ' conversions';
+  document.getElementById('rewardSlab').textContent = STATE.settings.conversions_per_gift + ':1';
+  document.getElementById('rewardRuleSub').textContent = 'Every ' + STATE.settings.conversions_per_gift + ' approved first-time doctor conversions unlocks 1 employee gift.';
+}
+
+async function refreshAll() {
+  await Promise.all([loadConversions(), loadWorkflow(), loadRewards(), loadNotifications(), loadLeaderboard('region')]);
+  renderDashboard();
+}
+
+async function loadConversions() {
+  const { data, error } = await supabase.from('conversions')
+    .select('id,doctor_id,source,rx_date,evidence_ref,status,created_at,doctors(name,specialty,hq)')
+    .eq('employee_id', ME.id).order('created_at', { ascending: false });
+  if (error) { console.error(error); return; }
+  STATE.conversions = data || [];
+}
+
+async function loadWorkflow() {
+  const month = document.getElementById('enrolMonth').value || currentMonthStr();
+  const { data: targets } = await supabase.from('monthly_targets')
+    .select('id,campaign_month,doctors(id,name,specialty,hq)')
+    .eq('employee_id', ME.id).eq('campaign_month', month + '-01');
+  STATE.targets = targets || [];
+  const { data: visits } = await supabase.from('visits')
+    .select('id,target_id,visit_date,outcome,feedback,doctors(name)')
+    .eq('employee_id', ME.id).order('visit_date', { ascending: false });
+  STATE.visits = visits || [];
+  renderWorkflow();
+}
+
+async function loadRewards() {
+  const { data } = await supabase.from('reward_dispatches').select('*').eq('employee_id', ME.id).order('milestone_number');
+  STATE.rewards = data || [];
+}
+
+async function loadNotifications() {
+  const { data } = await supabase.from('notifications').select('*').eq('recipient_id', ME.id).order('created_at', { ascending: false }).limit(50);
+  STATE.notifications = data || [];
+  renderNotifications();
+}
+
+const LB_LABELS = { region: ['Regions', e => e.name], hq: ['HQs', e => e.name + ' (' + (e.region||'—') + ')'], sbo: ['Top SBOs', e => e.name], manager: ['Managers', e => e.name + ' · ' + e.role] };
+async function loadLeaderboard(tab) {
+  const view = { region: 'v_leaderboard_region', hq: 'v_leaderboard_hq', sbo: 'v_leaderboard_sbo', manager: 'v_leaderboard_manager' }[tab];
+  const { data, error } = await supabase.from(view).select('*').order('approved', { ascending: false }).limit(25);
+  if (error) { console.error(error); return; }
+  document.getElementById('lbTitle').textContent = LB_LABELS[tab][0];
+  const labelFn = LB_LABELS[tab][1];
+  document.getElementById('lbList').innerHTML = (data||[]).map((row,i) =>
+    `<div class="lb-list-row"><span class="rank-no">${i+1}</span><b>${esc(labelFn(row))}</b><strong>${row.approved}</strong></div>`
+  ).join('') || '<div class="empty">No approved conversions yet.</div>';
+}
+function switchLb(tab, btn) {
+  document.querySelectorAll('.lb-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  loadLeaderboard(tab);
+}
+
+function badge(s) { return `<span class="tag ${s.toLowerCase()}">${s}</span>`; }
+
+function renderDashboard() {
+  const approved = STATE.conversions.filter(c => c.status === 'Approved');
+  const pending = STATE.conversions.filter(c => c.status === 'Pending');
+  const slab = STATE.settings.conversions_per_gift;
+  const gifts = Math.floor(approved.length / slab);
+  const target = STATE.settings.monthly_target_per_sbo;
+  const pct = Math.min(100, Math.round(approved.length / target * 100));
+
+  document.getElementById('myApprovedBig').textContent = approved.length;
+  document.getElementById('myGiftsBig').textContent = gifts;
+  document.getElementById('myPendingBig').textContent = pending.length;
+  document.getElementById('myApproved').textContent = approved.length;
+  document.getElementById('percent').textContent = pct + '%';
+  document.getElementById('myProgress').style.width = pct + '%';
+  document.getElementById('targetStatus').textContent = approved.length >= target ? 'Target achieved' : 'In progress';
+  document.getElementById('myGifts').textContent = gifts + ' Gift' + (gifts===1?'':'s');
+  const remainder = approved.length % slab;
+  document.getElementById('giftText').textContent = remainder ? (slab-remainder) + ' more approved conversions towards your next gift.' : (approved.length ? 'Gift unlocked — more approved conversions will earn the next one.' : (slab) + ' approved conversions to unlock your first gift.');
+  document.getElementById('nextMilestone').textContent = (gifts+1)*slab + ' approved doctors';
+
+  document.getElementById('milestones').innerHTML = Array.from({length: target}, (_,i) => {
+    const n = i+1, done = approved.length >= n;
+    return `<div class="mile ${done?'done':''}"><b>${n}</b>Doctor${n>1?'s':''}</div>`;
+  }).join('') + `<div class="mile"><b>🎁</b>${slab} = 1 Gift</div>`;
+
+  document.getElementById('recentRows').innerHTML = STATE.conversions.slice(0,6).map(c =>
+    `<tr><td><b>${esc(c.doctors?.name)}</b></td><td>${esc(c.doctors?.hq)}</td><td>${esc(c.source)}</td><td>${fmtDate(c.rx_date)}</td><td>${badge(c.status)}</td></tr>`
+  ).join('') || '<tr><td colspan="5" class="empty">No submissions yet.</td></tr>';
+
+  document.getElementById('doctorRows').innerHTML = STATE.conversions.map(c =>
+    `<tr><td><b>${esc(c.doctors?.name)}</b></td><td>${esc(c.doctors?.specialty)}</td><td>${esc(c.doctors?.hq)}</td><td>${fmtDate(c.rx_date)}</td><td>${badge(c.status)}</td></tr>`
+  ).join('') || '<tr><td colspan="5" class="empty">No submissions yet.</td></tr>';
+
+  document.getElementById('rewardTotal').textContent = gifts;
+  document.getElementById('rewardPending').textContent = STATE.rewards.filter(r=>r.status==='Pending dispatch').length;
+  document.getElementById('rewardDispatched').textContent = STATE.rewards.filter(r=>r.status==='Dispatched').length;
+  document.getElementById('giftLedgerRows').innerHTML = STATE.rewards.map(r =>
+    `<tr><td><b>Gift #${r.milestone_number}</b></td><td>${fmtDate(r.created_at?.slice(0,10))}</td><td>${badge(r.status==='Dispatched'?'Approved':'Pending')}${' '+esc(r.status)}</td></tr>`
+  ).join('') || '<tr><td colspan="3" class="empty">No gifts earned yet.</td></tr>';
+}
+
+function renderWorkflow() {
+  const ds = STATE.targets, vs = STATE.visits;
+  const month = document.getElementById('enrolMonth').value || currentMonthStr();
+  document.getElementById('planMonthLabel').textContent = new Date(month+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  document.getElementById('enrolledCount').textContent = ds.length;
+  document.getElementById('visitCount').textContent = vs.length;
+  document.getElementById('targetConvertedCount').textContent = vs.filter(v=>v.target_id && v.outcome==='Converted').length;
+  document.getElementById('nonTargetCount').textContent = STATE.conversions.filter(c=>c.source==='Non-target').length;
+  document.getElementById('visitDoctorSelect').innerHTML = '<option value="">Select enrolled doctor</option>' +
+    ds.map(d => `<option value="${d.id}">${esc(d.doctors?.name)} · ${esc(d.doctors?.hq)}</option>`).join('');
+  document.getElementById('targetDoctorRows').innerHTML = ds.map(d => {
+    const dv = vs.filter(v => v.target_id === d.id);
+    const last = dv[0];
+    return `<tr><td><b>${esc(d.doctors?.name)}</b></td><td>${esc(d.doctors?.specialty)}</td><td>${esc(d.doctors?.hq)}</td><td>${dv.length}</td><td>${last?badge(last.outcome):'<span class="muted">No visit yet</span>'}</td></tr>`;
+  }).join('') || '<tr><td colspan="5" class="empty">No target doctors enrolled for this month yet.</td></tr>';
+}
+
+function renderNotifications() {
+  const unread = STATE.notifications.filter(n=>!n.read_at).length;
+  const badgeEl = document.getElementById('notifBadge');
+  badgeEl.style.display = unread ? 'inline-block' : 'none';
+  badgeEl.textContent = unread;
+  document.getElementById('notificationList').innerHTML = STATE.notifications.map(n =>
+    `<div class="notice-item ${n.read_at?'':'unread'}" onclick="markRead('${n.id}')"><span class="notice-dot" style="background:${n.read_at?'#ccc':'var(--red)'}"></span>
+     <div><b>${esc(n.title)}</b><div>${esc(n.body||'')}</div><small>${new Date(n.created_at).toLocaleString('en-IN')}</small></div></div>`
+  ).join('') || '<div class="empty">No notifications yet.</div>';
+}
+async function markRead(id) {
+  await supabase.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', id);
+  await loadNotifications();
+}
+async function markAllRead() {
+  const ids = STATE.notifications.filter(n=>!n.read_at).map(n=>n.id);
+  if (!ids.length) return;
+  await supabase.from('notifications').update({ read_at: new Date().toISOString() }).in('id', ids);
+  await loadNotifications();
+}
+
+async function findOrCreateDoctor(name, specialty, hq) {
+  name = name.trim();
+  const { data: existing } = await supabase.from('doctors').select('id').ilike('name', name).eq('hq', hq).maybeSingle();
+  if (existing) return existing.id;
+  const { data: created, error } = await supabase.from('doctors').insert({ name, specialty, hq, mapped_sbo_id: ME.id }).select('id').single();
+  if (error) throw error;
+  return created.id;
+}
+
+function toast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
+function openModal(){ document.getElementById('modal').classList.add('open'); document.querySelector('#doctorForm [name=date]').value = new Date().toISOString().slice(0,10); }
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+function showPage(p){
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('show', s.id===p));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active', b.dataset.page===p));
+  document.getElementById('crumb').textContent = ({dashboard:'My Dashboard',workflow:'Monthly Plan & Visits',doctors:'My Conversions',rewards:'My Rewards',rankings:'All-India Leaderboard',notifications:'Notifications'})[p];
+}
+function filterRows(q){ q=q.toLowerCase(); document.querySelectorAll('#recentRows tr,#doctorRows tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none'); }
+
+function wireForms() {
+  document.getElementById('doctorForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    try {
+      const doctorId = await findOrCreateDoctor(f.get('doctor'), f.get('specialty'), f.get('hq'));
+      const { error } = await supabase.from('conversions').insert({
+        doctor_id: doctorId, employee_id: ME.id, source: 'Non-target',
+        rx_date: f.get('date'), evidence_ref: f.get('evidence') || null,
+      });
+      if (error) throw error;
+      e.target.reset(); closeModal(); await refreshAll(); toast('Doctor submitted for manager approval.');
+    } catch (err) { toast(err.message?.includes('duplicate') ? 'This doctor is already registered.' : 'Submission failed: ' + err.message); }
+  });
+
+  document.getElementById('enrolForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    try {
+      const doctorId = await findOrCreateDoctor(f.get('doctor'), f.get('specialty'), f.get('hq'));
+      const { error } = await supabase.from('monthly_targets').insert({
+        employee_id: ME.id, doctor_id: doctorId, campaign_month: f.get('month') + '-01',
+      });
+      if (error) throw error;
+      e.target.reset(); document.getElementById('enrolHq').value = ME.hq || ''; document.getElementById('enrolMonth').value = f.get('month');
+      await loadWorkflow(); toast('Doctor added to monthly target list.');
+    } catch (err) { toast(err.message?.includes('duplicate') ? 'Already enrolled for this month.' : 'Failed: ' + err.message); }
+  });
+
+  document.getElementById('visitOutcome').addEventListener('change', e => {
+    const converted = e.target.value === 'Converted';
+    document.getElementById('feedbackField').style.display = converted ? 'none' : 'block';
+    document.getElementById('rxDateField').style.display = converted ? 'block' : 'none';
+    document.getElementById('evidenceField').style.display = converted ? 'block' : 'none';
+    document.querySelector('#visitForm [name=feedback]').required = !converted;
+    document.querySelector('#visitForm [name=rxDate]').required = converted;
+    document.querySelector('#visitForm [name=evidence]').required = converted;
+  });
+
+  document.getElementById('visitForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const targetId = f.get('targetId');
+    const target = STATE.targets.find(t => t.id === targetId);
+    if (!target) { toast('Please select an enrolled target doctor.'); return; }
+    const outcome = f.get('outcome');
+    try {
+      const { error: vErr } = await supabase.from('visits').insert({
+        target_id: targetId, doctor_id: target.doctors.id, employee_id: ME.id,
+        visit_date: f.get('visitDate'), outcome, feedback: f.get('feedback') || null,
+      });
+      if (vErr) throw vErr;
+      if (outcome === 'Converted') {
+        const { error: cErr } = await supabase.from('conversions').insert({
+          doctor_id: target.doctors.id, employee_id: ME.id, source: 'Target',
+          rx_date: f.get('rxDate'), evidence_ref: f.get('evidence') || null,
+        });
+        if (cErr) throw cErr;
+        toast('Visit saved and conversion submitted for manager verification.');
+      } else {
+        toast('Visit report saved with doctor feedback.');
+      }
+      e.target.reset(); document.getElementById('visitOutcome').dispatchEvent(new Event('change'));
+      await refreshAll();
+    } catch (err) { toast(err.message?.includes('duplicate') ? 'A conversion already exists for this doctor.' : 'Failed: ' + err.message); }
+  });
+
+  document.getElementById('enrolMonth').addEventListener('change', loadWorkflow);
+}
+
+function subscribeRealtime() {
+  supabase.channel('employee-live')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'conversions', filter: `employee_id=eq.${ME.id}` }, refreshAll)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'notifications', filter: `recipient_id=eq.${ME.id}` }, loadNotifications)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'reward_dispatches', filter: `employee_id=eq.${ME.id}` }, loadRewards)
+    .subscribe();
+}
+</script>
+</body>
+</html>

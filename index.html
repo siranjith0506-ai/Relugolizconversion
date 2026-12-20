@@ -1,188 +1,115 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#262326">
-<title>Relugoliz Portal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RELUGOLIZ | Sign in</title>
 <style>
-:root{--ink:#262326;--red:#ed1c2b;--ok:#0a7d4a;--amb:#b4690e;--mut:#776f74;--bg:#f4f4f6;--line:#e4e1e4;--hd:'Bricolage Grotesque',system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}
-[hidden]{display:none!important}button,input,select,textarea{font:inherit;color:inherit}
-h2,h3{font-family:var(--hd);margin:0;letter-spacing:-.01em}h2{font-size:24px}h3{font-size:18px}p{margin:2px 0}.mut{color:var(--mut)}.err{color:var(--red)}
-.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer;background:#e8e5e8}.btn.p{background:var(--red);color:#fff}.btn.g{background:var(--ok);color:#fff}.btn.s{padding:7px 11px;font-size:13px}.btn:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sb{justify-content:space-between}.end{justify-content:flex-end;margin-top:14px}
-label{display:block;font-weight:600;font-size:12px;margin-top:10px}label input,label select,label textarea,.r3 input{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:400;font-size:14px}
-.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin-top:6px}
-#login{min-height:100vh;display:grid;place-items:center;background:var(--ink);padding:20px}
-#login form{background:#fff;border-radius:18px;padding:28px;width:min(380px,100%)}#login h2{font-size:30px}#login h2 b{color:var(--red)}
-header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;padding-top:calc(10px + env(safe-area-inset-top))}
-header .logo{font:800 20px var(--hd)}header .logo b{color:var(--red)}#who{margin-left:auto;text-align:right;line-height:1.2;font-size:13px}#who small{display:block;color:#b9b3b7;font-size:11px}
-#nav{display:flex;gap:4px;margin-left:18px}#nav button{background:none;border:0;color:#cfc9cd;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;position:relative}#nav button.on{background:#fff2;color:#fff}#nav i{font-style:normal;margin-right:6px}
-#nav em{font-style:normal;background:var(--red);color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-left:6px}#nav em:empty{display:none}
-#bell{position:relative;background:#fff2;border:0;border-radius:50%;width:38px;height:38px;color:#fff;cursor:pointer;font-size:17px}
-#bb{position:absolute;top:-4px;right:-4px;background:var(--red);border-radius:10px;font-size:11px;font-weight:700;padding:1px 6px}
-#bp{position:fixed;top:60px;right:14px;width:min(400px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 50px #0004;z-index:30}
-#bp .tabs{display:flex;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line)}#bp .tabs button{flex:1;border:0;background:none;padding:12px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}#bp .tabs .on{border-color:var(--red)}
-.ni{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:11px 14px;cursor:pointer}.ni.un{background:#fff4f4;border-left:4px solid var(--red)}.ni b{display:block}.ni small{color:var(--mut)}
-main{max-width:1100px;margin:auto;padding:20px 18px 40px}.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.strip{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0 16px}.strip i{height:12px;border-radius:3px;background:#dcd8dc}.strip i.approved{background:var(--ok)}.strip i.pending{background:repeating-linear-gradient(45deg,var(--amb) 0 4px,#e9b86b 4px 8px)}.strip i.rejected{background:var(--red)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}.kpi{background:#fff;border-radius:10px;padding:12px 14px}.kpi b{display:block;font:800 28px var(--hd)}.kpi span{color:var(--mut);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.card{background:#fff;border-radius:8px;padding:14px;border-left:5px solid #cfcacf}.card.approved{border-color:var(--ok)}.card.pending{border-color:var(--amb)}.card.rejected{border-color:var(--red)}.card.late{box-shadow:0 0 0 2px #ed1c2b55}.card+.card{margin-top:10px}.grid .card+.card{margin-top:0}
-.card .mini{display:flex;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:12px;margin:10px 0}.due{color:var(--red);font-weight:700}
-.chip{font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px;background:#e8e5e8}.chip.approved,.chip.converted{background:#dff3e8;color:var(--ok)}.chip.pending{background:#fbeccf;color:var(--amb)}.chip.rejected{background:#fde0e2;color:var(--red)}
-.empty{text-align:center;padding:34px 16px}.th{width:64px;height:64px;object-fit:cover;border-radius:6px;background:#ddd}
-.tabsb{display:flex;gap:6px;margin-bottom:12px}.tabsb button{border:0;background:#e8e5e8;border-radius:20px;padding:7px 14px;font-weight:700;cursor:pointer}.tabsb .on{background:var(--ink);color:#fff}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}th{color:var(--mut);font-weight:600}.wrap{overflow-x:auto}
-.bar{height:8px;background:#e4e1e4;border-radius:5px;min-width:90px}.bar i{display:block;height:100%;background:var(--red);border-radius:5px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters select{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
-#modal{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:flex-end;justify-content:center}.sheet{background:#fff;width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
-@media(min-width:720px){#modal{align-items:center}.sheet{border-radius:18px}}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}#toast.show{opacity:1}#toast.bad{background:var(--red)}
-@media(max-width:719px){#nav{position:fixed;bottom:0;left:0;right:0;margin:0;background:#fff;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0002}#nav button{color:var(--ink);flex:1;font-size:11px;padding:6px 2px}#nav button.on{background:#fde0e2;color:var(--red)}#nav i{display:block;margin:0;font-size:18px}main{padding-bottom:90px}#who small{display:none}#toast{bottom:100px}.r3{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<div id="login"><form id="lf"><h2>Relugoliz<b>.</b></h2><p class="mut">Conversion portal · sign in with your employee ID</p>
-<label>Username<input id="lu" autocomplete="username" required></label><label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
-<p id="le" class="err"></p><button class="btn p" style="width:100%;margin-top:10px">Sign in</button></form></div>
-<div id="app" hidden>
-<header><span class="logo">Relugoliz<b>.</b></span><nav id="nav"></nav><div id="who"></div>
-<button id="bell" aria-label="Notifications">🔔<span id="bb" hidden></span></button><button class="btn s" id="out">Sign out</button></header>
-<div id="bp" hidden></div><main id="main"></main></div>
-<div id="modal" hidden></div><div id="toast" role="status"></div>
-<script type="module">
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
-const sb=createClient('https://qhjjkhbxtahizasajtbu.supabase.co','sb_publishable_ssbOIk9cZ2wQPi5oLmOQpA_yQF1Rn50');
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ROLE={admin:'Admin',zonal_manager:'Zonal manager',regional_manager:'Regional manager',employee:'Field employee'};
-let me,mgr,page,tdocs=[],apTab='c',tm={by:'region',zone:'',region:''},rows=[],bt='n';
-const today=()=>new Date().toLocaleDateString('en-CA');
-const day=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'—';
-const ago=t=>{const h=(Date.now()-new Date(t))/36e5;return h<1?Math.max(1,Math.round(h*60))+' min':h<48?Math.round(h)+' h':Math.round(h/24)+' days'};
-const late=t=>(Date.now()-new Date(t))>48*36e5;
-const LBL={target:'Target',pending:'Pending',approved:'Converted',rejected:'Returned',non_target:'Non-target'};
-const chip=s=>`<span class="chip ${s}">${LBL[s]||s}</span>`;
-const kpi=(l,v)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
-function toast(m,bad){const t=$('#toast');t.textContent=m;t.className='show'+(bad?' bad':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',3600)}
-function modal(title,body,ok,label='Save',force){const m=$('#modal');m.innerHTML=`<form class="sheet"><h3>${title}</h3>${body}<div class="row end"><button type="button" class="btn" id="mx">Cancel</button><button class="btn p">${label}</button></div></form>`;m.hidden=false;$('#mx').hidden=!!force;$('#mx').onclick=()=>m.hidden=true;
- m.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await ok(new FormData(e.target));m.hidden=true}catch(x){toast(x.message||String(x),1);b.disabled=false}}}
-async function shrink(f){const bm=await createImageBitmap(f),k=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*k;c.height=bm.height*k;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.72))}
-async function upload(f){const path=`${me.id}/${crypto.randomUUID()}.jpg`,{error}=await sb.storage.from('conversion-proofs').upload(path,await shrink(f),{contentType:'image/jpeg'});if(error)throw error;return sb.storage.from('conversion-proofs').getPublicUrl(path).data.publicUrl}
+  :root{--red:#c92732;--navy:#262326;--muted:#667085;--bg:#f4f6f8}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;color:#20242a}
+  .card{background:#fff;border-radius:16px;box-shadow:0 10px 40px #0001;padding:34px;width:100%;max-width:380px}
+  .card h1{font-size:19px;margin:14px 0 2px;color:var(--navy)}
+  .card p.sub{color:var(--muted);margin:0 0 22px;font-size:12.5px}
+  label{display:block;font-size:12px;font-weight:700;color:#526174;margin:14px 0 6px}
+  input,select{width:100%;border:1px solid #d8dde3;border-radius:9px;padding:11px;font:inherit}
+  input:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px #c927321a}
+  button{width:100%;margin-top:20px;background:var(--red);color:#fff;border:0;border-radius:9px;padding:12px;font-weight:700;cursor:pointer;font-size:14px}
+  button:disabled{opacity:.6;cursor:default}
+  .msg{margin-top:14px;font-size:12.5px;padding:10px 12px;border-radius:8px}
+  .msg.error{background:#fceaea;color:#b4232b}
+  .msg.ok{background:#e7f5ed;color:#087b43}
+  .foot{text-align:center;margin-top:18px;font-size:11.5px;color:#9aa3af}
+  .foot a{color:var(--red);cursor:pointer;text-decoration:underline}
+  #bootstrap{display:none;margin-top:18px;padding-top:18px;border-top:1px dashed #e2e6ea}
+  #bootstrap p{font-size:11.5px;color:var(--muted);margin:0 0 4px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Relugoliz Conversion &amp; Reward Portal</h1>
+  <p class="sub">Sign in with the Login ID your HO Admin gave you.</p>
+  <form id="loginForm">
+    <label>Login ID</label>
+    <input type="text" id="loginId" required autocomplete="username" placeholder="e.g. SBO102">
+    <label>Password</label>
+    <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••">
+    <button type="submit" id="submitBtn">Sign in</button>
+  </form>
+  <div id="message"></div>
+  <div class="foot">First time here? Your Admin gives you a Login ID and a temporary password — no email required.
+    <br><a id="bootstrapLink" onclick="document.getElementById('bootstrap').style.display='block';this.style.display='none'">Setting this portal up for the first time? Create the first Admin account</a>
+  </div>
 
-/* ---------- sign in ---------- */
-$('#lf').onsubmit=async e=>{e.preventDefault();$('#le').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('#lu').value.trim().toLowerCase()+'@relugoliz.com',password:$('#lp').value+'##rlz'});if(error){$('#le').textContent='Wrong username or password. Check your employee ID and try again.';return}boot()};
-$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
-async function boot(){
- const {data:{session}}=await sb.auth.getSession();if(!session){$('#login').hidden=false;$('#app').hidden=true;return}
- const {data}=await sb.from('profiles').select('*').eq('id',session.user.id).single();me=data;mgr=['admin','zonal_manager','regional_manager'].includes(me.role);
- $('#login').hidden=true;$('#app').hidden=false;$('#who').innerHTML=`<b>${esc(me.full_name)}</b><small>${ROLE[me.role]} · ${esc(me.hq||me.region||'')}</small>`;
- buildNav();go(mgr?'approvals':'targets');realtime();badges();if(me.must_change_password===true)pwModal()}
-function pwModal(){modal('Set your own password','<p class="mut">Your first password was your employee ID. Choose a new one before you continue.</p><label>New password (8+ characters)<input name="p" type="password" minlength="8" required></label><label>Repeat password<input name="q" type="password" required></label>',async f=>{const p=f.get('p');if(p!==f.get('q'))throw Error('The two passwords do not match');if(p.toLowerCase()===me.username.toLowerCase())throw Error('Choose something other than your employee ID');const {error}=await sb.auth.updateUser({password:p+'##rlz'});if(error)throw error;await sb.rpc('mark_password_changed');toast('Password updated')},'Update password',true)}
+  <div id="bootstrap">
+    <p><b>One-time setup:</b> this only works before any employee exists in the system.</p>
+    <form id="bootstrapForm">
+      <label>Your name</label><input id="bName" required>
+      <label>Choose a Login ID</label><input id="bLoginId" required placeholder="e.g. ADMIN1">
+      <label>Choose a password</label><input id="bPassword" type="password" required minlength="6">
+      <button type="submit" id="bootstrapBtn">Create first Admin account</button>
+    </form>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="shared.js"></script>
+<script>
+(async () => {
+  // Already signed in? Skip straight to the right console.
+  const { session, me } = await getSessionAndProfile();
+  if (session && me) {
+    window.location.href = me.role === 'SBO' ? 'employee.html' : 'admin.html';
+  }
+})();
 
-/* ---------- navigation ---------- */
-const NAV=()=>mgr?[['approvals','✓','Approvals'],['team','▦','Team'],['rank','🏆','Ranking']]:[['targets','◎','Targets'],['visits','✎','Visits'],['conv','＋','Conversions'],['rank','🏆','Ranking']];
-function buildNav(){$('#nav').innerHTML=NAV().map(([k,i,l])=>`<button data-k="${k}"><i>${i}</i>${l}<em id="nb-${k}"></em></button>`).join('');$('#nav').onclick=e=>{const b=e.target.closest('button');b&&go(b.dataset.k)}}
-async function go(k){page=k;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('#bp').hidden=true;$('#main').innerHTML='<p class="mut">Loading…</p>';
- try{await ({targets:pgTargets,visits:pgVisits,conv:pgConv,approvals:pgApprovals,team:pgTeam,rank:pgRank})[k]()}catch(e){$('#main').innerHTML=`<p class="err">Could not load this page: ${esc(e.message)}</p>`}}
-async function loadT(){const {data}=await sb.rpc('get_my_target_doctors');tdocs=data||[]}
+function showMessage(text, kind) {
+  document.getElementById('message').innerHTML = `<div class="msg ${kind}">${esc(text)}</div>`;
+}
 
-/* ---------- target-doctor hub ---------- */
-const dst=d=>({approved:'approved',pending:'pending',rejected:'rejected'})[d.conversion_status]||'target';
-async function pgTargets(){
- const [,{data:pf}]=await Promise.all([loadT(),sb.rpc('get_performance')]);const s=(pf&&pf[0])||{};
- const n=tdocs.filter(d=>dst(d)==='approved').length;
- let h=`<div class="hd"><div><h2>My target doctors</h2><p class="mut">${tdocs.length?`${n} of ${tdocs.length} converted · plan ${esc(tdocs[0].plan_status)}`:'No plan for this month yet'}</p></div><div class="row"><button class="btn" id="bV">Log visit</button><button class="btn p" id="bC">Submit conversion</button></div></div>`;
- if(!tdocs.length)return $('#main').innerHTML=h+`<div class="card empty"><h3>Start this month's plan</h3><p class="mut">Add your 10 target doctors. Your approver reviews the plan, then each doctor appears here.</p><p><button class="btn p" id="bP" style="margin-top:12px">Create plan</button></p></div>`;
- h+=`<div class="strip" title="One segment per target doctor">${tdocs.map(d=>`<i class="${dst(d)}"></i>`).join('')}</div>`;
- h+=`<div class="kpis">${kpi('Approved this month',s.approved??0)}${kpi('Your target',s.target??0)}${kpi('Waiting for approval',s.pending??0)}${kpi('Gifts earned',s.gifts??0)}</div><div class="grid">`;
- h+=tdocs.map(d=>{const st=dst(d),fu=d.next_followup,due=fu&&new Date(fu)<=new Date(today());
-  return `<div class="card ${st}"><div class="row sb"><b>${esc(d.doctor_name)}</b>${chip(st)}</div><p class="mut">${esc([d.hospital,d.city].filter(Boolean).join(', ')||'No hospital added')}</p>
-  <div class="mini"><span>${d.visit_count} visit${d.visit_count==1?'':'s'}</span><span>Last visit ${day(d.last_visit)}</span><span class="${due?'due':''}">Follow-up ${day(fu)}</span></div>
-  <div class="row"><button class="btn s" data-v="${d.plan_doctor_id}">Log visit</button><button class="btn s p" data-c="${d.plan_doctor_id}" ${st==='approved'||st==='pending'?'disabled':''}>${st==='rejected'?'Submit again':'Convert'}</button></div></div>`}).join('')+'</div>';
- $('#main').innerHTML=h}
-function planModal(){modal('Create monthly plan','<p class="mut">Enter exactly 10 doctors.</p>'+Array.from({length:10},(_,i)=>`<div class="r3"><input name="n${i}" placeholder="Doctor ${i+1}" required><input name="h${i}" placeholder="Hospital"><input name="c${i}" placeholder="City"></div>`).join(''),
- async f=>{const d=Array.from({length:10},(_,i)=>({doctor_name:f.get('n'+i),hospital:f.get('h'+i),city:f.get('c'+i)}));const {error}=await sb.rpc('submit_plan',{p_doctors:d});if(error)throw error;toast('Plan sent for approval');go('targets')},'Send plan')}
-function visitModal(pid){modal('Log visit',`<label>Doctor<select name="d" id="vd">${tdocs.map(d=>`<option value="${d.plan_doctor_id}" ${d.plan_doctor_id===pid?'selected':''}>${esc(d.doctor_name)}</option>`).join('')}<option value="">Other doctor (not in my plan)</option></select></label>
- <label id="vo" hidden>Doctor name<input name="o"></label><div class="r2"><label>Visit date<input type="date" name="dt" value="${today()}" required></label><label>Next follow-up<input type="date" name="nf"></label></div>
- <label>Outcome<select name="oc"><option value="">Not set</option><option value="met">Met the doctor</option><option value="not_available">Doctor not available</option><option value="follow_up_needed">Follow-up needed</option><option value="prescription_promised">Prescription promised</option><option value="converted">Converted</option></select></label><label>Feedback<textarea name="fb" rows="3"></textarea></label>`,
- async f=>{const id=f.get('d'),r={visit_date:f.get('dt'),next_followup:f.get('nf')||null,outcome:f.get('oc')||null,feedback:f.get('fb')||null};
-  if(id){const d=tdocs.find(x=>x.plan_doctor_id===id);Object.assign(r,{plan_doctor_id:id,doctor_name:d.doctor_name,hospital:d.hospital})}else{const o=(f.get('o')||'').trim();if(!o)throw Error('Enter the doctor name');r.doctor_name=o}
-  const {error}=await sb.from('visits').insert(r);if(error)throw error;toast('Visit saved');go(page)},'Save visit');
- const sync=()=>$('#vo').hidden=!!$('#vd').value;$('#vd').onchange=sync;sync()}
-function convModal(pid){const o=tdocs.filter(d=>!['approved','pending'].includes(d.conversion_status));
- modal('Submit conversion',`<label>Doctor<select name="d" id="cd">${o.map(d=>`<option value="${d.plan_doctor_id}" ${d.plan_doctor_id===pid?'selected':''}>${esc(d.doctor_name)} (target)</option>`).join('')}<option value="">Non-target doctor</option></select></label>
- <label id="cn" hidden>Doctor name<input name="n"></label><div class="r2"><label>HQ<input name="hq" value="${esc(me.hq||'')}" required></label><label>Prescription date<input type="date" name="rx" value="${today()}" required></label></div>
- <label>Hospital or clinic<input name="ho"></label><label>Proof photo<input type="file" name="ph" accept="image/*" capture="environment" required></label>`,
- async f=>{const id=f.get('d'),file=f.get('ph');if(!file||!file.size)throw Error('Attach a proof photo');const r={hq:f.get('hq'),hospital:f.get('ho')||null,rx_date:f.get('rx')};
-  if(id){const d=tdocs.find(x=>x.plan_doctor_id===id);Object.assign(r,{doctor_name:d.doctor_name,plan_doctor_id:id,conversion_type:'target'})}else{const n=(f.get('n')||'').trim();if(!n)throw Error('Enter the doctor name');Object.assign(r,{doctor_name:n,conversion_type:'non_target'})}
-  r.photo_url=await upload(file);const {error}=await sb.from('conversions').insert(r);if(error)throw error;toast('Sent to your approver');go(page)},'Send for approval');
- const sync=()=>$('#cn').hidden=!!$('#cd').value;$('#cd').onchange=sync;sync()}
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Signing in…';
+  const email = loginIdToEmail(document.getElementById('loginId').value);
+  const password = document.getElementById('password').value;
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    showMessage('Login ID or password is incorrect.', 'error');
+    btn.disabled = false; btn.textContent = 'Sign in';
+    return;
+  }
+  const { data: me } = await supabase.from('employees').select('role').eq('auth_user_id', data.user.id).maybeSingle();
+  if (!me) {
+    showMessage('Signed in, but no employee record is linked to this Login ID yet. Ask your HO Admin to add you.', 'error');
+    btn.disabled = false; btn.textContent = 'Sign in';
+    return;
+  }
+  showMessage('Signed in — redirecting…', 'ok');
+  window.location.href = me.role === 'SBO' ? 'employee.html' : 'admin.html';
+});
 
-/* ---------- visits and my conversions ---------- */
-async function pgVisits(){await loadT();const {data,error}=await sb.from('visits').select('*').order('visit_date',{ascending:false}).limit(60);if(error)throw error;
- $('#main').innerHTML=`<div class="hd"><div><h2>Visits</h2><p class="mut">Your last ${data.length} visits</p></div><button class="btn p" id="bV">Log visit</button></div>`+(data.length?`<div class="wrap"><table><tr><th>Date</th><th>Doctor</th><th>Outcome</th><th>Feedback</th><th>Next follow-up</th></tr>${data.map(v=>`<tr><td>${day(v.visit_date)}</td><td>${esc(v.doctor_name)}${v.plan_doctor_id?' ':' <span class="mut">(not in plan)</span>'}</td><td>${esc((v.outcome||'').replace(/_/g,' '))}</td><td>${esc(v.feedback||'')}</td><td>${day(v.next_followup)}</td></tr>`).join('')}</table></div>`:'<div class="card empty"><p class="mut">No visits yet. Log your first visit.</p></div>')}
-async function pgConv(){await loadT();const {data,error}=await sb.from('conversions').select('*').order('submitted_at',{ascending:false}).limit(60);if(error)throw error;
- $('#main').innerHTML=`<div class="hd"><div><h2>My conversions</h2><p class="mut">${data.filter(c=>c.status==='approved').length} approved</p></div><button class="btn p" id="bC">Submit conversion</button></div>`+(data.length?data.map(c=>`<div class="card ${c.status}"><div class="row sb"><div class="row"><a href="${esc(c.photo_url)}" target="_blank" rel="noopener"><img class="th" src="${esc(c.photo_url)}" alt="Proof photo"></a><div><b>${esc(c.doctor_name)}</b> ${chip(c.conversion_type)}<p class="mut">${esc(c.hq||'')} · submitted ${day(c.submitted_at)}</p></div></div>${chip(c.status)}</div>${c.status==='rejected'?`<p class="err" style="margin-top:8px">Returned: ${esc(c.review_note||'please check and resubmit')}</p><button class="btn s p" data-fix="${c.id}" style="margin-top:6px">Fix and resubmit</button>`:''}</div>`).join(''):'<div class="card empty"><p class="mut">No conversions yet.</p></div>')}
-function fixModal(id){modal('Fix and resubmit','<label>New proof photo (optional)<input type="file" name="ph" accept="image/*" capture="environment"></label><label>Prescription date (optional)<input type="date" name="rx"></label>',async f=>{const u={status:'pending'},file=f.get('ph');if(file&&file.size)u.photo_url=await upload(file);if(f.get('rx'))u.rx_date=f.get('rx');const {error}=await sb.from('conversions').update(u).eq('id',id);if(error)throw error;toast('Sent to your approver again');go('conv')},'Resubmit')}
-
-/* ---------- approver inbox ---------- */
-async function pgApprovals(){
- const [c,p]=await Promise.all([sb.from('conversions').select('*').eq('status','pending').order('queued_at'),sb.from('monthly_plans').select('*,plan_doctors(*)').eq('status','pending').order('submitted_at')]);
- if(c.error)throw c.error;const cv=c.data||[],pl=p.data||[],ids=[...new Set([...cv,...pl].map(x=>x.employee_id))];
- const {data:pr}=ids.length?await sb.from('profiles').select('id,full_name,hq').in('id',ids):{data:[]};const nm=Object.fromEntries((pr||[]).map(x=>[x.id,x]));
- const who=id=>`${esc(nm[id]?.full_name||'Employee')} · ${esc(nm[id]?.hq||'')}`;const nLate=cv.filter(x=>late(x.queued_at)).length;
- $('#nb-approvals').textContent=cv.length+pl.length||'';
- let h=`<div class="hd"><div><h2>Approvals</h2><p class="mut">${cv.length+pl.length?`${cv.length+pl.length} waiting${nLate?` · <b class="due">${nLate} waiting over 48 hours</b>`:''}`:'Nothing waiting. You are all caught up.'}</p></div></div>
- <div class="tabsb"><button data-tab="c" class="${apTab==='c'?'on':''}">Conversions (${cv.length})</button><button data-tab="p" class="${apTab==='p'?'on':''}">Monthly plans (${pl.length})</button></div>`;
- if(apTab==='c')h+=cv.map(x=>`<div class="card pending ${late(x.queued_at)?'late':''}"><div class="row sb"><div><b>${esc(x.doctor_name)}</b> ${chip(x.conversion_type)}<p class="mut">${who(x.employee_id)}</p></div><span class="${late(x.queued_at)?'due':'mut'}">${ago(x.queued_at)} waiting</span></div>
-  <div class="row" style="margin:10px 0"><a href="${esc(x.photo_url)}" target="_blank" rel="noopener"><img class="th" src="${esc(x.photo_url)}" alt="Proof photo"></a><div class="mut">Prescription ${day(x.rx_date)}<br>${esc(x.hospital||'')}${x.plan_doctor_id?'<br>Linked to monthly plan':''}</div></div>
-  <div class="row"><button class="btn g" data-a="${x.id}">Approve</button><button class="btn" data-r="${x.id}">Return</button></div></div>`).join('')||'<div class="card empty"><p class="mut">No conversions waiting.</p></div>';
- else h+=pl.map(x=>`<div class="card pending"><div class="row sb"><div><b>${who(x.employee_id)}</b><p class="mut">${esc(x.month)} plan · ${x.plan_doctors.length} doctors</p></div><span class="mut">${ago(x.submitted_at)} waiting</span></div>
-  <p class="mut" style="margin:8px 0">${x.plan_doctors.map(d=>esc(d.doctor_name)).join(', ')}</p><div class="row"><button class="btn g" data-pa="${x.id}">Approve plan</button><button class="btn" data-pr="${x.id}">Return</button></div></div>`).join('')||'<div class="card empty"><p class="mut">No plans waiting.</p></div>';
- $('#main').innerHTML=h}
-async function review(tbl,id,u){const {data,error}=await sb.from(tbl).update(u).eq('id',id).select('id');if(error)throw error;if(!data.length)throw Error('You cannot review this item, or it was already reviewed');toast(u.status==='approved'?'Approved':'Returned to the employee');go('approvals');badges()}
-function retModal(tbl,id){modal('Return with a reason','<label>What should the employee fix?<textarea name="n" rows="3" required></textarea></label>',f=>review(tbl,id,{status:'rejected',review_note:f.get('n').trim()}),'Return')}
-
-/* ---------- team view ---------- */
-async function pgTeam(){const [{data:d,error},{data:r}]=await Promise.all([sb.rpc('get_manager_dashboard'),sb.rpc('get_performance')]);if(error)throw error;rows=(r||[]).filter(x=>x.is_active);
- $('#main').innerHTML=`<div class="hd"><div><h2>Team performance</h2><p class="mut">This month · conversions approved against target</p></div></div><div class="kpis">${kpi('Target',d.monthly_target)}${kpi('Approved',d.verified)}${kpi('Achievement',d.achievement_pct+'%')}${kpi('Waiting',(d.pending||0)+(d.pending_plans||0))}${kpi('Over 48 hours',d.overdue||0)}${kpi('Gifts earned',d.rewards_earned)}</div><div id="tf"></div><div id="tt"></div>`;drawTeam()}
-function drawTeam(){const zs=[...new Set(rows.map(x=>x.zone))].filter(Boolean).sort(),rs=[...new Set(rows.filter(x=>!tm.zone||x.zone===tm.zone).map(x=>x.region))].filter(Boolean).sort();
- const opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
- $('#tf').innerHTML=`<div class="filters"><select data-f="by">${[['zone','By zone'],['region','By region'],['hq','By HQ'],['full_name','By employee']].map(([k,l])=>`<option value="${k}" ${tm.by===k?'selected':''}>${l}</option>`).join('')}</select><select data-f="zone"><option value="">All zones</option>${opt(zs,tm.zone)}</select><select data-f="region"><option value="">All regions</option>${opt(rs,tm.region)}</select></div>`;
- const f=rows.filter(x=>(!tm.zone||x.zone===tm.zone)&&(!tm.region||x.region===tm.region)),g={};
- f.forEach(x=>{const k=x[tm.by]||'Unassigned',a=g[k]||(g[k]={k,n:0,t:0,a:0,p:0,v:0,np:0,hq:x.hq});a.n++;a.t+=x.target;a.a+=x.approved;a.p+=x.pending;a.v+=x.visits;if(!x.plan_status)a.np++});
- const L=Object.values(g).sort((a,b)=>b.a-a.a);
- $('#tt').innerHTML=`<div class="wrap"><table><tr><th>${tm.by==='full_name'?'Employee':tm.by==='hq'?'HQ':tm.by[0].toUpperCase()+tm.by.slice(1)}</th><th>People</th><th>Approved / target</th><th></th><th>Waiting</th><th>Visits</th><th>No plan yet</th></tr>${L.map(a=>`<tr><td><b>${esc(a.k)}</b>${tm.by==='full_name'?` <span class="mut">${esc(a.hq||'')}</span>`:''}</td><td>${a.n}</td><td>${a.a} / ${a.t}</td><td><div class="bar"><i style="width:${a.t?Math.min(100,a.a/a.t*100):0}%"></i></div></td><td>${a.p}</td><td>${a.v}</td><td class="${a.np?'due':''}">${a.np||'—'}</td></tr>`).join('')}</table></div>`}
-async function pgRank(){const {data,error}=await sb.rpc('get_leaderboard');if(error)throw error;
- $('#main').innerHTML=`<div class="hd"><div><h2>Ranking</h2><p class="mut">Approved conversions, all time</p></div></div>`+(data.length?data.slice(0,40).map((x,i)=>`<div class="card ${x.employee_id===me.id?'approved':''}"><div class="row sb"><span><b>${i+1}.</b> ${esc(x.full_name)} <span class="mut">${esc(x.hq||'')}</span></span><b>${x.approved_count}</b></div></div>`).join(''):'<div class="card empty"><p class="mut">No approved conversions yet.</p></div>')}
-
-/* ---------- notification bell ---------- */
-async function badges(){const {data}=await sb.rpc('get_badges');if(!data)return;const n=data.notifications||0,f=data.feed||0,t=n+f,b=$('#bb');b.textContent=t>99?'99+':t;b.hidden=!t;$('#bp').dataset.n=n;$('#bp').dataset.f=f;
- if(mgr){const {count}=await sb.from('conversions').select('id',{count:'exact',head:true}).eq('status','pending');const e=$('#nb-approvals');if(e)e.textContent=count||''}}
-async function bellDraw(){const [n,f]=await Promise.all([sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(25),sb.from('activity_feed').select('*').order('created_at',{ascending:false}).limit(25)]);
- const nd=n.data||[],fd=f.data||[],un=nd.filter(x=>!x.is_read).length;
- $('#bp').innerHTML=`<div class="tabs"><button data-bt="n" class="${bt==='n'?'on':''}">My alerts${un?` (${un})`:''}</button><button data-bt="f" class="${bt==='f'?'on':''}">Team wins</button></div>`+
- (bt==='n'?(un?'<button class="btn s" data-readall style="margin:8px 14px">Mark all read</button>':'')+(nd.map(x=>`<button class="ni ${x.is_read?'':'un'}" data-n="${x.id}" data-l="${esc(x.link_page||'')}"><b>${esc(x.title)}</b>${x.body?`<span>${esc(x.body)}</span>`:''}<small>${ago(x.created_at)} ago</small></button>`).join('')||'<p class="mut" style="padding:18px">No alerts yet.</p>'):
- (fd.map(x=>`<div class="ni"><b>${esc(x.message)}</b><small>${ago(x.created_at)} ago</small></div>`).join('')||'<p class="mut" style="padding:18px">No team wins yet.</p>'));
- if(bt==='f'){await sb.rpc('mark_feed_seen');badges()}}
-$('#bell').onclick=()=>{const p=$('#bp');p.hidden=!p.hidden;if(!p.hidden)bellDraw()};
-$('#bp').onclick=async e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.bt){bt=t.dataset.bt;return bellDraw()}
- if(t.hasAttribute('data-readall')){await sb.from('notifications').update({is_read:true}).eq('is_read',false);badges();return bellDraw()}
- if(t.dataset.n){await sb.from('notifications').update({is_read:true}).eq('id',t.dataset.n);const M={approvals:'approvals',plan:'targets',visits:'visits',doctors:'conv',rewards:'rank',rewardTracker:'rank'},k=M[t.dataset.l];badges();if(k&&NAV().some(x=>x[0]===k))go(k);else bellDraw()}};
-document.addEventListener('click',e=>{if(!e.target.closest('#bp,#bell'))$('#bp').hidden=true});
-function realtime(){sb.channel('rlz').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`user_id=eq.${me.id}`},p=>{toast('🔔 '+p.new.title);badges();if(page==='approvals')go('approvals');if(!$('#bp').hidden)bellDraw()})
- .on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_feed'},p=>{if(p.new.actor_id!==me.id)toast(p.new.message);badges()}).subscribe()}
-
-/* ---------- page actions ---------- */
-$('#main').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(t.id==='bV')visitModal();else if(t.id==='bC')convModal();else if(t.id==='bP')planModal();
- else if(d.v)visitModal(d.v);else if(d.c)convModal(d.c);else if(d.fix)fixModal(d.fix);
- else if(d.a)review('conversions',d.a,{status:'approved'}).catch(x=>toast(x.message,1));else if(d.r)retModal('conversions',d.r);
- else if(d.pa)review('monthly_plans',d.pa,{status:'approved'}).catch(x=>toast(x.message,1));else if(d.pr)retModal('monthly_plans',d.pr);
- else if(d.tab){apTab=d.tab;go('approvals')}};
-$('#main').onchange=e=>{const f=e.target.dataset.f;if(f){tm[f]=e.target.value;if(f==='zone')tm.region='';drawTeam()}};
-boot();
-</script></body></html>
+document.getElementById('bootstrapForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('bootstrapBtn');
+  btn.disabled = true; btn.textContent = 'Creating…';
+  const { data, error } = await supabase.functions.invoke('admin-create-employee', {
+    body: {
+      action: 'create',
+      name: document.getElementById('bName').value.trim(),
+      loginId: document.getElementById('bLoginId').value.trim(),
+      password: document.getElementById('bPassword').value,
+      role: 'ADMIN',
+    },
+  });
+  btn.disabled = false; btn.textContent = 'Create first Admin account';
+  if (error || data?.error) {
+    showMessage(data?.error || error.message, 'error');
+    return;
+  }
+  showMessage('Admin account created — sign in above with that Login ID.', 'ok');
+  document.getElementById('bootstrapForm').reset();
+  document.getElementById('bootstrap').style.display = 'none';
+  document.getElementById('bootstrapLink').style.display = 'inline';
+});
+</script>
+</body>
+</html>
