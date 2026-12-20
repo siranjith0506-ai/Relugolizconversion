@@ -46,6 +46,8 @@ textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px
       <div class="stat"><div class="stat-top">Gifts earned <span class="stat-icon">♧</span></div><strong id="myGiftsBig">0</strong><small>Based on approved conversions</small></div>
       <div class="stat"><div class="stat-top">Awaiting approval <span class="stat-icon">◷</span></div><strong id="myPendingBig">0</strong><small>Submitted for RBM verification</small></div>
       <div class="stat"><div class="stat-top">This month's target <span class="stat-icon">◎</span></div><strong id="myTargetBig">—</strong><small>Set by HO Admin</small></div>
+      <div class="stat"><div class="stat-top">Relugoliz conversions <span class="stat-icon">℞</span></div><strong id="myRelugolizBig">0</strong><small>Approved, Relugoliz or Both</small></div>
+      <div class="stat"><div class="stat-top">Elgoliz conversions <span class="stat-icon">℞</span></div><strong id="myElgolizBig">0</strong><small>Approved, Elgoliz or Both</small></div>
     </div>
     <div class="layout">
       <div class="panel"><div class="panel-head"><div><h2>My monthly conversion target</h2><div class="sub" id="meLabel">—</div></div><span class="tag pending" id="targetStatus">In progress</span></div>
@@ -90,43 +92,50 @@ textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px
   </section>
 
   <section id="workflow" class="section">
-    <div class="heading"><div><div class="eyebrow">Monthly field execution</div><h1>Monthly Doctor Plan &amp; Visit Reports</h1><p>Enroll target doctors at the beginning of the month and submit an update after every visit.</p></div><span class="tag approved" id="planMonthLabel">Current month</span></div>
+    <div class="heading"><div><div class="eyebrow">Monthly field execution</div><h1>Monthly Doctor Plan &amp; Visit Reports</h1><p>Enroll target doctors at the beginning of the month, get your RBM's approval, then log visits.</p></div><span class="tag approved" id="planMonthLabel">Current month</span></div>
     <div class="cards">
       <div class="stat"><div class="stat-top">Target doctors enrolled</div><strong id="enrolledCount">0</strong><small>Doctors in this month's plan</small></div>
       <div class="stat"><div class="stat-top">Visits reported</div><strong id="visitCount">0</strong><small>Visit reports submitted</small></div>
       <div class="stat"><div class="stat-top">Converted from target list</div><strong id="targetConvertedCount">0</strong><small>Submitted for verification</small></div>
       <div class="stat"><div class="stat-top">Non-target conversions</div><strong id="nonTargetCount">0</strong><small>Additional doctor conversions</small></div>
     </div>
+    <div class="panel" id="planStatusPanel" style="margin:18px 0"><div class="panel-head"><div><h2>Monthly plan status</h2><div class="sub" id="planStatusSub">—</div></div><span class="tag pending" id="planStatusTag">Draft</span></div>
+      <div class="notice" id="planDecisionNote" style="display:none"></div>
+    </div>
     <div class="layout" style="margin-top:18px;align-items:start">
-      <div class="panel"><div class="panel-head"><div><h2>1. Enrol target doctors</h2><div class="sub">Complete this plan at the beginning of each month.</div></div></div>
-        <form id="enrolForm"><div class="formgrid">
-          <div class="field"><label>Campaign month *</label><input type="month" name="month" id="enrolMonth" required></div>
-          <div class="field"><label>Doctor name *</label><input name="doctor" required placeholder="Dr. Full Name"></div>
-          <div class="field"><label>Specialty *</label><select name="specialty"><option>Gynaecologist</option><option>Obstetrician &amp; Gynaecologist</option><option>Other</option></select></div>
-          <div class="field"><label>HQ *</label><input name="hq" id="enrolHq" required></div>
-        </div><button class="btn primary" style="margin-top:14px">＋ Add to monthly target list</button></form>
+      <div class="panel" id="enrolPanel"><div class="panel-head"><div><h2>1. Enrol target doctors</h2><div class="sub">Aim for 10 doctors, then submit for your RBM's approval.</div></div><button type="button" class="btn secondary" id="toggleEnrolBtn" style="display:none" onclick="toggleEnrolCard()">View / edit</button></div>
+        <div id="enrolCardBody">
+          <form id="enrolForm"><div class="formgrid">
+            <div class="field"><label>Campaign month *</label><input type="month" name="month" id="enrolMonth" required></div>
+            <div class="field"><label>Doctor name *</label><input name="doctor" required placeholder="Dr. Full Name"></div>
+            <div class="field"><label>Specialty *</label><select name="specialty"><option>Gynaecologist</option><option>Obstetrician &amp; Gynaecologist</option><option>Other</option></select></div>
+            <div class="field"><label>HQ *</label><input name="hq" id="enrolHq" required></div>
+            <div class="field"><label>Targeted brand *</label><select name="targetBrand" required><option value="">Select brand</option><option>Relugoliz</option><option>Elgoliz</option><option>Both</option></select></div>
+            <div class="field"><label>Expected monthly potential qty *</label><input type="number" min="1" name="potentialQty" required></div>
+            <div class="field full"><label>Strategic reason / opportunity (optional)</label><input name="strategicReason" placeholder="Why this doctor is a good conversion opportunity"></div>
+          </div><button class="btn primary" style="margin-top:14px">＋ Add to monthly target list</button></form>
+          <div class="panel tablepanel" style="margin-top:16px;box-shadow:none;border:1px solid var(--line)"><table><thead><tr><th>Doctor</th><th>Brand</th><th>Potential qty</th><th>HQ</th></tr></thead><tbody id="targetDoctorRows"></tbody></table></div>
+          <div id="submitPlanWrap" style="margin-top:14px;display:flex;align-items:center;gap:12px">
+            <button type="button" class="btn primary" id="submitPlanBtn" onclick="submitPlan()">Submit plan for RBM approval</button>
+            <span class="sub" id="submitPlanHint"></span>
+          </div>
+        </div>
+        <div id="enrolCollapsedSummary" style="display:none"></div>
       </div>
       <div class="panel"><div class="panel-head"><div><h2>2. Submit doctor visit report</h2><div class="sub">Submit a report after every visit, whether converted or not.</div></div></div>
+        <div class="notice" id="visitLockedNotice" style="display:none">Your monthly plan must be <b>Approved</b> by your RBM before you can log visits against it.</div>
         <form id="visitForm"><div class="formgrid">
           <div class="field full"><label>Target doctor *</label><select name="targetId" id="visitDoctorSelect" required><option value="">Select enrolled doctor</option></select></div>
           <div class="field"><label>Visit date *</label><input type="date" name="visitDate" required></div>
-          <div class="field"><label>Visit outcome *</label><select name="outcome" id="visitOutcome" required><option value="">Select outcome</option><option value="Not converted">Not converted</option><option value="Converted">Converted</option></select></div>
-          <div class="field full" id="feedbackField"><label>Doctor feedback / reason not converted *</label><textarea name="feedback" rows="3"></textarea></div>
-          <div class="field" id="rxDateField" style="display:none"><label>First prescription date *</label><input type="date" name="rxDate"></div>
-          <div class="field" id="evidenceField" style="display:none"><label>Evidence reference *</label><input name="evidence" placeholder="Internal Rx report / reference ID"></div>
-        </div><button class="btn primary" style="margin-top:14px">Submit visit report</button></form>
+          <div class="field"><label>Brand discussed *</label><select name="brandDiscussed" required><option value="">Select brand</option><option>Relugoliz</option><option>Elgoliz</option><option>Both</option></select></div>
+          <div class="field"><label>Conversion status *</label><select name="conversionStatus" id="visitOutcome" required><option value="">Select status</option><option value="Converted">Converted</option><option value="Not Converted">Not Converted</option><option value="Follow-up Required">Follow-up Required</option></select></div>
+          <div class="field" id="timelineField" style="display:none"><label>Expected conversion timeline</label><input name="timeline" placeholder="e.g. within 2 weeks"></div>
+          <div class="field" id="followupField" style="display:none"><label>Next follow-up date</label><input type="date" name="nextFollowup"></div>
+          <div class="field full"><label>Doctor's feedback *</label><textarea name="feedback" rows="2" required></textarea></div>
+          <div class="field full"><label>Remarks</label><textarea name="remarks" rows="2"></textarea></div>
+        </div><button class="btn primary" style="margin-top:14px" id="visitSubmitBtn">Submit visit report</button></form>
       </div>
     </div>
-    <div class="panel" style="margin-top:18px"><div class="panel-head"><div><h2>3. Non-target doctor conversion</h2><div class="sub">Record a first-time Relugoliz prescriber who was not included in this month's target list.</div></div><span class="tag pending">Additional conversion</span></div>
-      <form id="nonTargetForm"><div class="formgrid">
-        <div class="field"><label>Doctor name *</label><input name="doctor" required placeholder="Dr. Full Name"></div>
-        <div class="field"><label>Specialty *</label><select name="specialty"><option>Gynaecologist</option><option>Obstetrician &amp; Gynaecologist</option><option>Other</option></select></div>
-        <div class="field"><label>HQ *</label><input name="hq" id="nonTargetHq" required></div>
-        <div class="field"><label>First prescription date *</label><input type="date" name="rxDate" required></div>
-        <div class="field"><label>Evidence reference *</label><input name="evidence" required placeholder="Internal Rx report / reference ID"></div>
-      </div><button class="btn primary" style="margin-top:14px">＋ Submit non-target conversion</button></form>
-    </div>
-    <div class="panel tablepanel" style="margin-top:18px"><div class="panel-head"><div><h2>My monthly target doctor list</h2></div></div><table><thead><tr><th>Doctor</th><th>Specialty</th><th>HQ</th><th>Visits</th><th>Latest outcome</th></tr></thead><tbody id="targetDoctorRows"></tbody></table></div>
   </section>
 
   <section id="doctors" class="section"><div class="heading"><div><div class="eyebrow">My conversion activity</div><h1>My Doctor Conversions</h1><p>Submit a newly converted doctor and track your approval status.</p></div><button class="btn primary" onclick="openModal()">＋ Submit New Conversion</button></div>
@@ -138,15 +147,38 @@ textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px
 </main>
 </div>
 
-<div class="modalback" id="modal"><div class="modal"><h2>Register doctor conversion</h2><p>Enter doctor and first-prescription details. The submission will remain pending until manager verification.</p>
-  <form id="doctorForm"><div class="formgrid">
-    <div class="field"><label>Doctor name *</label><input name="doctor" required placeholder="Dr. Full Name"></div>
-    <div class="field"><label>Specialty</label><select name="specialty"><option>Gynaecologist</option><option>Obstetrician &amp; Gynaecologist</option><option>Other</option></select></div>
-    <div class="field"><label>HQ *</label><input name="hq" id="modalHq" required></div>
-    <div class="field"><label>First prescription date *</label><input type="date" name="date" required></div>
-    <div class="field"><label>Evidence reference</label><input name="evidence" placeholder="Internal reference / report ID"></div>
-    <div class="field full"><label><input type="checkbox" required style="width:auto"> I confirm this is a new Relugoliz prescriber and the entry contains no patient-identifiable information.</label></div>
-  </div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary" type="submit">Submit for approval</button></div></form>
+<div class="modalback" id="modal"><div class="modal" style="width:min(620px,100%)"><h2>Register doctor conversion</h2><p>Choose the doctor category first — the submission stays pending until your manager verifies it.</p>
+  <div class="formgrid" style="margin-bottom:14px">
+    <button type="button" class="btn" id="catTargetBtn" onclick="setModalCategory('Target')" style="background:#edf2f7;color:var(--navy)">Target Doctor</button>
+    <button type="button" class="btn" id="catNonTargetBtn" onclick="setModalCategory('Non-Target')" style="background:#edf2f7;color:var(--navy)">Non-Target Doctor</button>
+  </div>
+  <form id="doctorForm">
+    <div id="targetCatFields" style="display:none">
+      <div class="formgrid">
+        <div class="field full"><label>Doctor (from your approved plan) *</label><select name="targetId" id="convTargetSelect"><option value="">Select doctor</option></select></div>
+        <div class="field"><label>HQ</label><input id="convTargetHq" readonly></div>
+        <div class="field"><label>Targeted brand</label><input id="convTargetBrand" readonly></div>
+      </div>
+    </div>
+    <div id="nonTargetCatFields" style="display:none">
+      <div class="formgrid">
+        <div class="field"><label>Doctor name *</label><input name="doctor" placeholder="Dr. Full Name"></div>
+        <div class="field"><label>Specialty</label><select name="specialty"><option>Gynaecologist</option><option>Obstetrician &amp; Gynaecologist</option><option>Other</option></select></div>
+        <div class="field full"><label>HQ *</label><input name="hq" id="modalHq"></div>
+        <div class="field"><label>Targeted brand *</label><select name="targetBrandManual"><option value="">Select brand</option><option>Relugoliz</option><option>Elgoliz</option><option>Both</option></select></div>
+        <div class="field"><label>Expected potential qty</label><input type="number" min="0" name="potentialQtyManual"></div>
+      </div>
+    </div>
+    <div class="formgrid" id="commonConvFields" style="display:none;margin-top:4px">
+      <div class="field"><label>Actual conversion brand *</label><select name="convertedBrand" id="convertedBrandSelect" required><option value="">Select brand</option><option>Relugoliz</option><option>Elgoliz</option><option>Both</option></select></div>
+      <div class="field"><label>Conversion date *</label><input type="date" name="date" required></div>
+      <div class="field" id="qtyRelugolizField" style="display:none"><label>Converted qty — Relugoliz *</label><input type="number" min="0" name="qtyRelugoliz"></div>
+      <div class="field" id="qtyElgolizField" style="display:none"><label>Converted qty — Elgoliz *</label><input type="number" min="0" name="qtyElgoliz"></div>
+      <div class="field" id="qtySingleField" style="display:none"><label>Converted quantity *</label><input type="number" min="0" name="qtySingle"></div>
+      <div class="field full"><label>Remarks</label><textarea name="remarks" rows="2"></textarea></div>
+      <div class="field full"><label><input type="checkbox" required style="width:auto"> I confirm this is a new prescriber and the entry contains no patient-identifiable information.</label></div>
+    </div>
+  <div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary" type="submit" id="convSubmitBtn" style="display:none">Submit for approval</button></div></form>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -154,7 +186,8 @@ textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px
 <script src="shared.js"></script>
 <script>
 let ME = null;
-let STATE = { conversions: [], targets: [], visits: [], rewards: [], notifications: [], settings: { conversions_per_gift: 5, monthly_target_per_sbo: 5 } };
+let STATE = { conversions: [], targets: [], visits: [], rewards: [], notifications: [], plan: null, settings: { conversions_per_gift: 5, monthly_target_per_sbo: 5 } };
+let modalCategory = null;
 
 (async function init() {
   ME = await requireRole(['SBO']);
@@ -163,7 +196,7 @@ let STATE = { conversions: [], targets: [], visits: [], rewards: [], notificatio
   document.getElementById('userMeta').textContent = (ME.hq || '—') + ' · ' + ME.role;
   document.getElementById('avatarLetter').textContent = (ME.name || '?').trim()[0].toUpperCase();
   document.getElementById('meLabel').textContent = ME.name + ' · ' + (ME.hq || '—');
-  ['enrolHq','nonTargetHq','modalHq'].forEach(id => document.getElementById(id).value = ME.hq || '');
+  ['enrolHq','modalHq'].forEach(id => document.getElementById(id).value = ME.hq || '');
   document.getElementById('enrolMonth').value = currentMonthStr();
   document.querySelectorAll('.nav button[data-page]').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
   wireForms();
@@ -191,7 +224,7 @@ async function refreshAll() {
 
 async function loadConversions() {
   const { data, error } = await supabase.from('conversions')
-    .select('id,doctor_id,source,rx_date,evidence_ref,status,created_at,doctors(name,specialty,hq)')
+    .select('id,doctor_id,source,doctor_category,target_brand,potential_qty,converted_brand,qty_relugoliz,qty_elgoliz,rx_date,evidence_ref,notes,status,created_at,doctors(name,specialty,hq)')
     .eq('employee_id', ME.id).order('created_at', { ascending: false });
   if (error) { console.error(error); return; }
   STATE.conversions = data || [];
@@ -199,12 +232,27 @@ async function loadConversions() {
 
 async function loadWorkflow() {
   const month = document.getElementById('enrolMonth').value || currentMonthStr();
+  const monthDate = month + '-01';
+
+  // Find this month's plan, or create a fresh Draft one.
+  let { data: plan } = await supabase.from('monthly_plans')
+    .select('*').eq('employee_id', ME.id).eq('campaign_month', monthDate).maybeSingle();
+  if (!plan) {
+    const { data: created, error } = await supabase.from('monthly_plans')
+      .insert({ employee_id: ME.id, campaign_month: monthDate, status: 'Draft' })
+      .select('*').single();
+    if (error) { console.error(error); }
+    plan = created;
+  }
+  STATE.plan = plan;
+
   const { data: targets } = await supabase.from('monthly_targets')
-    .select('id,campaign_month,doctors(id,name,specialty,hq)')
-    .eq('employee_id', ME.id).eq('campaign_month', month + '-01');
+    .select('id,campaign_month,target_brand,potential_qty,strategic_reason,doctors(id,name,specialty,hq)')
+    .eq('employee_id', ME.id).eq('campaign_month', monthDate);
   STATE.targets = targets || [];
+
   const { data: visits } = await supabase.from('visits')
-    .select('id,target_id,visit_date,outcome,feedback,doctors(name)')
+    .select('id,target_id,visit_date,outcome,feedback,remarks,brand_discussed,conversion_status,expected_conversion_timeline,next_followup_date,doctors(name)')
     .eq('employee_id', ME.id).order('visit_date', { ascending: false });
   STATE.visits = visits || [];
   renderWorkflow();
@@ -251,6 +299,8 @@ function renderDashboard() {
   document.getElementById('myApprovedBig').textContent = approved.length;
   document.getElementById('myGiftsBig').textContent = gifts;
   document.getElementById('myPendingBig').textContent = pending.length;
+  document.getElementById('myRelugolizBig').textContent = approved.filter(c => c.converted_brand === 'Relugoliz' || c.converted_brand === 'Both').length;
+  document.getElementById('myElgolizBig').textContent = approved.filter(c => c.converted_brand === 'Elgoliz' || c.converted_brand === 'Both').length;
   document.getElementById('myApproved').textContent = approved.length;
   document.getElementById('percent').textContent = pct + '%';
   document.getElementById('myProgress').style.width = pct + '%';
@@ -281,21 +331,77 @@ function renderDashboard() {
   ).join('') || '<tr><td colspan="3" class="empty">No gifts earned yet.</td></tr>';
 }
 
+const PLAN_TAG_CLASS = { Draft: 'pending', Pending: 'pending', Approved: 'approved', Rejected: 'rejected', 'Needs Correction': 'rejected' };
+
 function renderWorkflow() {
-  const ds = STATE.targets, vs = STATE.visits;
+  const ds = STATE.targets, vs = STATE.visits, plan = STATE.plan;
   const month = document.getElementById('enrolMonth').value || currentMonthStr();
   document.getElementById('planMonthLabel').textContent = new Date(month+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
   document.getElementById('enrolledCount').textContent = ds.length;
   document.getElementById('visitCount').textContent = vs.length;
-  document.getElementById('targetConvertedCount').textContent = vs.filter(v=>v.target_id && v.outcome==='Converted').length;
-  document.getElementById('nonTargetCount').textContent = STATE.conversions.filter(c=>c.source==='Non-target').length;
+  document.getElementById('targetConvertedCount').textContent = STATE.conversions.filter(c=>c.doctor_category==='Target' && c.status!=='Rejected').length;
+  document.getElementById('nonTargetCount').textContent = STATE.conversions.filter(c=>c.doctor_category==='Non-Target').length;
+
+  const status = plan ? plan.status : 'Draft';
+  const tag = document.getElementById('planStatusTag');
+  tag.textContent = status; tag.className = 'tag ' + (PLAN_TAG_CLASS[status] || 'pending');
+  document.getElementById('planStatusSub').textContent = status === 'Draft'
+    ? 'Enrol your target doctors, then submit the plan for your RBM to approve.'
+    : status === 'Pending' ? 'Waiting for your RBM to review this plan.'
+    : status === 'Approved' ? 'Approved — you can now log visits and conversions for these doctors.'
+    : 'Your RBM sent this back — review the note below, correct and resubmit.';
+  const noteEl = document.getElementById('planDecisionNote');
+  if (plan && plan.decision_notes && (status === 'Rejected' || status === 'Needs Correction')) {
+    noteEl.style.display = 'block'; noteEl.innerHTML = '<b>RBM note:</b> ' + esc(plan.decision_notes);
+  } else { noteEl.style.display = 'none'; }
+
+  // Enrollment card: collapse once the plan has moved past Draft.
+  const editable = status === 'Draft' || status === 'Needs Correction';
+  document.getElementById('enrolCardBody').style.display = editable ? 'block' : 'none';
+  document.getElementById('toggleEnrolBtn').style.display = editable ? 'none' : 'inline-block';
+  const collapsed = document.getElementById('enrolCollapsedSummary');
+  if (!editable) {
+    collapsed.style.display = document.getElementById('toggleEnrolBtn').dataset.open === '1' ? 'none' : 'block';
+    collapsed.innerHTML = `<div class="sub">${ds.length} doctor(s) enrolled${plan?.submitted_at ? ' · submitted ' + fmtDate(plan.submitted_at.slice(0,10)) : ''}.</div>`;
+  } else {
+    collapsed.style.display = 'none';
+  }
+  const submitWrap = document.getElementById('submitPlanWrap');
+  submitWrap.style.display = editable ? 'flex' : 'none';
+  document.getElementById('submitPlanBtn').disabled = ds.length === 0;
+  document.getElementById('submitPlanHint').textContent = ds.length === 0 ? 'Enrol at least one doctor first.' : (ds.length < 10 ? `${ds.length} of 10 recommended doctors enrolled.` : 'Ready to submit.');
+
+  // Visits only against an Approved plan.
+  const approvedForVisits = status === 'Approved' ? ds : [];
+  document.getElementById('visitLockedNotice').style.display = status === 'Approved' ? 'none' : 'block';
+  document.getElementById('visitDoctorSelect').disabled = status !== 'Approved';
+  document.getElementById('visitSubmitBtn').disabled = status !== 'Approved';
   document.getElementById('visitDoctorSelect').innerHTML = '<option value="">Select enrolled doctor</option>' +
-    ds.map(d => `<option value="${d.id}">${esc(d.doctors?.name)} · ${esc(d.doctors?.hq)}</option>`).join('');
-  document.getElementById('targetDoctorRows').innerHTML = ds.map(d => {
-    const dv = vs.filter(v => v.target_id === d.id);
-    const last = dv[0];
-    return `<tr><td><b>${esc(d.doctors?.name)}</b></td><td>${esc(d.doctors?.specialty)}</td><td>${esc(d.doctors?.hq)}</td><td>${dv.length}</td><td>${last?badge(last.outcome):'<span class="muted">No visit yet</span>'}</td></tr>`;
-  }).join('') || '<tr><td colspan="5" class="empty">No target doctors enrolled for this month yet.</td></tr>';
+    approvedForVisits.map(d => `<option value="${d.id}">${esc(d.doctors?.name)} · ${esc(d.doctors?.hq)} (${esc(d.target_brand||'')})</option>`).join('');
+
+  document.getElementById('targetDoctorRows').innerHTML = ds.map(d =>
+    `<tr><td><b>${esc(d.doctors?.name)}</b></td><td>${esc(d.target_brand||'—')}</td><td>${d.potential_qty ?? '—'}</td><td>${esc(d.doctors?.hq)}</td></tr>`
+  ).join('') || '<tr><td colspan="4" class="empty">No target doctors enrolled for this month yet.</td></tr>';
+}
+
+function toggleEnrolCard() {
+  const btn = document.getElementById('toggleEnrolBtn');
+  const open = btn.dataset.open === '1';
+  btn.dataset.open = open ? '0' : '1';
+  document.getElementById('enrolCardBody').style.display = open ? 'none' : 'block';
+  document.getElementById('enrolCollapsedSummary').style.display = open ? 'block' : 'none';
+}
+
+async function submitPlan() {
+  if (!STATE.plan || !STATE.targets.length) { toast('Enrol at least one doctor first.'); return; }
+  try {
+    const { error } = await supabase.from('monthly_plans')
+      .update({ status: 'Pending', submitted_at: new Date().toISOString() })
+      .eq('id', STATE.plan.id).eq('employee_id', ME.id);
+    if (error) throw error;
+    toast('Plan submitted for RBM approval.');
+    await loadWorkflow();
+  } catch (err) { toast('Failed: ' + err.message); }
 }
 
 function renderNotifications() {
@@ -329,8 +435,54 @@ async function findOrCreateDoctor(name, specialty, hq) {
 }
 
 function toast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
-function openModal(){ document.getElementById('modal').classList.add('open'); document.querySelector('#doctorForm [name=date]').value = new Date().toISOString().slice(0,10); }
-function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+
+function openModal(prefillTargetId){
+  document.getElementById('modal').classList.add('open');
+  document.querySelector('#doctorForm [name=date]').value = new Date().toISOString().slice(0,10);
+  setModalCategory(prefillTargetId ? 'Target' : null);
+  if (prefillTargetId) {
+    document.getElementById('convTargetSelect').value = prefillTargetId;
+    document.getElementById('convTargetSelect').dispatchEvent(new Event('change'));
+  }
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('doctorForm').reset();
+  setModalCategory(null);
+}
+
+function populateTargetSelectForModal() {
+  const approvedTargets = STATE.plan && STATE.plan.status === 'Approved' ? STATE.targets : [];
+  document.getElementById('convTargetSelect').innerHTML = '<option value="">Select doctor</option>' +
+    approvedTargets.map(d => `<option value="${d.id}">${esc(d.doctors?.name)} · ${esc(d.doctors?.hq)}</option>`).join('');
+}
+
+function setModalCategory(cat) {
+  modalCategory = cat;
+  document.getElementById('catTargetBtn').style.background = cat==='Target' ? 'var(--teal)' : '#edf2f7';
+  document.getElementById('catTargetBtn').style.color = cat==='Target' ? '#fff' : 'var(--navy)';
+  document.getElementById('catNonTargetBtn').style.background = cat==='Non-Target' ? 'var(--teal)' : '#edf2f7';
+  document.getElementById('catNonTargetBtn').style.color = cat==='Non-Target' ? '#fff' : 'var(--navy)';
+  document.getElementById('targetCatFields').style.display = cat==='Target' ? 'block' : 'none';
+  document.getElementById('nonTargetCatFields').style.display = cat==='Non-Target' ? 'block' : 'none';
+  document.getElementById('commonConvFields').style.display = cat ? 'grid' : 'none';
+  document.getElementById('convSubmitBtn').style.display = cat ? 'inline-block' : 'none';
+  if (cat === 'Target') {
+    populateTargetSelectForModal();
+    document.querySelector('#doctorForm [name=doctor]').required = false;
+    document.querySelector('#doctorForm [name=hq]').required = false;
+  } else if (cat === 'Non-Target') {
+    document.querySelector('#doctorForm [name=doctor]').required = true;
+    document.querySelector('#doctorForm [name=hq]').required = true;
+  }
+}
+
+function updateConvertedQtyFields() {
+  const brand = document.getElementById('convertedBrandSelect').value;
+  document.getElementById('qtyRelugolizField').style.display = brand === 'Both' ? 'block' : 'none';
+  document.getElementById('qtyElgolizField').style.display = brand === 'Both' ? 'block' : 'none';
+  document.getElementById('qtySingleField').style.display = (brand === 'Relugoliz' || brand === 'Elgoliz') ? 'block' : 'none';
+}
 function showPage(p){
   document.querySelectorAll('.section').forEach(s=>s.classList.toggle('show', s.id===p));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active', b.dataset.page===p));
@@ -339,27 +491,64 @@ function showPage(p){
 function filterRows(q){ q=q.toLowerCase(); document.querySelectorAll('#recentRows tr,#doctorRows tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none'); }
 
 function wireForms() {
+  document.getElementById('convertedBrandSelect').addEventListener('change', updateConvertedQtyFields);
+
+  document.getElementById('convTargetSelect').addEventListener('change', e => {
+    const t = STATE.targets.find(x => x.id === e.target.value);
+    document.getElementById('convTargetHq').value = t?.doctors?.hq || '';
+    document.getElementById('convTargetBrand').value = t?.target_brand || '';
+  });
+
   document.getElementById('doctorForm').addEventListener('submit', async e => {
     e.preventDefault();
+    if (!modalCategory) { toast('Choose Target or Non-Target first.'); return; }
     const f = new FormData(e.target);
+    const convertedBrand = f.get('convertedBrand');
+    let qtyRelugoliz = 0, qtyElgoliz = 0;
+    if (convertedBrand === 'Both') {
+      qtyRelugoliz = Number(f.get('qtyRelugoliz')) || 0;
+      qtyElgoliz = Number(f.get('qtyElgoliz')) || 0;
+    } else if (convertedBrand === 'Relugoliz') {
+      qtyRelugoliz = Number(f.get('qtySingle')) || 0;
+    } else if (convertedBrand === 'Elgoliz') {
+      qtyElgoliz = Number(f.get('qtySingle')) || 0;
+    }
     try {
-      const doctorId = await findOrCreateDoctor(f.get('doctor'), f.get('specialty'), f.get('hq'));
+      let doctorId, targetBrand, potentialQty;
+      if (modalCategory === 'Target') {
+        const targetId = f.get('targetId');
+        const target = STATE.targets.find(t => t.id === targetId);
+        if (!target) { toast('Please select a doctor from your approved plan.'); return; }
+        doctorId = target.doctors.id; targetBrand = target.target_brand; potentialQty = target.potential_qty;
+      } else {
+        doctorId = await findOrCreateDoctor(f.get('doctor'), f.get('specialty'), f.get('hq'));
+        targetBrand = f.get('targetBrandManual') || null;
+        potentialQty = f.get('potentialQtyManual') ? Number(f.get('potentialQtyManual')) : null;
+      }
       const { error } = await supabase.from('conversions').insert({
-        doctor_id: doctorId, employee_id: ME.id, source: 'Non-target',
-        rx_date: f.get('date'), evidence_ref: f.get('evidence') || null,
+        doctor_id: doctorId, employee_id: ME.id,
+        source: modalCategory === 'Target' ? 'Target' : 'Non-target',
+        doctor_category: modalCategory, target_brand: targetBrand, potential_qty: potentialQty,
+        converted_brand: convertedBrand, qty_relugoliz: qtyRelugoliz, qty_elgoliz: qtyElgoliz,
+        rx_date: f.get('date'), notes: f.get('remarks') || null,
       });
       if (error) throw error;
-      e.target.reset(); closeModal(); await refreshAll(); toast('Doctor submitted for manager approval.');
-    } catch (err) { toast(err.message?.includes('duplicate') ? 'This doctor is already registered.' : 'Submission failed: ' + err.message); }
+      closeModal(); await refreshAll(); toast('Conversion submitted for manager approval.');
+    } catch (err) { toast(err.message?.includes('duplicate') ? 'This doctor already has a conversion on record.' : 'Submission failed: ' + err.message); }
   });
 
   document.getElementById('enrolForm').addEventListener('submit', async e => {
     e.preventDefault();
+    if (!STATE.plan || (STATE.plan.status !== 'Draft' && STATE.plan.status !== 'Needs Correction')) {
+      toast('This month\'s plan is no longer editable.'); return;
+    }
     const f = new FormData(e.target);
     try {
       const doctorId = await findOrCreateDoctor(f.get('doctor'), f.get('specialty'), f.get('hq'));
       const { error } = await supabase.from('monthly_targets').insert({
         employee_id: ME.id, doctor_id: doctorId, campaign_month: f.get('month') + '-01',
+        plan_id: STATE.plan.id, target_brand: f.get('targetBrand'),
+        potential_qty: Number(f.get('potentialQty')) || null, strategic_reason: f.get('strategicReason') || null,
       });
       if (error) throw error;
       e.target.reset(); document.getElementById('enrolHq').value = ME.hq || ''; document.getElementById('enrolMonth').value = f.get('month');
@@ -368,13 +557,9 @@ function wireForms() {
   });
 
   document.getElementById('visitOutcome').addEventListener('change', e => {
-    const converted = e.target.value === 'Converted';
-    document.getElementById('feedbackField').style.display = converted ? 'none' : 'block';
-    document.getElementById('rxDateField').style.display = converted ? 'block' : 'none';
-    document.getElementById('evidenceField').style.display = converted ? 'block' : 'none';
-    document.querySelector('#visitForm [name=feedback]').required = !converted;
-    document.querySelector('#visitForm [name=rxDate]').required = converted;
-    document.querySelector('#visitForm [name=evidence]').required = converted;
+    const v = e.target.value;
+    document.getElementById('timelineField').style.display = v === 'Follow-up Required' ? 'block' : 'none';
+    document.getElementById('followupField').style.display = v === 'Follow-up Required' ? 'block' : 'none';
   });
 
   document.getElementById('visitForm').addEventListener('submit', async e => {
@@ -383,25 +568,25 @@ function wireForms() {
     const targetId = f.get('targetId');
     const target = STATE.targets.find(t => t.id === targetId);
     if (!target) { toast('Please select an enrolled target doctor.'); return; }
-    const outcome = f.get('outcome');
+    const conversionStatus = f.get('conversionStatus');
+    const legacyOutcome = conversionStatus === 'Converted' ? 'Converted' : 'Not converted';
     try {
       const { error: vErr } = await supabase.from('visits').insert({
         target_id: targetId, doctor_id: target.doctors.id, employee_id: ME.id,
-        visit_date: f.get('visitDate'), outcome, feedback: f.get('feedback') || null,
+        visit_date: f.get('visitDate'), outcome: legacyOutcome, feedback: f.get('feedback') || null,
+        brand_discussed: f.get('brandDiscussed'), conversion_status: conversionStatus,
+        expected_conversion_timeline: f.get('timeline') || null,
+        next_followup_date: f.get('nextFollowup') || null, remarks: f.get('remarks') || null,
       });
       if (vErr) throw vErr;
-      if (outcome === 'Converted') {
-        const { error: cErr } = await supabase.from('conversions').insert({
-          doctor_id: target.doctors.id, employee_id: ME.id, source: 'Target',
-          rx_date: f.get('rxDate'), evidence_ref: f.get('evidence') || null,
-        });
-        if (cErr) throw cErr;
-        toast('Visit saved and conversion submitted for manager verification.');
-      } else {
-        toast('Visit report saved with doctor feedback.');
-      }
       e.target.reset(); document.getElementById('visitOutcome').dispatchEvent(new Event('change'));
       await refreshAll();
+      if (conversionStatus === 'Converted') {
+        toast('Visit saved. Now submit the full conversion details.');
+        openModal(targetId);
+      } else {
+        toast('Visit report saved.');
+      }
     } catch (err) { toast(err.message?.includes('duplicate') ? 'A conversion already exists for this doctor.' : 'Failed: ' + err.message); }
   });
 
