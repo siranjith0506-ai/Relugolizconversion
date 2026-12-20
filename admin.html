@@ -10,6 +10,7 @@
 <button class="navbtn" data-view="plans">📋 Monthly Plan Approvals<span id="planBadge" style="margin-left:6px;background:var(--red);color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:800;display:none"></span></button>
 <button class="navbtn admin-only" data-view="employees">♙ Employee &amp; Mapping</button>
 <button class="navbtn admin-only" data-view="doctors">⚕ Doctor Master</button>
+<button class="navbtn admin-only" data-view="territories">⌖ Territory Master</button>
 <button class="navbtn admin-only" data-view="targets">◎ Campaign Settings</button>
 <button class="navbtn" data-view="leaderboard">♜ Leaderboards</button>
 <button class="navbtn" data-view="rewards">🎁 Reward Tracker</button>
@@ -46,6 +47,12 @@
 <div class="panel"><div class="filter"><input id="docSearch" placeholder="Search doctor / HQ" oninput="renderDoctorMaster()"></div>
 <div class="tablewrap"><table><thead><tr><th>Doctor</th><th>Specialty</th><th>HQ</th><th>Mapped SBO</th></tr></thead><tbody id="doctorMasterRows"></tbody></table></div></div></section>
 
+<section class="view" id="territories"><div class="heading"><div><h2>Territory Master</h2><p>The single standardized list of HQ → Region → Zone. Employee HQ selection draws from here, so Region/Zone can never drift per employee.</p></div><button class="btn" onclick="openAddTerritory()">+ Add HQ</button></div>
+<div class="panel"><div class="filter"><input id="territorySearch" placeholder="Search HQ / Region / Zone" oninput="renderTerritoryMaster()"></div>
+<div class="tablewrap"><table><thead><tr><th>HQ</th><th>Region</th><th>Zone</th><th>Employees mapped</th><th>Actions</th></tr></thead><tbody id="territoryRows"></tbody></table></div></div>
+<div class="panel" id="mismatchPanel" style="display:none"><h3>Needs review</h3><p class="foot" style="margin-top:-6px">These employees' Region/Zone don't match the master mapping for their HQ — probably from before Territory Master existed. Open and re-save each one (the HQ dropdown will show the correct Region/Zone) to fix it.</p>
+<div class="tablewrap"><table><thead><tr><th>Employee</th><th>HQ</th><th>Their Region/Zone</th><th>Master Region/Zone</th><th>Action</th></tr></thead><tbody id="mismatchRows"></tbody></table></div></div></section>
+
 <section class="view" id="targets"><div class="heading"><div><h2>Campaign Settings</h2><p>Set the monthly enrollment and conversion targets used across the portal.</p></div></div>
 <div class="panel"><div class="formgrid"><label>Monthly target per SBO (doctors)<input type="number" id="targetInput" min="1"></label><label>Conversions required per gift<input type="number" id="slabInput" min="1"></label></div><p></p><button class="btn" onclick="saveSettings()">Save settings</button></div></section>
 
@@ -72,13 +79,22 @@
   <label id="loginIdField">Login ID<input id="newEmpLoginId" placeholder="e.g. SBO103" autocomplete="off"></label>
   <label id="passwordField">Temporary password<input id="newEmpPassword" type="text" placeholder="Tell them this once"></label>
   <label>Role<select id="newEmpRole" onchange="populateReportsToOptions()"><option>SBO</option><option>RBM</option><option>ZBM</option><option>ADMIN</option></select></label>
-  <label>HQ<input id="newEmpHq"></label>
-  <label>Region<input id="newEmpRegion"></label>
-  <label>Zone<input id="newEmpZone"></label>
+  <label>HQ<select id="newEmpHq" onchange="onHqSelected()"></select></label>
+  <label>Region<input id="newEmpRegion" readonly></label>
+  <label>Zone<input id="newEmpZone" readonly></label>
+  <div id="newHqFields" class="full" style="display:none;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+    <label>New HQ name<input id="newHqName" placeholder="e.g. Coimbatore"></label>
+    <label>New Region<input id="newHqRegion" placeholder="e.g. South"></label>
+    <label>New Zone<input id="newHqZone" placeholder="e.g. South 1"></label>
+  </div>
   <label class="full" style="grid-column:1/-1">Reports to<select id="newEmpReportsTo"><option value="">— None (top of hierarchy) —</option></select></label>
   <label id="activeField" style="display:none">Status<select id="newEmpActive"><option value="true">Active</option><option value="false">Inactive</option></select></label>
 </div><p></p>
 <button class="btn" onclick="saveEmployee()">Save</button> <button class="btn secondary" onclick="closeModal('employeeModal')">Close</button></div></div>
+
+<div class="modal" id="territoryModal"><div class="modalbox"><h3 id="territoryModalTitle">Add HQ</h3>
+<div class="formgrid"><label>HQ name<input id="terrHq"></label><label>Region<input id="terrRegion"></label><label>Zone<input id="terrZone"></label></div><p></p>
+<button class="btn" onclick="saveTerritory()">Save</button> <button class="btn secondary" onclick="closeModal('territoryModal')">Close</button></div></div>
 
 <div class="modal" id="resetPwModal"><div class="modalbox"><h3>Reset password</h3><p id="resetPwInfo"></p>
 <div class="formgrid"><label style="grid-column:1/-1">New temporary password<input id="resetPwValue" type="text" minlength="6"></label></div><p></p>
@@ -102,7 +118,7 @@
 <script src="shared.js"></script>
 <script>
 let ME = null;
-let STATE = { conversions: [], employees: [], doctors: [], rewards: [], settings: {}, plans: [], targets: [], visits: [] };
+let STATE = { conversions: [], employees: [], doctors: [], rewards: [], settings: {}, plans: [], targets: [], visits: [], territories: [], mismatches: [] };
 let drillFilterData = [];
 
 (async function init() {
@@ -125,7 +141,7 @@ async function loadSettings() {
 }
 
 async function refreshAll() {
-  const [{ data: conv }, { data: emps }, { data: docs }, { data: rewards }, { data: plans }, { data: targets }, { data: visits }] = await Promise.all([
+  const [{ data: conv }, { data: emps }, { data: docs }, { data: rewards }, { data: plans }, { data: targets }, { data: visits }, { data: territories }, { data: mismatches }] = await Promise.all([
     supabase.from('conversions').select('id,doctor_id,employee_id,source,doctor_category,target_brand,potential_qty,converted_brand,qty_relugoliz,qty_elgoliz,rx_date,status,review_notes,created_at,doctors(name,hq),employees!conversions_employee_id_fkey(name,hq,region)').order('created_at',{ascending:false}),
     supabase.from('employees').select('*').order('name'),
     supabase.from('doctors').select('id,name,specialty,hq,mapped_sbo_id,employees(name)').order('name'),
@@ -133,10 +149,13 @@ async function refreshAll() {
     supabase.from('monthly_plans').select('*,employees(name,hq,region,zone)').order('created_at',{ascending:false}),
     supabase.from('monthly_targets').select('id,employee_id,campaign_month,plan_id,target_brand,potential_qty,strategic_reason,doctors(name,hq),employees(name,hq,region)'),
     supabase.from('visits').select('id,target_id,employee_id,visit_date,conversion_status,brand_discussed,next_followup_date,doctors(name)'),
+    supabase.from('territories').select('*').order('hq'),
+    supabase.from('v_territory_mismatches').select('*'),
   ]);
   STATE.conversions = conv || []; STATE.employees = emps || []; STATE.doctors = docs || []; STATE.rewards = rewards || [];
   STATE.plans = plans || []; STATE.targets = targets || []; STATE.visits = visits || [];
-  renderDashboard(); renderApprovals(); renderEmployees(); renderDoctorMaster(); renderRewards(); renderAdminLeaderboard(); renderPlanApprovals();
+  STATE.territories = territories || []; STATE.mismatches = mismatches || [];
+  renderDashboard(); renderApprovals(); renderEmployees(); renderDoctorMaster(); renderRewards(); renderAdminLeaderboard(); renderPlanApprovals(); renderTerritoryMaster();
 }
 
 function badge(s){ return `<span class="badge ${s.toLowerCase()}">${s}</span>`; }
@@ -340,16 +359,45 @@ function populateReportsToOptions(excludeId) {
   sel.value = current;
 }
 
+// Builds the HQ dropdown from the Territory Master list (the single
+// source of truth), plus a "+ Add new HQ" option that reveals the inline
+// new-HQ fields instead of letting anyone free-type a possibly-duplicate
+// HQ/Region/Zone combination.
+function populateHqOptions(selectedHq) {
+  const sel = document.getElementById('newEmpHq');
+  sel.innerHTML = '<option value="">Select HQ…</option>' +
+    STATE.territories.map(t => `<option value="${esc(t.hq)}">${esc(t.hq)} (${esc(t.region)} / ${esc(t.zone)})</option>`).join('') +
+    '<option value="__new__">+ Add new HQ…</option>';
+  sel.value = selectedHq && STATE.territories.some(t => t.hq === selectedHq) ? selectedHq : '';
+  document.getElementById('newHqFields').style.display = 'none';
+  document.getElementById('newHqName').value = ''; document.getElementById('newHqRegion').value = ''; document.getElementById('newHqZone').value = '';
+}
+
+function onHqSelected() {
+  const val = document.getElementById('newEmpHq').value;
+  if (val === '__new__') {
+    document.getElementById('newHqFields').style.display = 'grid';
+    document.getElementById('newEmpRegion').value = '';
+    document.getElementById('newEmpZone').value = '';
+    return;
+  }
+  document.getElementById('newHqFields').style.display = 'none';
+  const t = STATE.territories.find(x => x.hq === val);
+  document.getElementById('newEmpRegion').value = t ? t.region : '';
+  document.getElementById('newEmpZone').value = t ? t.zone : '';
+}
+
 function openAddEmployee() {
   editingEmployeeId = null;
   document.getElementById('employeeModalTitle').textContent = 'Add employee';
   document.getElementById('employeeModalHint').textContent = 'Give them a Login ID and a temporary password to sign in with — no email needed.';
-  ['newEmpName','newEmpLoginId','newEmpPassword','newEmpHq','newEmpRegion','newEmpZone'].forEach(id => document.getElementById(id).value = '');
+  ['newEmpName','newEmpLoginId','newEmpPassword'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('newEmpRole').value = 'SBO';
   document.getElementById('loginIdField').style.display = '';
   document.getElementById('passwordField').style.display = '';
   document.getElementById('newEmpLoginId').disabled = false;
   document.getElementById('activeField').style.display = 'none';
+  populateHqOptions();
   populateReportsToOptions();
   openModal('employeeModal');
 }
@@ -361,10 +409,15 @@ function openEditEmployee(id) {
   document.getElementById('employeeModalTitle').textContent = 'Edit ' + e.name;
   document.getElementById('employeeModalHint').textContent = 'Change role, hierarchy, territory or active status. Use "Reset password" to change their login password.';
   document.getElementById('newEmpName').value = e.name || '';
-  document.getElementById('newEmpHq').value = e.hq || '';
-  document.getElementById('newEmpRegion').value = e.region || '';
-  document.getElementById('newEmpZone').value = e.zone || '';
   document.getElementById('newEmpRole').value = e.role;
+  populateHqOptions(e.hq);
+  onHqSelected();
+  // If their current HQ isn't (yet) in Territory Master, show their
+  // existing Region/Zone rather than blanking them out.
+  if (!STATE.territories.some(t => t.hq === e.hq)) {
+    document.getElementById('newEmpRegion').value = e.region || '';
+    document.getElementById('newEmpZone').value = e.zone || '';
+  }
   document.getElementById('loginIdField').style.display = 'none'; // login id never changes after creation
   document.getElementById('passwordField').style.display = 'none';
   document.getElementById('activeField').style.display = '';
@@ -425,11 +478,12 @@ async function renderAdminLeaderboard() {
 async function saveEmployee() {
   const name = document.getElementById('newEmpName').value.trim();
   const role = document.getElementById('newEmpRole').value;
-  const hq = document.getElementById('newEmpHq').value.trim();
-  const region = document.getElementById('newEmpRegion').value.trim();
-  const zone = document.getElementById('newEmpZone').value.trim();
   const reportsTo = document.getElementById('newEmpReportsTo').value || null;
   if (!name) { toast('Name is required.'); return; }
+
+  const resolved = await resolveHqSelection();
+  if (!resolved) return; // resolveHqSelection already toasted why
+  const { hq, region, zone } = resolved;
 
   if (editingEmployeeId) {
     // Editing an existing employee: role, hierarchy, territory, active status.
@@ -457,6 +511,91 @@ async function saveEmployee() {
   if (error || data?.error) { toast('Failed: ' + (data?.error || error.message)); return; }
   closeModal('employeeModal'); toast('Employee added.'); await refreshAll();
 }
+// Resolves the employee form's HQ choice into a {hq,region,zone} triple.
+// If "+ Add new HQ" was chosen, creates that territory first (rejecting a
+// case/space-insensitive duplicate of one that already exists) so the
+// employee is always saved against a single standardized master entry.
+async function resolveHqSelection() {
+  const sel = document.getElementById('newEmpHq').value;
+  if (!sel) { toast('Please select an HQ.'); return null; }
+  if (sel !== '__new__') {
+    const t = STATE.territories.find(x => x.hq === sel);
+    return { hq: sel, region: t?.region || document.getElementById('newEmpRegion').value.trim(), zone: t?.zone || document.getElementById('newEmpZone').value.trim() };
+  }
+  const hq = document.getElementById('newHqName').value.trim();
+  const region = document.getElementById('newHqRegion').value.trim();
+  const zone = document.getElementById('newHqZone').value.trim();
+  if (!hq || !region || !zone) { toast('Fill in the new HQ name, Region and Zone.'); return null; }
+  const dup = STATE.territories.find(t => t.hq.toLowerCase().trim() === hq.toLowerCase());
+  if (dup) { toast(`"${hq}" already exists (mapped to ${dup.region} / ${dup.zone}) — select it from the list instead.`); return null; }
+  const { error } = await supabase.from('territories').insert({ hq, region, zone });
+  if (error) { toast('Could not add HQ: ' + error.message); return null; }
+  STATE.territories.push({ hq, region, zone });
+  return { hq, region, zone };
+}
+
+// ---------------------------------------------------------------------
+// Territory Master screen.
+// ---------------------------------------------------------------------
+function renderTerritoryMaster() {
+  const q = (document.getElementById('territorySearch')?.value||'').toLowerCase();
+  document.getElementById('territoryRows').innerHTML = STATE.territories
+    .filter(t => (t.hq+' '+t.region+' '+t.zone).toLowerCase().includes(q))
+    .map(t => {
+      const count = STATE.employees.filter(e => e.hq === t.hq).length;
+      return `<tr><td><b>${esc(t.hq)}</b></td><td>${esc(t.region)}</td><td>${esc(t.zone)}</td><td>${count}</td>
+        <td><button class="btn secondary" onclick="openEditTerritory('${esc(t.id)}')">Edit</button></td></tr>`;
+    }).join('') || '<tr><td colspan="5" class="empty">No HQs in Territory Master yet.</td></tr>';
+
+  const panel = document.getElementById('mismatchPanel');
+  if (STATE.mismatches.length) {
+    panel.style.display = 'block';
+    document.getElementById('mismatchRows').innerHTML = STATE.mismatches.map(m =>
+      `<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.employee_hq)}</td><td>${esc(m.employee_region)} / ${esc(m.employee_zone)}</td><td>${esc(m.master_region)} / ${esc(m.master_zone)}</td>
+        <td><button class="btn secondary" onclick="openEditEmployee('${esc(m.employee_id)}')">Fix</button></td></tr>`
+    ).join('');
+  } else {
+    panel.style.display = 'none';
+  }
+}
+
+let editingTerritoryId = null;
+function openAddTerritory() {
+  editingTerritoryId = null;
+  document.getElementById('territoryModalTitle').textContent = 'Add HQ';
+  document.getElementById('terrHq').value = ''; document.getElementById('terrHq').disabled = false;
+  document.getElementById('terrRegion').value = ''; document.getElementById('terrZone').value = '';
+  openModal('territoryModal');
+}
+function openEditTerritory(id) {
+  const t = STATE.territories.find(x => x.id === id);
+  if (!t) return;
+  editingTerritoryId = id;
+  document.getElementById('territoryModalTitle').textContent = 'Edit ' + t.hq;
+  document.getElementById('terrHq').value = t.hq; document.getElementById('terrHq').disabled = true; // renaming an HQ in place is a bigger change than this screen handles
+  document.getElementById('terrRegion').value = t.region;
+  document.getElementById('terrZone').value = t.zone;
+  openModal('territoryModal');
+}
+async function saveTerritory() {
+  const hq = document.getElementById('terrHq').value.trim();
+  const region = document.getElementById('terrRegion').value.trim();
+  const zone = document.getElementById('terrZone').value.trim();
+  if (!hq || !region || !zone) { toast('HQ, Region and Zone are all required.'); return; }
+  if (editingTerritoryId) {
+    const { error } = await supabase.from('territories').update({ region, zone }).eq('id', editingTerritoryId);
+    if (error) { toast('Failed: ' + error.message); return; }
+    toast('Territory updated. Existing employees keep their current Region/Zone until re-saved — check "Needs review" below.');
+  } else {
+    const dup = STATE.territories.find(t => t.hq.toLowerCase().trim() === hq.toLowerCase());
+    if (dup) { toast(`"${hq}" already exists (mapped to ${dup.region} / ${dup.zone}).`); return; }
+    const { error } = await supabase.from('territories').insert({ hq, region, zone });
+    if (error) { toast('Failed: ' + error.message); return; }
+    toast('HQ added to Territory Master.');
+  }
+  closeModal('territoryModal'); await refreshAll();
+}
+
 async function saveDoctor() {
   const payload = { name: document.getElementById('newDocName').value.trim(), specialty: document.getElementById('newDocSpecialty').value.trim(), hq: document.getElementById('newDocHq').value.trim() };
   if (!payload.name) { toast('Doctor name is required.'); return; }
