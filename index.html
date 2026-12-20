@@ -8,12 +8,13 @@
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;color:#20242a}
   .card{background:#fff;border-radius:16px;box-shadow:0 10px 40px #0001;padding:34px;width:100%;max-width:380px}
+  @media(max-width:480px){body{align-items:flex-start;padding:28px 16px}.card{padding:24px 20px;border-radius:14px}}
   .card h1{font-size:19px;margin:14px 0 2px;color:var(--navy)}
   .card p.sub{color:var(--muted);margin:0 0 22px;font-size:12.5px}
   label{display:block;font-size:12px;font-weight:700;color:#526174;margin:14px 0 6px}
-  input,select{width:100%;border:1px solid #d8dde3;border-radius:9px;padding:11px;font:inherit}
+  input,select{width:100%;border:1px solid #d8dde3;border-radius:9px;padding:12px;font-size:16px;font-family:inherit}
   input:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px #c927321a}
-  button{width:100%;margin-top:20px;background:var(--red);color:#fff;border:0;border-radius:9px;padding:12px;font-weight:700;cursor:pointer;font-size:14px}
+  button{width:100%;margin-top:20px;background:var(--red);color:#fff;border:0;border-radius:9px;padding:13px;min-height:46px;font-weight:700;cursor:pointer;font-size:15px}
   button:disabled{opacity:.6;cursor:default}
   .msg{margin-top:14px;font-size:12.5px;padding:10px 12px;border-radius:8px}
   .msg.error{background:#fceaea;color:#b4232b}
