@@ -1,17 +1,28 @@
 // Shared Supabase client + auth/session helpers for the Relugoliz portal.
 // Loaded by index.html, employee.html and admin.html.
+//
+// Deliberately using `var` (not `const`/`let`) for every top-level binding
+// in this file. `const`/`let` share one global scope across every <script>
+// tag on a page, so if this file is ever included twice — a duplicate
+// <script src="shared.js">, a stale cached copy served alongside a fresh
+// one, a CDN/edge quirk, anything — the second run throws "Identifier has
+// already been declared" and the WHOLE script fails before a single
+// function in it gets defined, which is what cascades into every other
+// "is not defined" error on the page. `var` simply re-assigns on a second
+// run instead of throwing, so the page works even if this file somehow
+// loads more than once.
 
-const SUPABASE_URL = 'https://qhjjkhbxtahizasajtbu.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_ssbOIk9cZ2wQPi5oLmOQpA_yQF1Rn50';
+var SUPABASE_URL = 'https://qhjjkhbxtahizasajtbu.supabase.co';
+var SUPABASE_ANON_KEY = 'sb_publishable_ssbOIk9cZ2wQPi5oLmOQpA_yQF1Rn50';
 
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+var supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // There is no email-based login in this portal. Every employee signs in
 // with a plain Login ID that their HO Admin assigns (e.g. "SBO102").
 // Supabase Auth still needs something shaped like an email internally, so
 // we silently append this fixed, non-routable domain — it's never shown
 // to anyone and never needs to receive mail.
-const LOGIN_DOMAIN = '@relugoliz.internal';
+var LOGIN_DOMAIN = '@relugoliz.internal';
 function loginIdToEmail(loginId) {
   return String(loginId).trim().toLowerCase().replace(/\s+/g, '') + LOGIN_DOMAIN;
 }
